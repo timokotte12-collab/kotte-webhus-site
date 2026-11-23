@@ -358,6 +358,8 @@
   .input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(255, 154, 167, 0.12); }
   textarea.input { min-height: 150px; resize: vertical; line-height: 1.55; }
   .err { margin: 0; font-size: 0.84rem; color: var(--danger); min-height: 0; }
+  .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  button[aria-busy="true"] { opacity: 0.7; pointer-events: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { position: relative; cursor: pointer; }
   .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -1034,10 +1036,17 @@
                   </div>
                 </div>
 
-                <div class="field mt-5">
-                  <label for="f-mail">E-Mail</label>
-                  <input class="input" id="f-mail" name="mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required>
-                  <p class="err" id="e-mail" hidden></p>
+                <div class="grid sm:grid-cols-2 gap-5 mt-5">
+                  <div class="field">
+                    <label for="f-mail">E-Mail</label>
+                    <input class="input" id="f-mail" name="mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required>
+                    <p class="err" id="e-mail" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="f-telefon">Telefon <span class="opt">(optional)</span></label>
+                    <input class="input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Für einen kurzen Rückruf">
+                    <p class="err" id="e-telefon" hidden></p>
+                  </div>
                 </div>
 
                 <div class="field mt-5" role="group" aria-labelledby="lbl-paket">
@@ -1065,13 +1074,26 @@
                   <p class="err mt-2" id="e-consent" hidden></p>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-block mt-7">Anfrage vorbereiten <span class="ico ico-arrow" data-i="send"></span></button>
-                <p class="body-text text-sm mt-3" style="color: var(--dim)">Das Formular erstellt nur eine fertige E-Mail. Ihre Eingaben werden nicht an meinen Server übertragen.</p>
+                <div class="hp" aria-hidden="true">
+                  <label for="f-website">Website (bitte leer lassen)</label>
+                  <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-7" id="form-submit">Anfrage senden <span class="ico ico-arrow" data-i="send"></span></button>
+                <p class="body-text text-sm mt-3" style="color: var(--dim)">Ihre Angaben gehen verschlüsselt an meinen eigenen Server und werden nur für Ihre Anfrage genutzt. Details im <a class="text-link" href="#datenschutz">Datenschutz</a>.</p>
               </form>
+
+              <div id="form-sent" hidden tabindex="-1">
+                <div class="ico-box"><span class="ico" data-i="check"></span></div>
+                <h2 class="h3 mt-5">Danke, Ihre Anfrage ist angekommen.</h2>
+                <p class="body-text mt-2">Ich melde mich persönlich bei Ihnen. Eine Kopie per E-Mail gibt es nicht, notieren Sie sich bei Bedarf kurz Ihre Angaben.</p>
+                <div class="mt-5"><button type="button" class="btn btn-ghost" id="form-again">Weitere Anfrage stellen</button></div>
+              </div>
 
               <div id="form-done" hidden>
                 <div class="ico-box"><span class="ico" data-i="check"></span></div>
                 <h2 class="h3 mt-5">Ihre Anfrage ist fertig formuliert.</h2>
+                <p class="body-text mt-2" id="done-reason" hidden></p>
                 <p class="body-text mt-2">Senden Sie sie mit einem Klick per E-Mail an Timo Kotte. Falls sich kein Mailprogramm öffnet, kopieren Sie den Text und schicken ihn an <span class="mono" style="color:var(--fg)"><!--cms:contact.email-->timokotte12@gmail.com<!--/cms:contact.email--></span>.</p>
                 <textarea class="result-box mt-5" id="result-text" readonly aria-label="Vorbereitete Anfrage"></textarea>
                 <div class="mt-5 flex flex-wrap gap-3">
@@ -1188,7 +1210,7 @@
               <li class="badge"><span class="ico" data-i="shield-check"></span> Keine Cookies</li>
               <li class="badge"><span class="ico" data-i="shield-check"></span> Kein Tracking</li>
               <li class="badge"><span class="ico" data-i="shield-check"></span> Schriften vom eigenen Server</li>
-              <li class="badge"><span class="ico" data-i="shield-check"></span> Formular ohne Serverübertragung</li>
+              <li class="badge"><span class="ico" data-i="shield-check"></span> Formular auf eigenem Server</li>
             </ul>
           </div>
           <div class="legal-grid mt-12">
@@ -1230,18 +1252,8 @@
 
               <article class="glass glass-static legal-sec" id="ds-3">
                 <h2><span class="no">3</span>Hosting und Server-Logfiles</h2>
-                <!-- TODO vor Livegang: Hosting-Anbieter und Speicherdauer eintragen. Mit dem Hoster einen Auftragsverarbeitungsvertrag (Art. 28 DSGVO) abschließen (bieten die meisten Hoster als Klick-Vertrag an). -->
-                <p>Diese Website wird bei <span class="fill">[Name und Sitz des Hosting-Anbieters]</span> gehostet. Beim Aufruf einer Seite erhebt der Webserver automatisch Informationen und speichert sie in sogenannten Server-Logfiles. Das sind:</p>
-                <ul>
-                  <li>IP-Adresse des anfragenden Geräts</li>
-                  <li>Datum und Uhrzeit des Abrufs</li>
-                  <li>aufgerufene Seite oder Datei und übertragene Datenmenge</li>
-                  <li>HTTP-Statuscode</li>
-                  <li>Referrer-URL (die zuvor besuchte Seite)</li>
-                  <li>Browsertyp und -version sowie Betriebssystem</li>
-                </ul>
-                <p>Die Verarbeitung ist technisch erforderlich, um die Website auszuliefern, ihre Stabilität und Sicherheit zu gewährleisten und Angriffe nachzuvollziehen. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und fehlerfreien Betrieb). Eine Zusammenführung mit anderen Daten findet nicht statt.</p>
-                <p><strong>Speicherdauer:</strong> Die Logfiles werden nach <span class="fill">[Speicherdauer laut Hoster, z. B. 7 Tagen]</span> automatisch gelöscht. Mit dem Hosting-Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+                <p>Diese Website läuft auf meinem eigenen Server in Deutschland. Ein externer Hosting-Anbieter ist nicht beteiligt.</p>
+                <p>Beim Aufruf einer Seite verarbeitet der Webserver technisch notwendig Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei sowie Browserangaben, um Ihnen die Seite auszuliefern. <strong>Zugriffsprotokolle (Server-Logfiles) mit diesen Daten werden nicht gespeichert.</strong> <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und fehlerfreien Betrieb).</p>
               </article>
 
               <article class="glass glass-static legal-sec" id="ds-4">
@@ -1257,8 +1269,11 @@
               <article class="glass glass-static legal-sec" id="ds-6">
                 <h2><span class="no">6</span>Kontaktaufnahme und Dateiaustausch</h2>
                 <h3>Kontaktformular</h3>
-                <p>Das Formular auf der Seite „Kontakt“ überträgt Ihre Eingaben <strong>nicht</strong> an meinen Server. Ihre Angaben (Name, Betrieb oder Verein, E-Mail-Adresse, Projektwunsch) werden ausschließlich in Ihrem Browser zu einem E-Mail-Text zusammengestellt. Bei mir kommen sie erst an, wenn Sie diese E-Mail selbst absenden. Dann gilt der folgende Abschnitt.</p>
-                <!-- Hinweis: Wird später ein Formular-Dienst (z. B. Formspree, Netlify Forms) angebunden, diesen Abschnitt anpassen: Anbieter, Zweck, Rechtsgrundlage, Auftragsverarbeitung, Drittlandübermittlung. -->
+                <p>Wenn Sie das Formular auf der Seite „Kontakt“ absenden, werden Ihre Angaben (Name, Betrieb oder Verein, E-Mail-Adresse, Telefonnummer falls angegeben, gewähltes Paket, Projektwunsch) verschlüsselt an meinen eigenen Server übertragen und in meiner Kundenverwaltung gespeichert. Es ist kein externer Formular-Dienst beteiligt. Zusätzlich speichere ich den Zeitpunkt Ihrer Einwilligung.</p>
+                <p>Zweck ist die Bearbeitung Ihrer Anfrage und gegebenenfalls die Vorbereitung eines Angebots. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie jederzeit mit Wirkung für die Zukunft widerrufen können, etwa per E-Mail.</p>
+                <p>Zum Schutz vor automatisiertem Missbrauch wird Ihre IP-Adresse beim Absenden nur in unumkehrbar verschlüsselter Form und höchstens 24 Stunden im Arbeitsspeicher gehalten, nicht dauerhaft gespeichert (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                <p><strong>Speicherdauer:</strong> Kommt kein Auftrag zustande, werden Ihre Anfragedaten nach spätestens 12 Monaten automatisch gelöscht. Wird daraus ein Auftrag, gelten die Angaben in Abschnitt 7.</p>
+                <p>Falls das direkte Senden nicht möglich ist, stellt das Formular Ihre Angaben stattdessen in Ihrem Browser zu einer E-Mail zusammen. Dann gilt der folgende Abschnitt.</p>
                 <h3>E-Mail</h3>
                 <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre E-Mail-Adresse, Ihren Namen und den Inhalt Ihrer Nachricht, um Ihre Anfrage zu beantworten. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, sonst Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
                 <p>Mein E-Mail-Postfach wird bei Google (Gmail) geführt, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann es zu einer Verarbeitung durch die Google LLC in den USA kommen. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission einen Angemessenheitsbeschluss gemäß Art. 45 DSGVO erlassen hat. Bitte beachten Sie, dass normale E-Mails nicht Ende-zu-Ende-verschlüsselt sind. Senden Sie vertrauliche Informationen daher bevorzugt auf anderem Weg.</p>
@@ -1546,6 +1561,9 @@
   var done = document.getElementById('form-done');
   var resultText = document.getElementById('result-text');
   var statusEl = document.getElementById('copy-status');
+  var sent = document.getElementById('form-sent');
+  var submitBtn = document.getElementById('form-submit');
+  var formShownAt = Date.now();
   var MAIL = /*cms:contact.email*/'timokotte12@gmail.com'/*/cms*/;
 
   function setErr(id, inputId, msg) {
@@ -1554,9 +1572,9 @@
     else { e.hidden = true; e.textContent = ''; i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
     return !msg;
   }
-  ['f-name', 'f-mail', 'f-text'].forEach(function (id) {
+  ['f-name', 'f-mail', 'f-telefon', 'f-text'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function () {
-      var map = { 'f-name': 'e-name', 'f-mail': 'e-mail', 'f-text': 'e-text' };
+      var map = { 'f-name': 'e-name', 'f-mail': 'e-mail', 'f-telefon': 'e-telefon', 'f-text': 'e-text' };
       setErr(map[id], id, '');
     });
   });
@@ -1569,24 +1587,63 @@
     var name = document.getElementById('f-name').value.trim();
     var firma = document.getElementById('f-firma').value.trim();
     var mail = document.getElementById('f-mail').value.trim();
+    var telefon = document.getElementById('f-telefon').value.trim();
     var text = document.getElementById('f-text').value.trim();
     var paketEl = form.querySelector('input[name="paket"]:checked');
     var paket = paketEl ? paketEl.value : 'Weiß ich noch nicht';
     var okName = setErr('e-name', 'f-name', name ? '' : 'Bitte nennen Sie mir Ihren Namen.');
     var okMail = setErr('e-mail', 'f-mail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? '' : 'Bitte geben Sie eine gültige E-Mail-Adresse an.');
+    var okTel = setErr('e-telefon', 'f-telefon', !telefon || /^[+0-9 ()\/-]{5,40}$/.test(telefon) ? '' : 'Bitte nur Ziffern, Leerzeichen und + ( ) / -');
     var okText = setErr('e-text', 'f-text', text.length >= 10 ? '' : 'Bitte beschreiben Sie Ihr Projekt in mindestens einem Satz.');
     var okConsent = setErr('e-consent', 'f-consent', document.getElementById('f-consent').checked ? '' : 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.');
-    if (!(okName && okMail && okText && okConsent)) {
+    if (!(okName && okMail && okTel && okText && okConsent)) {
       var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus();
       return;
     }
     var body = 'Moin Timo,\n\nich interessiere mich für: ' + paket + '\n\nName: ' + name +
-      (firma ? '\nBetrieb / Verein: ' + firma : '') + '\nE-Mail: ' + mail + '\n\nProjektwunsch:\n' + text + '\n\nViele Grüße\n' + name;
+      (firma ? '\nBetrieb / Verein: ' + firma : '') + '\nE-Mail: ' + mail + (telefon ? '\nTelefon: ' + telefon : '') + '\n\nProjektwunsch:\n' + text + '\n\nViele Grüße\n' + name;
     var subject = 'Anfrage über kotte-webhus.de' + (firma ? ' – ' + firma : ' – ' + name);
     resultText.value = body;
     document.getElementById('mailto-btn').setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+
+    // Send to the own server (Caddy -> dashboard). If that is not possible, fall back to the prepared e-mail.
+    submitBtn.setAttribute('aria-busy', 'true');
+    var payload = { name: name, firma: firma, mail: mail, telefon: telefon, paket: paket, text: text, consent: true,
+      website: document.getElementById('f-website').value, t: Date.now() - formShownAt };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    fetch('/api/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) { return { status: res.status, data: data }; });
+      })
+      .then(function (r) {
+        if (r.status === 201 || r.status === 200) { showSent(); return; }
+        if (r.status === 422 && r.data && r.data.errors) {
+          var map = { name: ['e-name', 'f-name'], mail: ['e-mail', 'f-mail'], telefon: ['e-telefon', 'f-telefon'], text: ['e-text', 'f-text'], consent: ['e-consent', 'f-consent'] };
+          var shown = false;
+          Object.keys(r.data.errors).forEach(function (k) { if (map[k]) { setErr(map[k][0], map[k][1], r.data.errors[k]); shown = true; } });
+          if (shown) { var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
+        }
+        showFallback(r.status === 429 ? 'Es wurden gerade sehr viele Anfragen gesendet.' : '');
+      })
+      .catch(function () { showFallback(''); })
+      .then(function () { if (timer) clearTimeout(timer); submitBtn.removeAttribute('aria-busy'); });
+  });
+
+  function showSent() {
+    form.hidden = true; done.hidden = true; sent.hidden = false;
+    sent.focus({ preventScroll: true }); sent.scrollIntoView({ block: 'nearest' });
+  }
+  function showFallback(reason) {
+    var r = document.getElementById('done-reason');
+    r.textContent = (reason ? reason + ' ' : '') + 'Die Anfrage konnte gerade nicht direkt gesendet werden. Bitte schicken Sie sie per E-Mail.';
+    r.hidden = false;
     form.hidden = true; done.hidden = false; statusEl.textContent = '';
     done.scrollIntoView({ block: 'nearest' });
+  }
+  document.getElementById('form-again').addEventListener('click', function () {
+    form.reset(); form.hidden = false; sent.hidden = true; formShownAt = Date.now();
+    document.getElementById('f-name').focus();
   });
 
   document.getElementById('copy-result').addEventListener('click', function () {
@@ -1595,7 +1652,7 @@
     });
   });
   document.getElementById('form-reset').addEventListener('click', function () {
-    form.reset(); form.hidden = false; done.hidden = true;
+    form.reset(); form.hidden = false; done.hidden = true; formShownAt = Date.now();
     document.getElementById('f-name').focus();
   });
   /* ---------- Inhaltsverzeichnis der Rechtstexte ---------- */
