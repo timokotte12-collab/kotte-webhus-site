@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kotte dat Webhus: handwerkliches Webdesign und dauerhafte Betreuung für Betriebe, Dienstleister und Vereine im Emsland. Festpreise, direkt vor Ort in Haren (Ems).">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Kotte dat Webhus</title>
+<style id="fonts">@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}</style>
+<style>
+  /* Layout concept: dunkle Anthrazit-Bühne, eine feste Glas-Navigation, sechs per Hash gesteuerte Ansichten
+     (home, leistungen, ablauf, ueber-mich, kontakt, rechtliches). Smaragd-Cyan nur für Aktionen, Status und je ein Highlight-Wort pro Seite. */
+  :root {
+    --bg: #0a0c10;
+    --bg-2: #10131a;
+    --card: rgba(255, 255, 255, 0.035);
+    --line: rgba(255, 255, 255, 0.085);
+    --line-hi: rgba(255, 255, 255, 0.17);
+    --fg: #eef3f6;
+    --muted: #9aa5b1;
+    --dim: #6f7a87;
+    --accent: #2ee6b6;
+    --accent-2: #22d3ee;
+    --accent-ink: #03140f;
+    --glow: rgba(46, 230, 182, 0.38);
+    --danger: #ff9aa7;
+    --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    color-scheme: dark;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 60; background: var(--bg);
+  }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  .site { position: relative; overflow-x: clip; min-height: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: rgba(46, 230, 182, 0.28); }
+
+  /* ---------- Hintergrund ---------- */
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; display: block; border-radius: 50%; filter: blur(90px); opacity: 0.55; }
+  .b1 { width: 46vmax; height: 46vmax; left: -12vmax; top: -20vmax;
+        background: radial-gradient(circle, rgba(46, 230, 182, 0.42), transparent 65%);
+        animation: drift1 24s ease-in-out infinite alternate; }
+  .b2 { width: 40vmax; height: 40vmax; right: -14vmax; top: 6vmax;
+        background: radial-gradient(circle, rgba(34, 211, 238, 0.34), transparent 65%);
+        animation: drift2 28s ease-in-out infinite alternate; }
+  .b3 { width: 34vmax; height: 34vmax; left: 28%; bottom: -22vmax;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.16), transparent 65%);
+        animation: drift1 32s ease-in-out infinite alternate-reverse; }
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px; opacity: 0.45;
+    -webkit-mask-image: radial-gradient(ellipse 75% 50% at 50% 0%, #000, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 50% at 50% 0%, #000, transparent 78%);
+  }
+  @keyframes drift1 { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(6vmax, 5vmax, 0); } }
+  @keyframes drift2 { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-6vmax, 4vmax, 0); } }
+
+  /* ---------- Grundbausteine ---------- */
+  .wrap {
+    width: 100%; max-width: 1152px; margin-left: auto; margin-right: auto; box-sizing: border-box;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .section { padding-block: clamp(48px, 8vw, 104px); }
+  .section-tight { padding-block: clamp(32px, 5vw, 64px); }
+  .h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.45rem, 6.2vw, 4.5rem);
+        line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; margin: 0; }
+  .h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4.2vw, 3rem);
+        line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; margin: 0; }
+  .h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
+  .lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.65; color: var(--muted); margin: 0; }
+  .body-text { color: var(--muted); margin: 0; }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .grad-text { background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mono { font-family: var(--font-mono); }
+  .measure { max-width: 62ch; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+    border: 1px solid var(--line-hi); border-radius: 999px; background: rgba(255, 255, 255, 0.04);
+    font-size: 0.85rem; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--glow); animation: ping 2.4s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(46, 230, 182, 0.55); } 80%, 100% { box-shadow: 0 0 0 10px rgba(46, 230, 182, 0); } }
+
+  .ico { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; }
+  .ico .ic { width: 100%; height: 100%; display: block; }
+  .ico-box {
+    width: 46px; height: 46px; border-radius: 14px; flex: none; display: grid; place-items: center;
+    background: rgba(46, 230, 182, 0.09); border: 1px solid rgba(46, 230, 182, 0.28); color: var(--accent);
+  }
+  .ico-box .ico { width: 22px; height: 22px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; cursor: pointer;
+    padding: 0.85rem 1.35rem; border-radius: 999px; border: 1px solid transparent;
+    font-family: var(--font-body); font-weight: 600; font-size: 0.95rem; line-height: 1.2; white-space: nowrap;
+    transition: transform 0.25s ease, box-shadow 0.3s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink);
+                 box-shadow: 0 8px 28px -10px var(--glow); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(46, 230, 182, 0.14), 0 14px 40px -8px var(--glow); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.035); border-color: var(--line-hi); color: var(--fg); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.075); transform: translateY(-2px); }
+  .btn-sm { padding: 0.6rem 1.05rem; font-size: 0.88rem; }
+  .btn-block { width: 100%; }
+  .btn .ico { width: 18px; height: 18px; transition: transform 0.25s ease; }
+  .btn:hover .ico-arrow { transform: translateX(3px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent-2); outline-offset: 3px;
+  }
+
+  /* Glaskarten */
+  .glass {
+    position: relative; border: 1px solid var(--line); border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.02));
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+  }
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(46, 230, 182, 0.11), transparent 60%);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .glass > * { position: relative; z-index: 1; }
+  .glass:hover { transform: translateY(-4px) scale(1.012); border-color: var(--line-hi); box-shadow: 0 24px 60px -28px var(--glow); }
+  .glass:hover::before { opacity: 1; }
+  .glass-static:hover { transform: none; box-shadow: none; }
+  .pad { padding: clamp(22px, 3vw, 32px); }
+
+  /* Ansichten und Scroll-Animation */
+  .view { display: block; }
+  .view.is-active { animation: viewIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes viewIn { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes rise { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 32%; }
+  }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: rgba(10, 12, 16, 0.68); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-link {
+    padding: 0.5rem 0.9rem; border-radius: 999px; color: var(--muted); font-size: 0.92rem; font-weight: 500;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .nav-link:hover { color: var(--fg); background: rgba(255, 255, 255, 0.05); }
+  .nav-link[aria-current="page"] { color: var(--fg); background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 -2px 0 var(--accent); }
+  .menu-btn {
+    display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; cursor: pointer;
+    border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04); color: var(--fg);
+  }
+  .menu-btn .ico { width: 22px; height: 22px; }
+  .mobile-menu { border-top: 1px solid var(--line); background: rgba(10, 12, 16, 0.97); }
+  .mobile-menu .wrap { display: grid; gap: 4px; padding-block: 12px 18px; }
+  .mobile-link { display: block; padding: 0.85rem 0.9rem; border-radius: 14px; font-weight: 500; color: var(--muted); }
+  .mobile-link[aria-current="page"] { color: var(--fg); background: rgba(255, 255, 255, 0.07); }
+
+  /* ---------- Hero ---------- */
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.9rem 0.5rem 0.75rem;
+    border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+    font-size: 0.88rem; color: var(--fg);
+  }
+  .badge .ico { color: var(--accent); width: 18px; height: 18px; }
+
+  .hero-visual { position: relative; min-width: 0; }
+  .hero-visual::before {
+    content: ""; position: absolute; inset: 8% 6% -6%; z-index: 0; border-radius: 40px;
+    background: radial-gradient(circle at 50% 40%, rgba(46, 230, 182, 0.3), rgba(34, 211, 238, 0.14) 45%, transparent 70%);
+    filter: blur(40px);
+  }
+  .browser {
+    position: relative; z-index: 1; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-hi);
+    background: #0d1016; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hero-visual:hover .browser { transform: scale(1.015) rotate(-0.4deg); }
+  .browser-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+  .browser-bar > span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+  .browser-bar .url {
+    margin-left: 10px; flex: 1; min-width: 0; text-align: center; padding: 4px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05); font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .slot { position: relative; }
+  .slot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .mk { padding: 18px; display: grid; gap: 14px; }
+  .mk-nav { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; color: #dfe7ec; }
+  .mk-nav .sp { flex: 1; }
+  .mk-nav .nl { width: 28px; height: 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.2); }
+  .mk-hero {
+    border-radius: 16px; padding: clamp(18px, 4vw, 30px); display: grid; gap: 10px; justify-items: start;
+    background: linear-gradient(135deg, rgba(46, 230, 182, 0.22), rgba(34, 211, 238, 0.1) 55%, rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(46, 230, 182, 0.25);
+  }
+  .mk-hero small { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; color: var(--accent); }
+  .mk-hero strong { font-family: var(--font-display); font-size: clamp(1.35rem, 3.4vw, 2rem); line-height: 1.05; letter-spacing: -0.03em; }
+  .mk-btn { padding: 6px 14px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
+  .mk-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .mk-card { border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.035); padding: 12px; display: grid; gap: 7px; }
+  .mk-card .ic-d { width: 20px; height: 20px; border-radius: 7px; background: rgba(34, 211, 238, 0.3); }
+  .sk { display: block; height: 5px; border-radius: 9px; background: currentColor; opacity: 0.22; }
+  .sk.w60 { width: 60%; } .sk.w80 { width: 80%; } .sk.w40 { width: 40%; }
+
+  .float-chip {
+    position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem 0.55rem 0.7rem;
+    border-radius: 14px; font-size: 0.82rem; font-weight: 500;
+    background: rgba(16, 19, 26, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid var(--line-hi); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    animation: floaty 6s ease-in-out infinite alternate;
+  }
+  .float-chip .ico { width: 18px; height: 18px; color: var(--accent); }
+  .fc-1 { right: 8px; top: -14px; }
+  .fc-2 { left: 8px; bottom: -14px; animation-delay: -3s; }
+  @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+  /* Referenz-Kacheln */
+  .tile { overflow: hidden; display: block; }
+  .tile-shot { aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; position: relative; border-bottom: 1px solid var(--line); }
+  .tile-shot > .t { position: absolute; inset: 0; padding: 16px; display: grid; gap: 10px; align-content: start; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .glass.tile:hover .tile-shot > .t { transform: scale(1.06); }
+  .tile-body { padding: 18px 20px 20px; display: grid; gap: 4px; }
+  .tile-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .t1 { background: #14110e; color: #f3ece3; }
+  .t1 .bar { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .t1 .blk { border-radius: 10px; padding: 16px; background: linear-gradient(135deg, #d4873a, #f0b363); color: #1b1208; display: grid; gap: 6px; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.05; text-transform: uppercase; }
+  .t1 .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .t1 .row span.c { height: 34px; border-radius: 8px; background: rgba(255, 255, 255, 0.1); display: block; }
+  .t2 { background: #073d22; color: #d9f5e8; }
+  .t2 .hd { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+  .t2 .ev { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); }
+  .t2 .dt { width: 40px; height: 34px; border-radius: 8px; background: #ffd447; color: #2b2200; display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; }
+  .t3 { background: #0b1b3a; color: #e8ebff; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  .t3 .lt { display: grid; gap: 8px; }
+  .t3 .lt strong { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.08; letter-spacing: -0.03em; }
+  .t3 .circ { aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 200deg, #5b5bf0, #8a4cf0, #22d3ee, #5b5bf0); opacity: 0.9; max-width: 100%; }
+  .t3 .pillb { display: inline-block; padding: 5px 11px; border-radius: 99px; background: #5b5bf0; color: #fff; font-size: 0.62rem; font-weight: 600; justify-self: start; }
+  .tile { cursor: pointer; }
+  .tile:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+  .tile-shot::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(transparent 50%, rgba(5, 7, 10, 0.7)); opacity: 0; transition: opacity 0.3s ease; }
+  .tile:hover .tile-shot::after, .tile:focus-visible .tile-shot::after { opacity: 1; }
+  .tile-open {
+    position: absolute; left: 50%; bottom: 14px; z-index: 3; transform: translate(-50%, 10px); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-weight: 600; font-size: 0.85rem;
+    box-shadow: 0 14px 30px -10px var(--glow); opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .tile-open .ico { width: 16px; height: 16px; }
+  .tile:hover .tile-open, .tile:focus-visible .tile-open { opacity: 1; transform: translate(-50%, 0); }
+  @media (hover: none) { .tile-open { opacity: 1; transform: translate(-50%, 0); } }
+
+  /* ---------- Preise ---------- */
+  .switch { display: inline-flex; align-items: center; gap: 0.85rem; cursor: pointer; padding: 0.55rem 1rem 0.55rem 0.6rem; border: 1px solid var(--line-hi); border-radius: 999px; background: rgba(255, 255, 255, 0.035); font-size: 0.92rem; user-select: none; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .track { width: 44px; height: 26px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); position: relative; transition: background 0.25s ease; flex: none; }
+  .track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .switch input:checked + .track { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .switch input:checked + .track::after { transform: translateX(18px); background: var(--accent-ink); }
+  .switch input:focus-visible + .track { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+
+  .plan { display: flex; flex-direction: column; gap: 22px; height: 100%; box-sizing: border-box; }
+  .plan-featured { border-color: rgba(46, 230, 182, 0.5); box-shadow: 0 0 0 1px rgba(46, 230, 182, 0.14), 0 40px 90px -45px var(--glow); background: linear-gradient(180deg, rgba(46, 230, 182, 0.08), rgba(255, 255, 255, 0.02)); }
+  .plan-flag { position: absolute; right: 18px; top: 18px; z-index: 2; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.65rem; border-radius: 99px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-weight: 500; }
+  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
+  .price-now { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.4rem); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .price-old { font-family: var(--font-mono); font-size: 0.95rem; color: var(--dim); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+  .price-unit { font-size: 0.9rem; color: var(--muted); }
+  .feat { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; flex: 1; align-content: start; }
+  .feat li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0.7rem; align-items: start; font-size: 0.96rem; color: var(--fg); }
+  .feat .ico { color: var(--accent); margin-top: 3px; width: 18px; height: 18px; }
+  .note-box {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: clamp(20px, 3vw, 28px);
+    border-radius: 22px; border: 1px solid rgba(46, 230, 182, 0.35);
+    background: linear-gradient(135deg, rgba(46, 230, 182, 0.12), rgba(34, 211, 238, 0.05));
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  .note-box.is-on { box-shadow: 0 0 0 4px rgba(46, 230, 182, 0.12), 0 30px 80px -40px var(--glow); border-color: var(--accent); }
+  .mini-prices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .mini-price { padding: 0.5rem 0.85rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); font-size: 0.88rem; }
+  .mini-price b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Ablauf ---------- */
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .tl > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; position: relative; }
+  .tl .node {
+    width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; position: relative; z-index: 2;
+    font-family: var(--font-mono); font-weight: 500; font-size: 1rem; color: var(--accent);
+    background: #0f1f1c; border: 1px solid rgba(46, 230, 182, 0.4);
+    box-shadow: 0 0 24px -6px var(--glow);
+  }
+  .tl > li:not(:last-child)::before {
+    content: ""; position: absolute; left: 23.5px; top: 48px; bottom: -18px; width: 1px; z-index: 1;
+    background: linear-gradient(var(--accent), rgba(46, 230, 182, 0.06));
+  }
+  .tl .step { display: grid; gap: 8px; }
+  .step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .phase { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); }
+  .sticky-aside { position: sticky; top: calc(92px + env(safe-area-inset-top, 0px)); }
+
+  /* ---------- Über mich ---------- */
+  .portrait {
+    position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 26px; overflow: hidden;
+    border: 1px solid var(--line-hi);
+    background: radial-gradient(circle at 30% 20%, rgba(46, 230, 182, 0.28), transparent 55%), radial-gradient(circle at 80% 90%, rgba(34, 211, 238, 0.22), transparent 55%), #0f1318;
+  }
+  .portrait .ph { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px; text-align: center; padding: 20px; }
+  .portrait .initials { font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 12vw, 6.5rem); letter-spacing: -0.05em; line-height: 1; }
+  .portrait .cap { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .portrait-tag { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; padding: 0.8rem 1rem; border-radius: 16px; background: rgba(10, 12, 16, 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line-hi); display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem; }
+  .portrait-tag .ico { color: var(--accent); }
+  .map-card svg { width: 100%; height: auto; display: block; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .fact { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); display: grid; gap: 2px; }
+  .fact b { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.02em; }
+  .fact span { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+
+  /* ---------- Kontakt & Formular ---------- */
+  .contact-line { display: flex; align-items: center; gap: 1rem; padding: 18px 20px; }
+  .contact-line .meta { min-width: 0; flex: 1; display: grid; gap: 1px; }
+  .contact-line .label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+  .contact-line .value { overflow-wrap: anywhere; font-weight: 500; }
+  .todo { border-bottom: 1px dashed var(--line-hi); color: var(--muted); font-weight: 400; }
+  .icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; cursor: pointer; border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04); color: var(--fg); flex: none; transition: background 0.2s ease, color 0.2s ease; }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.09); }
+  .icon-btn.ok { color: var(--accent); border-color: var(--accent); }
+  .field { display: grid; gap: 7px; min-width: 0; }
+  .field label, .field .lbl { font-size: 0.88rem; font-weight: 500; color: var(--fg); }
+  .field .opt { color: var(--dim); font-weight: 400; }
+  .input {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--fg);
+    padding: 0.85rem 1rem; border-radius: 14px; border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .input::placeholder { color: var(--dim); }
+  .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(46, 230, 182, 0.14); background: rgba(255, 255, 255, 0.06); }
+  .input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(255, 154, 167, 0.12); }
+  textarea.input { min-height: 150px; resize: vertical; line-height: 1.55; }
+  .err { margin: 0; font-size: 0.84rem; color: var(--danger); min-height: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span { display: inline-block; padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.03); font-size: 0.88rem; color: var(--muted); transition: all 0.2s ease; }
+  .chip:hover span { color: var(--fg); background: rgba(255, 255, 255, 0.07); }
+  .chip input:checked + span { color: var(--fg); border-color: var(--accent); background: rgba(46, 230, 182, 0.14); box-shadow: 0 0 0 3px rgba(46, 230, 182, 0.1); }
+  .chip input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  .consent { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0.75rem; align-items: start; font-size: 0.88rem; color: var(--muted); }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+  .consent a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .result-box { width: 100%; box-sizing: border-box; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--muted); background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; min-height: 190px; resize: vertical; }
+
+  /* ---------- Nextcloud-Dateiaustausch ---------- */
+  .btn-nc { background: #00679e; color: #fff; white-space: normal; text-align: center; box-shadow: 0 10px 28px -12px rgba(0, 103, 158, 0.9); }
+  .btn-nc:hover { background: #0a7ab8; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(0, 103, 158, 0.22), 0 14px 36px -10px rgba(0, 103, 158, 0.8); }
+  .btn-nc .ico-nc { width: 24px; height: 24px; }
+  .text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .text-link:hover { color: var(--accent-2); }
+
+  /* ---------- Footer & Rechtliches ---------- */
+  .footer { border-top: 1px solid var(--line); background: rgba(10, 12, 16, 0.6); }
+  .foot-link { color: var(--muted); font-size: 0.92rem; cursor: pointer; transition: color 0.2s ease; }
+  .foot-link:hover { color: var(--fg); }
+  .legal-grid { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .legal-toc {
+    position: sticky; top: calc(92px + env(safe-area-inset-top, 0px)); display: grid; gap: 2px; padding: 14px;
+    border: 1px solid var(--line); border-radius: 18px; background: rgba(255, 255, 255, 0.03);
+    max-height: calc(100vh - 120px); overflow-y: auto;
+  }
+  .legal-toc .toc-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); padding: 4px 10px 8px; margin: 0; }
+  .legal-toc button {
+    text-align: left; font: inherit; font-size: 0.9rem; color: var(--muted); background: none; border: 0; border-radius: 10px;
+    padding: 0.45rem 0.7rem; cursor: pointer; transition: color 0.2s ease, background 0.2s ease;
+  }
+  .legal-toc button:hover { color: var(--fg); background: rgba(255, 255, 255, 0.06); }
+  .legal-body { display: grid; gap: 16px; min-width: 0; }
+  .legal-sec { padding: clamp(22px, 3vw, 34px); scroll-margin-top: calc(88px + env(safe-area-inset-top, 0px)); }
+  .legal-sec h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.55rem); letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 0.9rem; display: flex; gap: 0.8rem; align-items: baseline; }
+  .legal-sec h2 .no { font-family: var(--font-mono); font-weight: 500; font-size: 0.85rem; color: var(--accent); flex: none; }
+  .legal-sec h3 { font-weight: 600; font-size: 1rem; margin: 1.2rem 0 0.35rem; color: var(--fg); }
+  .legal-sec p, .legal-sec li, .legal-sec dd { color: #c3ccd6; margin: 0 0 0.8rem; font-size: 0.98rem; line-height: 1.7; }
+  .legal-sec p:last-child { margin-bottom: 0; }
+  .legal-sec ul { margin: 0 0 0.8rem; padding-left: 1.25rem; list-style: disc; }
+  .legal-sec li { margin-bottom: 0.4rem; }
+  .legal-sec li::marker { color: var(--accent); }
+  .legal-sec a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .legal-sec strong { color: var(--fg); font-weight: 600; }
+  .kv { display: grid; margin: 0; }
+  .kv > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .kv > div:first-child { border-top: 0; padding-top: 0; }
+  .kv dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); padding-top: 0.3rem; }
+  .kv dd { margin: 0; color: var(--fg); }
+  .legal-sec .kv dd { color: var(--fg); margin: 0; }
+  .fill { padding: 0.05em 0.4em; border-radius: 6px; border-bottom: 1px dashed #ffc857; background: rgba(255, 200, 87, 0.12); color: #ffd98a; }
+  .callout { padding: 1rem 1.2rem; border-radius: 16px; border: 1px solid rgba(46, 230, 182, 0.3); background: linear-gradient(135deg, rgba(46, 230, 182, 0.1), rgba(34, 211, 238, 0.04)); }
+  .callout p { margin-bottom: 0.5rem; }
+  .stand { font-family: var(--font-mono); font-size: 0.78rem; color: var(--dim); letter-spacing: 0.06em; }
+  @media (max-width: 1023px) {
+    .legal-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .legal-toc { position: static; display: flex; overflow-x: auto; max-height: none; gap: 6px; padding: 10px; }
+    .legal-toc .toc-label { display: none; }
+    .legal-toc button { white-space: nowrap; border: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) { .kv > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+  /* ---------- Beispiel-Popup ---------- */
+  html.modal-open { overflow: hidden; }
+  .modal {
+    position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(4, 6, 9, 0.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: fadeIn 0.3s ease both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(26px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .modal-panel {
+    position: relative; z-index: 1; width: 100%; max-width: 1240px; height: 100%; max-height: 920px; display: flex; flex-direction: column;
+    border-radius: 22px; overflow: hidden; border: 1px solid var(--line-hi); background: #0c0f14;
+    box-shadow: 0 60px 140px -30px rgba(0, 0, 0, 0.9); animation: modalIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .modal-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.035); }
+  .modal-dots { display: flex; gap: 7px; flex: none; }
+  .modal-dots span { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+  .modal-url { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); overflow: hidden; white-space: nowrap; }
+  .modal-url .ico { width: 14px; height: 14px; color: var(--accent); }
+  .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04); }
+  .seg button { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.42rem 0.85rem; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; white-space: nowrap; }
+  .seg button:hover { color: var(--fg); }
+  .seg button[aria-pressed="true"] { background: rgba(46, 230, 182, 0.16); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(46, 230, 182, 0.4); }
+  .seg button .ico { width: 16px; height: 16px; }
+  .modal-stage { flex: 1; min-height: 0; display: flex; justify-content: center; background: #080a0e; background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 22px 22px; }
+  .device { flex: none; width: 100%; height: 100%; overflow: hidden; background: #fff; transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.5s ease, border-radius 0.5s ease, border-width 0.5s ease; border: 0 solid #1b2028; box-sizing: border-box; }
+  .device.mobile { width: 392px; max-width: 100%; height: calc(100% - 28px); margin-top: 14px; border-width: 8px; border-radius: 34px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+  .device iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+  .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+  .modal-foot .seg { max-width: 100%; overflow-x: auto; }
+  @media (max-width: 720px) {
+    .modal-url { display: none; }
+    .modal-bar .seg { display: none; }
+    .modal-bar { justify-content: space-between; }
+  }
+  @media (max-width: 640px) {
+    .modal { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+    .modal-panel { border-radius: 0; max-height: none; border-width: 0; }
+    .modal-foot { padding-inline: max(12px, env(safe-area-inset-left, 0px)); }
+    .modal-foot .btn { width: 100%; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .facts { grid-template-columns: 1fr; }
+    .note-box { grid-template-columns: 1fr; }
+    .fc-1 { right: 4px; } .fc-2 { left: 4px; }
+    .mk-cards { gap: 6px; }
+    .brand span.bn { font-size: 1.02rem; }
+  }
+  @media (max-width: 380px) { .brand span.bn { font-size: 0.95rem; } .brand svg { width: 30px; height: 30px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SF Mono,Menlo,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.block{display:block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-14{gap:3.5rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.text-wrap{text-wrap:wrap}.border{border-width:1px}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.text-sm{font-size:.875rem;line-height:1.25rem}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-\[1\.3fr_1fr_1fr\]{grid-template-columns:1.3fr 1fr 1fr}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:inline-flex{display:inline-flex}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-\[1\.05fr_\.95fr\]{grid-template-columns:1.05fr .95fr}.lg\:grid-cols-\[minmax\(0\2c \.85fr\)_minmax\(0\2c 1\.15fr\)\]{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.lg\:grid-cols-\[minmax\(0\2c \.8fr\)_minmax\(0\2c 1\.2fr\)\]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.lg\:grid-cols-\[minmax\(0\2c 1\.35fr\)_minmax\(0\2c \.65fr\)\]{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}.lg\:grid-cols-\[minmax\(0\2c 1fr\)_auto\]{grid-template-columns:minmax(0,1fr) auto}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:gap-16{gap:4rem}.lg\:gap-8{gap:2rem}}</style>
+
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="grid-lines"></div></div>
+
+<div class="site">
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#home" class="brand" aria-label="Kotte dat Webhus, zur Startseite">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="lg-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6b6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          <rect width="32" height="32" rx="10" fill="url(#lg-brand)"/>
+          <path d="M8.5 15.2 16 8.6l7.5 6.6V23a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" fill="none" stroke="#03140f" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M13.5 24v-5.2h5V24" fill="none" stroke="#03140f" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="bn">Kotte dat Webhus</span>
+      </a>
+      <nav class="nav-links hidden md:flex" aria-label="Hauptnavigation">
+        <a class="nav-link" href="#home" data-route="home">Start</a>
+        <a class="nav-link" href="#leistungen" data-route="leistungen">Leistungen</a>
+        <a class="nav-link" href="#ablauf" data-route="ablauf">Ablauf</a>
+        <a class="nav-link" href="#ueber-mich" data-route="ueber-mich">Über mich</a>
+        <a class="nav-link" href="#kontakt" data-route="kontakt">Kontakt</a>
+      </nav>
+      <a class="btn btn-primary btn-sm hidden lg:inline-flex" href="#kontakt">Projekt anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+      <button class="menu-btn md:hidden" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+        <span class="ico" id="menu-ico" data-i="menu"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
+      <div class="wrap">
+        <a class="mobile-link" href="#home" data-route="home">Start</a>
+        <a class="mobile-link" href="#leistungen" data-route="leistungen">Leistungen &amp; Festpreise</a>
+        <a class="mobile-link" href="#ablauf" data-route="ablauf">Der 7-Schritte-Ablauf</a>
+        <a class="mobile-link" href="#ueber-mich" data-route="ueber-mich">Über mich &amp; Emsland</a>
+        <a class="mobile-link" href="#kontakt" data-route="kontakt">Kontakt &amp; Anfrage</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== 1 · STARTSEITE ===================== -->
+    <section id="view-home" class="view is-active" aria-label="Startseite">
+
+      <div class="section" style="padding-bottom: clamp(40px, 6vw, 80px);">
+        <div class="wrap">
+          <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-14 lg:gap-12 items-center">
+
+            <div class="min-w-0">
+              <div class="pill"><span class="dot"></span> Moin aus Haren (Ems)</div>
+              <h1 class="h1 mt-6">Ihre Website. <span class="grad-text">Handgemacht</span> im Emsland.</h1>
+              <p class="lead mt-6 max-w-xl">Handwerkliches Webdesign und dauerhafte technische Betreuung für Betriebe, Dienstleister und Vereine. Ohne Agentur-Overhead, direkt vor Ort.</p>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a class="btn btn-primary" href="#kontakt">Unverbindlich anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+                <a class="btn btn-ghost" href="#leistungen">Festpreise ansehen</a>
+              </div>
+              <ul class="badges mt-10" aria-label="Vertrauensmerkmale">
+                <li class="badge"><span class="ico" data-i="map-pin"></span> Emsland-Fokus</li>
+                <li class="badge"><span class="ico" data-i="euro"></span> Festpreis ab 200 €</li>
+                <li class="badge"><span class="ico" data-i="users"></span> Erstgespräch vor Ort</li>
+                <li class="badge"><span class="ico" data-i="shield-check"></span> DSGVO-konform</li>
+              </ul>
+            </div>
+
+            <!-- Hero-Bild: aktuell ein gebautes Beispiel-Mockup. -->
+            <div class="hero-visual">
+              <!-- Hier eigenes Bild einfügen -->
+              <!-- Tipp: Eigenes Foto oder Screenshot im Ordner bilder/ ablegen und die auskommentierte <img>-Zeile unten aktivieren (src="bilder/DEIN-BILD.jpg"). Aus Datenschutzgründen keine externen Bildquellen einbinden. -->
+              <div class="browser">
+                <div class="browser-bar"><span></span><span></span><span></span><div class="url">kotte-webhus.de/beispiel</div></div>
+                <div class="browser-body slot" data-image-slot="hero">
+                  <!-- <img class="slot-img" src="DEIN-BILD.jpg" alt="Beispiel einer fertigen Website"> -->
+                  <div class="mk">
+                    <div class="mk-nav"><b>Musterbetrieb</b><span class="sp"></span><span class="nl"></span><span class="nl"></span><span class="nl"></span></div>
+                    <div class="mk-hero">
+                      <small>BEISPIEL-ENTWURF</small>
+                      <strong>Handwerk,<br>das bleibt.</strong>
+                      <span class="mk-btn">Termin anfragen</span>
+                    </div>
+                    <div class="mk-cards" style="color:#cfd8de">
+                      <div class="mk-card"><span class="ic-d"></span><span class="sk w80"></span><span class="sk w60"></span></div>
+                      <div class="mk-card"><span class="ic-d"></span><span class="sk w60"></span><span class="sk w80"></span></div>
+                      <div class="mk-card"><span class="ic-d"></span><span class="sk w80"></span><span class="sk w40"></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="float-chip fc-1"><span class="ico" data-i="smartphone"></span> Mobil-optimiert</div>
+              <div class="float-chip fc-2"><span class="ico" data-i="shield-check"></span> DSGVO-konform</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Vorstellung -->
+      <div class="section-tight">
+        <div class="wrap">
+          <div class="reveal grid md:grid-cols-3 gap-5">
+            <article class="glass pad">
+              <div class="ico-box"><span class="ico" data-i="pen-tool"></span></div>
+              <h2 class="h3 mt-5">Handwerklich gebaut</h2>
+              <p class="body-text mt-2">Jede Seite wird von Hand gestaltet und programmiert, mobil optimiert und sauber umgesetzt. Auf dem Smartphone genauso gut wie am Rechner.</p>
+            </article>
+            <article class="glass pad">
+              <div class="ico-box"><span class="ico" data-i="map-pin"></span></div>
+              <h2 class="h3 mt-5">Direkt vor Ort</h2>
+              <p class="body-text mt-2">Ein fester Ansprechpartner aus Haren. Wir sprechen im Betrieb oder im Vereinsheim, ohne Ticketsystem und ohne Zwischenstufen.</p>
+            </article>
+            <article class="glass pad">
+              <div class="ico-box"><span class="ico" data-i="refresh-cw"></span></div>
+              <h2 class="h3 mt-5">Dauerhaft betreut</h2>
+              <p class="body-text mt-2">Updates, Backups und Uptime-Check im Wartungspaket für 20 € im Monat. Damit Ihre Seite aktuell und erreichbar bleibt.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referenz-Vorschau -->
+      <div class="section">
+        <div class="wrap">
+          <div class="reveal flex flex-wrap items-end justify-between gap-4 mb-10">
+            <div class="max-w-xl">
+              <p class="eyebrow">Referenz-Vorschau</p>
+              <h2 class="h2 mt-3">So könnte Ihre Seite aussehen.</h2>
+            </div>
+            <p class="body-text max-w-sm text-sm">Drei Beispiel-Seiten für Betrieb, Verein und Dienstleister. Klicken Sie auf eine Kachel und sehen Sie die ganze Seite.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-5">
+
+            <article class="reveal"><div class="glass tile" role="button" tabindex="0" data-demo="handwerk" aria-label="Beispiel öffnen: Tischlerei Eichenhain">
+              <div class="tile-shot slot" data-image-slot="referenz-1">
+                <!-- Hier eigenes Bild einfügen (Screenshot Referenz 1). Das Popup öffnet die Datei beispiele/handwerk.html -->
+                <!-- <img class="slot-img" src="REFERENZ-1.jpg" alt="Referenz 1"> -->
+                <div class="t t1">
+                  <div class="bar"><span>Eichenhain</span><span class="sk w40" style="width:60px"></span></div>
+                  <div class="blk"><span>Möbel nach Maß.</span><span class="sk w60" style="color:#1b1208"></span></div>
+                  <div class="row"><span class="c"></span><span class="c"></span><span class="c"></span></div>
+                </div>
+                <span class="tile-open"><span class="ico" data-i="eye"></span> Beispiel ansehen</span>
+              </div>
+              <div class="tile-body"><span class="tile-tag">Beispiel · Handwerk</span><span class="font-medium">Tischlerei: Leistungen, Projekte und Terminanfrage</span></div>
+            </div></article>
+            <article class="reveal"><div class="glass tile" role="button" tabindex="0" data-demo="verein" aria-label="Beispiel öffnen: SV Grün-Weiß 1921">
+              <div class="tile-shot slot" data-image-slot="referenz-2">
+                <!-- Hier eigenes Bild einfügen (Screenshot Referenz 2). Das Popup öffnet die Datei beispiele/verein.html -->
+                <!-- <img class="slot-img" src="REFERENZ-2.jpg" alt="Referenz 2"> -->
+                <div class="t t2">
+                  <div class="hd"><span>SV Grün-Weiß</span><span class="sk w40" style="width:50px"></span></div>
+                  <div class="ev"><span class="dt">SA</span><span class="sk w80"></span></div>
+                  <div class="ev"><span class="dt">MI</span><span class="sk w60"></span></div>
+                  <div class="ev"><span class="dt">FR</span><span class="sk w80"></span></div>
+                </div>
+                <span class="tile-open"><span class="ico" data-i="eye"></span> Beispiel ansehen</span>
+              </div>
+              <div class="tile-body"><span class="tile-tag">Beispiel · Verein</span><span class="font-medium">Sportverein: Termine, Mannschaften und Mitgliedschaft</span></div>
+            </div></article>
+            <article class="reveal"><div class="glass tile" role="button" tabindex="0" data-demo="dienstleister" aria-label="Beispiel öffnen: Kontor Beratung">
+              <div class="tile-shot slot" data-image-slot="referenz-3">
+                <!-- Hier eigenes Bild einfügen (Screenshot Referenz 3). Das Popup öffnet die Datei beispiele/dienstleister.html -->
+                <!-- <img class="slot-img" src="REFERENZ-3.jpg" alt="Referenz 3"> -->
+                <div class="t t3">
+                  <div class="lt"><span class="sk w40"></span><strong>Zahlen, die Sie<br>verstehen.</strong><span class="sk w80"></span><span class="pillb">Erstgespräch</span></div>
+                  <div class="circ"></div>
+                </div>
+                <span class="tile-open"><span class="ico" data-i="eye"></span> Beispiel ansehen</span>
+              </div>
+              <div class="tile-body"><span class="tile-tag">Beispiel · Dienstleister</span><span class="font-medium">Beratung: Leistungen, Ablauf und Erstgespräch</span></div>
+            </div></article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abschluss-CTA -->
+      <div class="section-tight" style="padding-bottom: clamp(56px, 8vw, 110px);">
+        <div class="wrap">
+          <div class="reveal glass glass-static pad text-center" style="padding-block: clamp(36px, 6vw, 68px); border-color: rgba(46,230,182,.3);">
+            <h2 class="h2 max-w-2xl mx-auto">Wie soll Ihre Website <span class="grad-text">aussehen</span>?</h2>
+            <p class="lead mt-4 max-w-xl mx-auto">Schreiben Sie mir kurz, worum es geht. Ich melde mich und wir klären alles Weitere persönlich bei Ihnen vor Ort.</p>
+            <div class="mt-8 flex flex-wrap gap-3 justify-center">
+              <a class="btn btn-primary" href="#kontakt">Zur Anfrage <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              <a class="btn btn-ghost" href="#ablauf">So läuft es ab</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2 · LEISTUNGEN & FESTPREISE ===================== -->
+    <section id="view-leistungen" class="view" aria-label="Leistungen und Festpreise" hidden>
+      <div class="section">
+        <div class="wrap">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Leistungen &amp; Festpreise</p>
+            <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);">Klare Preise. <span class="grad-text">Keine Überraschungen.</span></h1>
+            <p class="lead mt-5">Alle Angebote sind Festpreise. Sie wissen vorher, was Ihre Website kostet und was dafür geliefert wird.</p>
+          </div>
+
+          <div class="mt-9">
+            <label class="switch" for="verein-toggle">
+              <input type="checkbox" id="verein-toggle">
+              <span class="track"></span>
+              <span>Ich bin ein Verein <span class="mono" style="color:var(--accent)">−20 %</span></span>
+            </label>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-5 mt-8 items-stretch">
+
+            <div class="reveal min-w-0"><article class="glass pad plan">
+              <div class="ico-box"><span class="ico" data-i="rocket"></span></div>
+              <div>
+                <h2 class="h3">Onepager / Landingpage</h2>
+                <p class="body-text mt-2">Eine Seite, die auf den Punkt kommt. Ideal für Dienstleister, Aktionen und den schnellen Start.</p>
+              </div>
+              <div class="price" data-base="200" data-once="1">
+                <span class="price-old" hidden></span><span class="price-now">200 €</span><span class="price-unit">einmalig</span>
+              </div>
+              <ul class="feat">
+                <li><span class="ico" data-i="check"></span> Mobil-Optimierung</li>
+                <li><span class="ico" data-i="check"></span> Kontaktformular</li>
+                <li><span class="ico" data-i="check"></span> Grund-SEO</li>
+                <li><span class="ico" data-i="clock"></span> Umfang: ca. 10 Std. Aufwand</li>
+              </ul>
+              <a class="btn btn-ghost btn-block" href="#kontakt" data-package="Onepager (200 €)">Onepager anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+            </article></div>
+
+            <div class="reveal min-w-0"><article class="glass pad plan plan-featured">
+              <span class="plan-flag">Empfohlen</span>
+              <div class="ico-box"><span class="ico" data-i="monitor"></span></div>
+              <div>
+                <h2 class="h3">Firmenwebsite</h2>
+                <p class="body-text mt-2">Der komplette Auftritt für Ihren Betrieb, mit eigenem Design und allem, was Kunden suchen.</p>
+              </div>
+              <div class="price" data-base="550" data-once="1">
+                <span class="price-old" hidden></span><span class="price-now">550 €</span><span class="price-unit">einmalig</span>
+              </div>
+              <ul class="feat">
+                <li><span class="ico" data-i="check"></span> Bis zu 7 Unterseiten</li>
+                <li><span class="ico" data-i="check"></span> Individuelles Design</li>
+                <li><span class="ico" data-i="check"></span> DSGVO-konforme Karte</li>
+                <li><span class="ico" data-i="check"></span> Kontaktformular</li>
+                <li><span class="ico" data-i="check"></span> Einweisung</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="#kontakt" data-package="Firmenwebsite (550 €)">Firmenwebsite anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+            </article></div>
+
+            <div class="reveal min-w-0"><article class="glass pad plan">
+              <div class="ico-box"><span class="ico" data-i="wrench"></span></div>
+              <div>
+                <h2 class="h3">Wartungspaket</h2>
+                <p class="body-text mt-2">Ihre Seite bleibt aktuell, gesichert und erreichbar, ohne dass Sie sich kümmern müssen.</p>
+              </div>
+              <div class="price" data-base="20" data-once="0">
+                <span class="price-old" hidden></span><span class="price-now">20 €</span><span class="price-unit">pro Monat</span>
+              </div>
+              <ul class="feat">
+                <li><span class="ico" data-i="check"></span> Updates</li>
+                <li><span class="ico" data-i="check"></span> Backups</li>
+                <li><span class="ico" data-i="check"></span> Uptime-Check</li>
+                <li><span class="ico" data-i="check"></span> Textanpassungen bis 30 Min.</li>
+              </ul>
+              <a class="btn btn-ghost btn-block" href="#kontakt" data-package="Wartungspaket (20 € / Monat)">Wartung anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+            </article></div>
+          </div>
+
+          <!-- Vereins-Hinweis -->
+          <div class="reveal mt-6">
+            <div class="note-box" id="verein-note">
+              <div class="ico-box"><span class="ico" data-i="heart"></span></div>
+              <div class="min-w-0">
+                <h2 class="h3">Vereine erhalten 20 % Rabatt auf Einmalprojekte!</h2>
+                <p class="body-text mt-2">Gilt für Onepager und Firmenwebsite. Das Wartungspaket bleibt bei 20 € im Monat.</p>
+                <div class="mini-prices">
+                  <span class="mini-price">Onepager für Vereine <b>160 €</b></span>
+                  <span class="mini-price">Firmenwebsite für Vereine <b>440 €</b></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individuelle Lösungen -->
+          <div class="reveal mt-6">
+            <div class="glass glass-static pad" style="border-color: rgba(34,211,238,.3);">
+              <div class="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-6 lg:gap-10 items-center">
+                <div class="min-w-0">
+                  <p class="eyebrow">Mehr als im Paket?</p>
+                  <h2 class="h2 mt-3" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem);">Für alles andere finden wir <span class="grad-text">ebenfalls einen Preis</span>.</h2>
+                  <p class="body-text mt-3 max-w-2xl">Ihr Projekt passt nicht genau in ein Paket? Kein Problem. Sagen Sie mir, was Sie brauchen, und wir finden gemeinsam einen passenden Preis dafür.</p>
+                  <ul class="badges mt-5" aria-label="Beispiele für individuelle Lösungen">
+                    <li class="badge"><span class="ico" data-i="shopping-cart"></span> Online-Shop</li>
+                    <li class="badge"><span class="ico" data-i="layers"></span> Mehr Unterseiten</li>
+                    <li class="badge"><span class="ico" data-i="plus"></span> Weitere Wünsche und Funktionen</li>
+                  </ul>
+                </div>
+                <div>
+                  <a class="btn btn-primary" href="#kontakt" data-package="Individuelle Lösung (z. B. Online-Shop)">Individuelles Angebot anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+                  <p class="body-text text-sm mt-3" style="color: var(--dim)">Preis nach Absprache</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="body-text text-sm mt-8 max-w-2xl" style="color: var(--dim)">Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet. Die genannten Preise sind Endpreise.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3 · DER 7-SCHRITTE-ABLAUF ===================== -->
+    <section id="view-ablauf" class="view" aria-label="Der 7-Schritte-Ablauf" hidden>
+      <div class="section">
+        <div class="wrap">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Der Ablauf</p>
+            <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);">Sieben Schritte bis <span class="grad-text">zum Livegang</span>.</h1>
+            <p class="lead mt-5">Transparent, planbar und mit festem Ansprechpartner. Sie wissen jederzeit, wo Ihr Projekt steht.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] gap-10 lg:gap-14 mt-12 items-start">
+            <ol class="tl">
+              <li class="reveal">
+                <span class="node">1</span>
+                <div class="glass pad step">
+                  <div class="step-head"><h2 class="h3">Erstgespräch vor Ort</h2><span class="phase">Planung</span></div>
+                  <p class="body-text">Wir lernen uns bei Ihnen im Betrieb oder Vereinsheim kennen. Sie erzählen, was Sie brauchen, und ich höre zu.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="node">2</span>
+                <div class="glass pad step">
+                  <div class="step-head"><h2 class="h3">Festpreisangebot</h2><span class="phase">Planung</span></div>
+                  <p class="body-text">Sie erhalten ein Angebot mit festem Preis und klarem Leistungsumfang. Kein Kleingedrucktes, keine Nachforderungen.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="node">3</span>
+                <div class="glass pad step">
+                  <div class="step-head"><h2 class="h3">Anzahlung &amp; Daten</h2><span class="phase">Planung</span></div>
+                  <p class="body-text">Mit der Anzahlung starten wir. Ich sage Ihnen genau, welche Texte, Logos und Bilder ich brauche. Wenn Sie eine Nextcloud haben, können Sie diese Dateien direkt <a class="text-link" href="#kontakt">über meine Cloud teilen</a>.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="node">4</span>
+                <div class="glass pad step">
+                  <div class="step-head"><h2 class="h3">Designentwurf</h2><span class="phase">Umsetzung</span></div>
+                  <p class="body-text">Sie sehen, wie Ihre Seite aussehen wird, bevor ein Stück Code entsteht. Änderungswünsche besprechen wir direkt.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="node">5</span>
+                <div class="glass pad step">
+                  <div class="step-head"><h2 class="h3">Programmierung &amp; Test</h2><span class="phase">Umsetzung</span></div>
+                  <p class="body-text">Ich setze den freigegebenen Entwurf um und teste auf Smartphone, Tablet und Desktop.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="node">6</span>
+                <div class="glass pad step">
+                  <div class="step-head"><h2 class="h3">Abnahme &amp; Livegang</h2><span class="phase">Umsetzung</span></div>
+                  <p class="body-text">Sie prüfen alles in Ruhe und geben frei. Danach geht die Seite online und Sie bekommen Ihre Einweisung.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="node">7</span>
+                <div class="glass pad step" style="border-color: rgba(46,230,182,.4);">
+                  <div class="step-head"><h2 class="h3">Wartungsabo</h2><span class="phase">Betrieb</span></div>
+                  <p class="body-text">Updates, Backups und Uptime-Check für 20 € im Monat, damit Ihre Seite dauerhaft läuft und aktuell bleibt.</p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="reveal sticky-aside min-w-0">
+              <div class="glass glass-static pad" style="border-color: rgba(46,230,182,.3);">
+                <div class="ico-box"><span class="ico" data-i="shield-check"></span></div>
+                <h2 class="h3 mt-5">Festpreis von Anfang an</h2>
+                <p class="body-text mt-2">Nach dem Erstgespräch wissen Sie, was es kostet. Ab 200 € für den Onepager, ab 550 € für die Firmenwebsite.</p>
+                <a class="btn btn-primary btn-block mt-6" href="#kontakt">Erstgespräch anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+                <a class="btn btn-ghost btn-block mt-3" href="#leistungen">Alle Preise ansehen</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4 · ÜBER MICH & EMSLAND ===================== -->
+    <section id="view-ueber-mich" class="view" aria-label="Über mich und Emsland" hidden>
+      <div class="section">
+        <div class="wrap">
+          <div class="grid lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] gap-12 lg:gap-16 items-start">
+
+            <div class="min-w-0 lg:sticky" style="top: calc(92px + env(safe-area-inset-top, 0px));">
+              <!-- Hier eigenes Bild einfügen -->
+              <!-- Eigenes Porträtfoto: <img class="slot-img" src="DEIN-FOTO.jpg" alt="Timo Kotte, Inhaber von Kotte dat Webhus">
+                   direkt in den Container "portrait" legen und den Platzhalter-Block ".ph" löschen. -->
+              <div class="portrait" data-image-slot="ueber-mich">
+                <img class="slot-img" src="bilder/timo.jpg" alt="Timo Kotte, Inhaber von Kotte dat Webhus" style="object-position: 50% 15%">
+                <div class="portrait-tag"><span class="ico" data-i="map-pin"></span><span>Timo Kotte · Haren (Ems)</span></div>
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <p class="eyebrow">Über mich &amp; Emsland</p>
+              <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);">Moin, ich bin <span class="grad-text">Timo</span>.</h1>
+              <div class="mt-6 grid gap-4 measure">
+                <p class="lead" style="color: var(--fg);">Ich bin Timo Kotte, 15 Jahre alt, und komme aus Haren (Ems). Kotte dat Webhus ist mein Weg, Webdesign so zu machen, wie ich es für richtig halte: ehrlich, handwerklich und mit direktem Draht zu den Menschen, für die ich arbeite.</p>
+                <p class="body-text">Bei mir gibt es kein Callcenter, kein Ticketsystem und keine Agentur dazwischen. Sie erreichen mich direkt, wir sprechen uns bei Ihnen vor Ort, und Sie kennen Ihren Festpreis, bevor ich die erste Zeile Code schreibe.</p>
+                <p class="body-text">Das Emsland ist mein Zuhause. Ich arbeite für Betriebe, Dienstleister und Vereine aus der Region, weil ich hier die Wege kurz halten und Ihre Seite auch nach dem Livegang weiter betreuen kann.</p>
+              </div>
+
+              <div class="facts mt-8">
+                <div class="fact"><b>Festpreis</b><span>vor Projektstart, ohne Nachforderungen</span></div>
+                <div class="fact"><b>Vor Ort</b><span>Erstgespräch bei Ihnen im Emsland</span></div>
+                <div class="fact"><b>1 Kontakt</b><span>kein Agentur-Overhead dazwischen</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-tight">
+        <div class="wrap">
+          <div class="reveal grid md:grid-cols-3 gap-5">
+            <article class="glass pad">
+              <div class="ico-box"><span class="ico" data-i="pen-tool"></span></div>
+              <h2 class="h3 mt-5">Ehrliche Handarbeit</h2>
+              <p class="body-text mt-2">Ich baue Ihre Seite selbst und sage Ihnen klar, was möglich ist und was nicht.</p>
+            </article>
+            <article class="glass pad">
+              <div class="ico-box"><span class="ico" data-i="message-circle"></span></div>
+              <h2 class="h3 mt-5">Direkt erreichbar</h2>
+              <p class="body-text mt-2">Eine Nachricht, eine Person. Sie sprechen immer mit dem, der Ihre Seite auch gebaut hat.</p>
+            </article>
+            <article class="glass pad">
+              <div class="ico-box"><span class="ico" data-i="map-pin"></span></div>
+              <h2 class="h3 mt-5">Im Emsland verankert</h2>
+              <p class="body-text mt-2">Ich kenne die Region und ihre Betriebe, Vereine und Wege. Persönliche Termine sind für mich selbstverständlich.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top: clamp(32px, 5vw, 64px);">
+        <div class="wrap">
+          <div class="reveal grid lg:grid-cols-2 gap-5 items-stretch">
+            <div class="glass glass-static map-card" style="overflow:hidden;">
+              <!-- Abstrakte Kartenskizze, keine echte Karte. Hier eigenes Bild einfügen (z. B. Foto aus dem Emsland). -->
+              <svg viewBox="0 0 480 300" role="img" aria-label="Skizze: Haren (Ems) an der Ems">
+                <defs>
+                  <linearGradient id="lg-river" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.15"/><stop offset="1" stop-color="#2ee6b6" stop-opacity="0.9"/></linearGradient>
+                </defs>
+                <rect width="480" height="300" fill="#0d1116"/>
+                <g fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                  <path d="M-10 60 C80 30 160 90 250 58 S400 20 490 62"/>
+                  <path d="M-10 110 C90 82 170 138 260 108 S410 74 490 112"/>
+                  <path d="M-10 160 C100 132 180 190 270 158 S420 126 490 164"/>
+                  <path d="M-10 210 C110 184 190 240 280 208 S430 178 490 214"/>
+                  <path d="M-10 260 C120 236 200 290 290 258 S440 232 490 266"/>
+                </g>
+                <path d="M205 310 C190 250 250 220 232 170 S200 120 236 80 S250 20 244 -10" fill="none" stroke="url(#lg-river)" stroke-width="5" stroke-linecap="round"/>
+                <text x="262" y="40" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">EMS</text>
+                <g transform="translate(222 120)">
+                  <circle r="22" fill="#2ee6b6" fill-opacity="0.16"/>
+                  <circle r="10" fill="#2ee6b6" fill-opacity="0.35"/>
+                  <circle r="5" fill="#2ee6b6"/>
+                </g>
+                <text x="252" y="118" fill="#eef3f6" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="20">Haren (Ems)</text>
+                <text x="252" y="138" fill="#9aa5b1" font-family="JetBrains Mono, monospace" font-size="11">52° 47′ N · 7° 14′ O</text>
+                <text x="16" y="284" fill="#6f7a87" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">SKIZZE · NICHT MASSSTÄBLICH</text>
+              </svg>
+            </div>
+            <div class="glass glass-static pad flex flex-col justify-center gap-4" style="border-color: rgba(46,230,182,.3);">
+              <p class="eyebrow">Zuhause im Emsland</p>
+              <h2 class="h2" style="font-size: clamp(1.7rem, 3.4vw, 2.4rem);">Dat Webhus: das Webhaus für die Region.</h2>
+              <p class="body-text">Der Name ist Plattdeutsch und steht für das, was ich mache: Webseiten, die ein Zuhause im Emsland haben, von Menschen gebaut, die man kennt.</p>
+              <div><a class="btn btn-primary" href="#kontakt">Lassen Sie uns reden <span class="ico ico-arrow" data-i="arrow-right"></span></a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5 · KONTAKT & ANFRAGE ===================== -->
+    <section id="view-kontakt" class="view" aria-label="Kontakt und Anfrage" hidden>
+      <div class="section">
+        <div class="wrap">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Kontakt &amp; Anfrage</p>
+            <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);">Erzählen Sie mir <span class="grad-text">von Ihrem Projekt</span>.</h1>
+            <p class="lead mt-5">Ein paar Zeilen genügen. Alles Weitere klären wir persönlich, am liebsten bei Ihnen vor Ort.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-6 lg:gap-8 mt-12 items-start">
+
+            <!-- Kontaktdaten -->
+            <div class="grid gap-4 min-w-0">
+              <div class="glass glass-static contact-line">
+                <div class="ico-box"><span class="ico" data-i="mail"></span></div>
+                <div class="meta"><span class="label">E-Mail</span><a class="value" href="mailto:timokotte12@gmail.com" id="mail-text">timokotte12@gmail.com</a></div>
+                <button type="button" class="icon-btn" data-copy="timokotte12@gmail.com" aria-label="E-Mail-Adresse kopieren"><span class="ico" data-i="copy"></span></button>
+              </div>
+              <div class="glass glass-static contact-line">
+                <div class="ico-box"><span class="ico" data-i="phone"></span></div>
+                <div class="meta"><span class="label">Telefon</span><a class="value" href="tel:+4915751097021">01575 1097021</a></div>
+                <button type="button" class="icon-btn" data-copy="01575 1097021" aria-label="Telefonnummer kopieren"><span class="ico" data-i="copy"></span></button>
+              </div>
+              <div class="glass glass-static contact-line">
+                <div class="ico-box"><span class="ico" data-i="map-pin"></span></div>
+                <div class="meta"><span class="label">Standort</span><span class="value">Adenauerstraße 70, 49733 Haren (Ems)</span></div>
+              </div>
+              <div class="glass glass-static contact-line">
+                <div class="ico-box"><span class="ico" data-i="globe"></span></div>
+                <div class="meta"><span class="label">Web</span><span class="value mono" style="font-size:.95rem">kotte-webhus.de</span></div>
+              </div>
+
+              <!-- Dateiaustausch über Nextcloud (Server-zu-Server-Freigabe).
+                   Die Cloud-ID hinter "sharing#" muss eine von außen erreichbare Adresse sein, keine 192.168.x.x. -->
+              <div class="glass glass-static pad" style="border-color: rgba(34,211,238,.3);">
+                <div class="ico-box"><span class="ico" data-i="cloud-upload"></span></div>
+                <p class="eyebrow mt-5">Dateien austauschen</p>
+                <h2 class="h3 mt-2">Logo, Texte und Fotos direkt in meine Cloud legen.</h2>
+                <p class="body-text mt-3">Nutzen Sie selbst eine Nextcloud? Dann geben Sie Ihre Dateien mit einem Klick für mich frei. Das spart den E-Mail-Anhang, und ich habe alles sauber an einem Ort.</p>
+                <a class="btn btn-nc btn-block mt-5" href="https://nextcloud.com/sharing#tkotte@nextcloud.kotte-truenas.de" target="_blank" rel="noreferrer noopener">
+                  <span class="ico ico-nc" data-i="nextcloud"></span> Dateien über Nextcloud teilen <span class="ico" data-i="external-link"></span>
+                </a>
+                <p class="body-text text-sm mt-4" style="color: var(--dim)">Ohne eigene Nextcloud schicken Sie die Dateien einfach per E-Mail oder bringen sie zum Erstgespräch mit. Der Button führt zu nextcloud.com, erst beim Klick wird eine Verbindung dorthin aufgebaut. <a class="text-link" href="#datenschutz">Mehr im Datenschutz</a>.</p>
+              </div>
+            </div>
+
+            <!-- Formular -->
+            <div class="glass glass-static pad min-w-0" style="border-color: rgba(46,230,182,.28);">
+              <form id="contact-form" novalidate>
+                <!-- Anbindung für den Live-Betrieb: Formular-Dienst (z. B. Formspree/Netlify Forms) hier per fetch() an den eigenen Endpunkt senden. -->
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div class="field">
+                    <label for="f-name">Name</label>
+                    <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required>
+                    <p class="err" id="e-name" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="f-firma">Betrieb / Verein <span class="opt">(optional)</span></label>
+                    <input class="input" id="f-firma" name="firma" type="text" autocomplete="organization" placeholder="Name Ihres Betriebs oder Vereins">
+                  </div>
+                </div>
+
+                <div class="field mt-5">
+                  <label for="f-mail">E-Mail</label>
+                  <input class="input" id="f-mail" name="mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required>
+                  <p class="err" id="e-mail" hidden></p>
+                </div>
+
+                <div class="field mt-5" role="group" aria-labelledby="lbl-paket">
+                  <span class="lbl" id="lbl-paket">Woran denken Sie? <span class="opt">(optional)</span></span>
+                  <div class="chips">
+                    <label class="chip"><input type="radio" name="paket" value="Onepager (200 €)"><span>Onepager</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Firmenwebsite (550 €)"><span>Firmenwebsite</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Wartungspaket (20 € / Monat)"><span>Wartung</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Individuelle Lösung (z. B. Online-Shop)"><span>Individuell / Shop</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Weiß ich noch nicht" checked><span>Weiß ich noch nicht</span></label>
+                  </div>
+                </div>
+
+                <div class="field mt-5">
+                  <label for="f-text">Projektwunsch</label>
+                  <textarea class="input" id="f-text" name="text" placeholder="Was soll Ihre Website leisten? Gibt es schon eine Seite? Bis wann soll es online sein?" required></textarea>
+                  <p class="err" id="e-text" hidden></p>
+                </div>
+
+                <div class="mt-5">
+                  <label class="consent" for="f-consent">
+                    <input type="checkbox" id="f-consent" name="consent" required>
+                    <span>Ich habe die <a href="#datenschutz">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span>
+                  </label>
+                  <p class="err mt-2" id="e-consent" hidden></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-7">Anfrage vorbereiten <span class="ico ico-arrow" data-i="send"></span></button>
+                <p class="body-text text-sm mt-3" style="color: var(--dim)">Das Formular erstellt nur eine fertige E-Mail. Ihre Eingaben werden nicht an meinen Server übertragen.</p>
+              </form>
+
+              <div id="form-done" hidden>
+                <div class="ico-box"><span class="ico" data-i="check"></span></div>
+                <h2 class="h3 mt-5">Ihre Anfrage ist fertig formuliert.</h2>
+                <p class="body-text mt-2">Senden Sie sie mit einem Klick per E-Mail an Timo Kotte. Falls sich kein Mailprogramm öffnet, kopieren Sie den Text und schicken ihn an <span class="mono" style="color:var(--fg)">timokotte12@gmail.com</span>.</p>
+                <textarea class="result-box mt-5" id="result-text" readonly aria-label="Vorbereitete Anfrage"></textarea>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <a class="btn btn-primary" id="mailto-btn" href="mailto:timokotte12@gmail.com">Per E-Mail senden <span class="ico ico-arrow" data-i="send"></span></a>
+                  <button type="button" class="btn btn-ghost" id="copy-result">Text kopieren <span class="ico" data-i="copy"></span></button>
+                  <button type="button" class="btn btn-ghost" id="form-reset">Neu beginnen</button>
+                </div>
+                <p class="body-text text-sm mt-4" id="copy-status" role="status" aria-live="polite" style="min-height:1.4em"></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IMPRESSUM (§ 5 DDG) ===================== -->
+    <section id="view-impressum" class="view" aria-label="Impressum" hidden>
+      <div class="section">
+        <div class="wrap">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Rechtliches</p>
+            <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.6rem);">Impressum</h1>
+            <p class="lead mt-5">Anbieterkennzeichnung gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+          </div>
+          <div class="legal-grid mt-12">
+            <nav class="legal-toc" aria-label="Inhalt des Impressums">
+              <p class="toc-label">Inhalt</p>
+              <button type="button" data-scroll="imp-anbieter">Anbieter</button>
+              <button type="button" data-scroll="imp-kontakt">Kontakt</button>
+              <button type="button" data-scroll="imp-steuer">Umsatzsteuer</button>
+              <button type="button" data-scroll="imp-kammer">Zuständige Kammer</button>
+              <button type="button" data-scroll="imp-inhalt">Inhaltlich verantwortlich</button>
+              <button type="button" data-scroll="imp-streit">Streitbeilegung</button>
+              <button type="button" data-scroll="imp-haftung">Haftung</button>
+              <button type="button" data-scroll="imp-urheber">Urheberrecht</button>
+            </nav>
+            <div class="legal-body">
+
+              <article class="glass glass-static legal-sec" id="imp-anbieter">
+                <h2>Anbieter</h2>
+                <dl class="kv">
+                  <div><dt>Name</dt><dd>Timo Kotte</dd></div>
+                  <div><dt>Unternehmen</dt><dd>Kotte dat Webhus<br>Einzelunternehmen (Kleingewerbe)</dd></div>
+                  <div><dt>Anschrift</dt><dd>Adenauerstraße 70<br>49733 Haren (Ems)<br>Deutschland</dd></div>
+                  <div><dt>Tätigkeit</dt><dd>Webdesign, Webentwicklung und technische Betreuung von Websites</dd></div>
+                </dl>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="imp-kontakt">
+                <h2>Kontakt</h2>
+                <dl class="kv">
+                  <div><dt>Telefon</dt><dd><a href="tel:+4915751097021">01575 1097021</a></dd></div>
+                  <div><dt>E-Mail</dt><dd><a href="mailto:timokotte12@gmail.com">timokotte12@gmail.com</a></dd></div>
+                  <div><dt>Website</dt><dd>kotte-webhus.de</dd></div>
+                </dl>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="imp-steuer">
+                <h2>Umsatzsteuer</h2>
+                <p>Ich bin Kleinunternehmer im Sinne des § 19 UStG. Auf meinen Rechnungen wird daher keine Umsatzsteuer berechnet und ausgewiesen. Die auf dieser Website genannten Preise sind Endpreise.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="imp-kammer">
+                <h2>Zuständige Kammer</h2>
+                <p>Industrie- und Handelskammer Osnabrück – Emsland – Grafschaft Bentheim<br>Neuer Graben 38, 49074 Osnabrück<br>Telefon 0541 353-0<br><a href="https://www.ihk.de/osnabrueck" target="_blank" rel="noopener noreferrer">www.ihk.de/osnabrueck</a></p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="imp-inhalt">
+                <h2>Inhaltlich verantwortlich</h2>
+                <p>Verantwortlich für die Inhalte im Sinne des § 18 Abs. 2 Medienstaatsvertrag (MStV): Timo Kotte, Anschrift wie oben angegeben.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="imp-streit">
+                <h2>Verbraucherstreitbeilegung</h2>
+                <p>Ich bin nicht bereit und, als Kleinstunternehmen, auch nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 Verbraucherstreitbeilegungsgesetz).</p>
+                <p>Zur Information: Die allgemeine Verbraucherschlichtungsstelle ist die Universalschlichtungsstelle des Bundes, Zentrum für Schlichtung e. V., Straßburger Straße 8, 77694 Kehl, <a href="https://www.universalschlichtungsstelle.de" target="_blank" rel="noopener noreferrer">www.universalschlichtungsstelle.de</a>. Die frühere europäische Plattform zur Online-Streitbeilegung (OS-Plattform) wurde zum 20. Juli 2025 eingestellt, ein Link dorthin entfällt.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="imp-haftung">
+                <h2>Haftung</h2>
+                <h3>Haftung für Inhalte</h3>
+                <p>Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach den §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+                <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entferne ich diese Inhalte umgehend.</p>
+                <p>Ich erstelle und pflege die Inhalte mit Sorgfalt. Für die Richtigkeit, Vollständigkeit und Aktualität kann ich dennoch keine Gewähr übernehmen. Maßgeblich sind die Angaben in meinem schriftlichen Angebot.</p>
+                <h3>Haftung für Links</h3>
+                <p>Diese Website enthält vereinzelt Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte kann ich keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren zu diesem Zeitpunkt nicht erkennbar. Eine permanente inhaltliche Kontrolle ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="imp-urheber">
+                <h2>Urheberrecht</h2>
+                <p>Die durch mich erstellten Inhalte und Werke auf diesen Seiten (Texte, Gestaltung, Grafiken, Quellcode) unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Rechteinhabers. Downloads und Kopien sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+                <p>Soweit Inhalte nicht von mir erstellt wurden, werden die Urheberrechte Dritter beachtet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Inhalte umgehend.</p>
+                <h3>Hinweis zu den Beispiel-Seiten</h3>
+                <p>Die im Bereich „Referenz-Vorschau“ gezeigten Beispiel-Seiten sind frei erfundene Entwürfe. Namen, Zahlen, Adressen und Telefonnummern darin sind Platzhalter. Ähnlichkeiten mit realen Unternehmen, Vereinen oder Personen sind zufällig.</p>
+                <p class="stand">Stand: 16. November 2026</p>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DATENSCHUTZERKLÄRUNG (DSGVO) ===================== -->
+    <section id="view-datenschutz" class="view" aria-label="Datenschutzerklärung" hidden>
+      <div class="section">
+        <div class="wrap">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Rechtliches</p>
+            <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.6rem);">Datenschutz&shy;erklärung</h1>
+            <p class="lead mt-5">So gehe ich mit Ihren personenbezogenen Daten um: verständlich, knapp und vollständig.</p>
+            <ul class="badges mt-7" aria-label="Das Wichtigste in Kürze">
+              <li class="badge"><span class="ico" data-i="shield-check"></span> Keine Cookies</li>
+              <li class="badge"><span class="ico" data-i="shield-check"></span> Kein Tracking</li>
+              <li class="badge"><span class="ico" data-i="shield-check"></span> Schriften vom eigenen Server</li>
+              <li class="badge"><span class="ico" data-i="shield-check"></span> Formular ohne Serverübertragung</li>
+            </ul>
+          </div>
+          <div class="legal-grid mt-12">
+            <nav class="legal-toc" aria-label="Inhalt der Datenschutzerklärung">
+              <p class="toc-label">Inhalt</p>
+              <button type="button" data-scroll="ds-1">1 Verantwortlicher</button>
+              <button type="button" data-scroll="ds-2">2 Überblick</button>
+              <button type="button" data-scroll="ds-3">3 Hosting und Logfiles</button>
+              <button type="button" data-scroll="ds-4">4 Schriften und Skripte</button>
+              <button type="button" data-scroll="ds-5">5 Cookies und Tracking</button>
+              <button type="button" data-scroll="ds-6">6 Kontakt, Dateiaustausch</button>
+              <button type="button" data-scroll="ds-7">7 Aufträge und Kunden</button>
+              <button type="button" data-scroll="ds-8">8 Karten und externe Dienste</button>
+              <button type="button" data-scroll="ds-9">9 Beispiel-Seiten</button>
+              <button type="button" data-scroll="ds-10">10 Empfänger, Drittländer</button>
+              <button type="button" data-scroll="ds-11">11 Speicherdauer</button>
+              <button type="button" data-scroll="ds-12">12 Ihre Rechte</button>
+              <button type="button" data-scroll="ds-13">13 Sicherheit, Änderungen</button>
+            </nav>
+            <div class="legal-body">
+
+              <article class="glass glass-static legal-sec" id="ds-1">
+                <h2><span class="no">1</span>Verantwortlicher</h2>
+                <p>Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) und anderer Datenschutzgesetze ist:</p>
+                <dl class="kv">
+                  <div><dt>Name</dt><dd>Timo Kotte, Kotte dat Webhus</dd></div>
+                  <div><dt>Anschrift</dt><dd>Adenauerstraße 70, 49733 Haren (Ems)</dd></div>
+                  <div><dt>Telefon</dt><dd><a href="tel:+4915751097021">01575 1097021</a></dd></div>
+                  <div><dt>E-Mail</dt><dd><a href="mailto:timokotte12@gmail.com">timokotte12@gmail.com</a></dd></div>
+                </dl>
+                <p style="margin-top:.8rem">Ein Datenschutzbeauftragter ist nicht benannt, da hierzu keine gesetzliche Verpflichtung besteht.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-2">
+                <h2><span class="no">2</span>Überblick und Grundsätze</h2>
+                <p>Ich verarbeite personenbezogene Daten nur, soweit das für den Betrieb dieser Website, die Beantwortung Ihrer Anfragen und die Abwicklung von Aufträgen erforderlich ist. Ich setze kein Tracking, keine Webanalyse und keine Werbedienste ein und gebe Ihre Daten nicht zu Werbezwecken weiter.</p>
+                <p>Personenbezogene Daten sind alle Angaben, die sich auf eine identifizierte oder identifizierbare Person beziehen, etwa Name, E-Mail-Adresse, Telefonnummer oder IP-Adresse.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-3">
+                <h2><span class="no">3</span>Hosting und Server-Logfiles</h2>
+                <!-- TODO vor Livegang: Hosting-Anbieter und Speicherdauer eintragen. Mit dem Hoster einen Auftragsverarbeitungsvertrag (Art. 28 DSGVO) abschließen (bieten die meisten Hoster als Klick-Vertrag an). -->
+                <p>Diese Website wird bei <span class="fill">[Name und Sitz des Hosting-Anbieters]</span> gehostet. Beim Aufruf einer Seite erhebt der Webserver automatisch Informationen und speichert sie in sogenannten Server-Logfiles. Das sind:</p>
+                <ul>
+                  <li>IP-Adresse des anfragenden Geräts</li>
+                  <li>Datum und Uhrzeit des Abrufs</li>
+                  <li>aufgerufene Seite oder Datei und übertragene Datenmenge</li>
+                  <li>HTTP-Statuscode</li>
+                  <li>Referrer-URL (die zuvor besuchte Seite)</li>
+                  <li>Browsertyp und -version sowie Betriebssystem</li>
+                </ul>
+                <p>Die Verarbeitung ist technisch erforderlich, um die Website auszuliefern, ihre Stabilität und Sicherheit zu gewährleisten und Angriffe nachzuvollziehen. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und fehlerfreien Betrieb). Eine Zusammenführung mit anderen Daten findet nicht statt.</p>
+                <p><strong>Speicherdauer:</strong> Die Logfiles werden nach <span class="fill">[Speicherdauer laut Hoster, z. B. 7 Tagen]</span> automatisch gelöscht. Mit dem Hosting-Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-4">
+                <h2><span class="no">4</span>Schriftarten, Skripte und lokale Einbindung</h2>
+                <p>Alle Schriftarten, Stylesheets, Skripte und Icons dieser Website werden von meinem eigenen Server ausgeliefert. Es findet <strong>keine Verbindung zu Google Fonts, Content-Delivery-Netzwerken oder anderen Drittservern</strong> statt, und Ihre IP-Adresse wird dafür an niemanden übermittelt. Bilder und Grafiken sind ebenfalls lokal eingebunden.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-5">
+                <h2><span class="no">5</span>Cookies und Tracking</h2>
+                <p>Diese Website setzt keine Cookies und speichert keine Informationen in Ihrem Endgerät (Local Storage o. Ä.), die nicht technisch zwingend erforderlich wären. Es kommen keine Tracking-, Analyse- oder Werbewerkzeuge zum Einsatz. Eine Einwilligungsabfrage (Cookie-Banner) ist deshalb nicht nötig. Sollte sich das künftig ändern, passe ich diese Erklärung an und hole vorab Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO ein.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-6">
+                <h2><span class="no">6</span>Kontaktaufnahme und Dateiaustausch</h2>
+                <h3>Kontaktformular</h3>
+                <p>Das Formular auf der Seite „Kontakt“ überträgt Ihre Eingaben <strong>nicht</strong> an meinen Server. Ihre Angaben (Name, Betrieb oder Verein, E-Mail-Adresse, Projektwunsch) werden ausschließlich in Ihrem Browser zu einem E-Mail-Text zusammengestellt. Bei mir kommen sie erst an, wenn Sie diese E-Mail selbst absenden. Dann gilt der folgende Abschnitt.</p>
+                <!-- Hinweis: Wird später ein Formular-Dienst (z. B. Formspree, Netlify Forms) angebunden, diesen Abschnitt anpassen: Anbieter, Zweck, Rechtsgrundlage, Auftragsverarbeitung, Drittlandübermittlung. -->
+                <h3>E-Mail</h3>
+                <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre E-Mail-Adresse, Ihren Namen und den Inhalt Ihrer Nachricht, um Ihre Anfrage zu beantworten. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, sonst Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
+                <p>Mein E-Mail-Postfach wird bei Google (Gmail) geführt, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann es zu einer Verarbeitung durch die Google LLC in den USA kommen. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission einen Angemessenheitsbeschluss gemäß Art. 45 DSGVO erlassen hat. Bitte beachten Sie, dass normale E-Mails nicht Ende-zu-Ende-verschlüsselt sind. Senden Sie vertrauliche Informationen daher bevorzugt auf anderem Weg.</p>
+                <h3>Telefon</h3>
+                <p>Wenn Sie mich anrufen, verarbeite ich Ihre Rufnummer und die Informationen, die Sie mir im Gespräch mitteilen, um Ihr Anliegen zu bearbeiten. Rechtsgrundlage sind Art. 6 Abs. 1 lit. b oder lit. f DSGVO.</p>
+                <h3>Dateiaustausch über Nextcloud</h3>
+                <p>Für den Austausch von Dateien zu Ihrem Projekt (zum Beispiel Logo, Texte und Bilder) nutze ich eine Nextcloud-Instanz, die ich selbst betreibe. Der Server steht in <span class="fill">[Standort des Servers eintragen]</span>.</p>
+                <p>Der Button „Dateien über Nextcloud teilen“ auf der Seite „Kontakt“ ist ein einfacher Link auf nextcloud.com, die Website der Nextcloud GmbH. Erst wenn Sie ihn anklicken, wird eine Verbindung dorthin aufgebaut, und dabei wird unter anderem Ihre IP-Adresse übertragen. Die Adresse meiner Cloud ist Teil des Links. Dort geben Sie die Adresse Ihrer eigenen Nextcloud ein, um Dateien mit mir zu teilen.</p>
+                <p>Wenn Sie eine Datei mit mir teilen, verarbeitet mein Server Ihre Cloud-ID, die geteilten Dateien und technische Verbindungsdaten (zum Beispiel die IP-Adresse Ihres Servers), damit ich Ihr Projekt bearbeiten kann. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO, sonst Art. 6 Abs. 1 lit. f DSGVO. Geteilte Dateien lösche ich, sobald ich sie für das Projekt nicht mehr brauche. Bitte teilen Sie nur Dateien, die für Ihr Projekt nötig sind.</p>
+                <p><strong>Pflicht zur Bereitstellung:</strong> Sie sind nicht verpflichtet, mir Daten mitzuteilen. Ohne die nötigen Angaben kann ich Ihre Anfrage aber nicht bearbeiten. Ihre Anfragedaten lösche ich, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-7">
+                <h2><span class="no">7</span>Angebote, Aufträge und Kundenprojekte</h2>
+                <p>Wenn Sie ein Angebot anfragen oder mich beauftragen, verarbeite ich die dafür nötigen Daten (Name, Anschrift, Kontaktdaten, Projektangaben, Zahlungsdaten), um den Vertrag zu erfüllen und abzurechnen. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b DSGVO und, für Buchhaltung und Steuern, Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit den gesetzlichen Aufbewahrungspflichten.</p>
+                <p>Erhalte ich im Rahmen von Webdesign, Betreuung oder Wartung Zugriff auf personenbezogene Daten Ihrer Kunden oder Mitglieder, etwa auf Ihrer Website, geschieht das ausschließlich nach Ihrer Weisung und auf Grundlage eines Vertrags zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-8">
+                <h2><span class="no">8</span>Karten, Videos und externe Dienste</h2>
+                <p>Auf dieser Website sind keine Karten, Videos, Social-Media-Plugins, Chat-Widgets oder sonstigen Inhalte von Drittanbietern eingebunden. Links auf andere Websites, etwa zu Behörden, sind einfache Hyperlinks. Eine Verbindung zum fremden Server entsteht erst, wenn Sie den Link anklicken.</p>
+                <p>Sollte ich künftig externe Dienste einbinden, geschieht das datenschutzkonform: Die Inhalte werden erst nach Ihrer aktiven Zustimmung geladen (Zwei-Klick-Lösung). Bis dahin besteht keine Verbindung zum Anbieter, und Ihre IP-Adresse wird nicht übertragen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Diese Erklärung ergänze ich dann entsprechend.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-9">
+                <h2><span class="no">9</span>Beispiel-Seiten</h2>
+                <p>Die Beispiel-Seiten in der Referenz-Vorschau öffnen sich in einem Fenster auf dieser Seite und werden ebenfalls von meinem Server geladen. Die darin enthaltenen Formulare sind reine Muster. Sie übertragen keine Daten und erzeugen keine Nachricht an mich oder Dritte.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-10">
+                <h2><span class="no">10</span>Empfänger und Übermittlung in Drittländer</h2>
+                <p>Empfänger Ihrer Daten sind, soweit erforderlich: der Hosting-Anbieter (siehe Abschnitt 3), der E-Mail-Anbieter (siehe Abschnitt 6) sowie bei Aufträgen Banken, Zahlungsdienstleister und Steuerberater. Eine darüber hinausgehende Weitergabe findet nicht statt. Außerhalb des Europäischen Wirtschaftsraums werden Daten nur im Rahmen des in Abschnitt 6 beschriebenen Data Privacy Frameworks verarbeitet. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-11">
+                <h2><span class="no">11</span>Speicherdauer</h2>
+                <p>Ich speichere personenbezogene Daten nur so lange, wie es der jeweilige Zweck erfordert. Logfiles werden nach der in Abschnitt 3 genannten Frist gelöscht, Anfragedaten nach Abschluss der Bearbeitung. Für Vertrags- und Rechnungsdaten gelten gesetzliche Aufbewahrungsfristen (insbesondere nach Abgabenordnung und Handelsgesetzbuch) von je nach Unterlage sechs bis zehn Jahren. Danach werden die Daten gelöscht.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-12">
+                <h2><span class="no">12</span>Ihre Rechte</h2>
+                <p>Sie haben gegenüber mir folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
+                <ul>
+                  <li><strong>Auskunft</strong> über die gespeicherten Daten (Art. 15 DSGVO)</li>
+                  <li><strong>Berichtigung</strong> unrichtiger Daten (Art. 16 DSGVO)</li>
+                  <li><strong>Löschung</strong> Ihrer Daten (Art. 17 DSGVO)</li>
+                  <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>
+                  <li><strong>Datenübertragbarkeit</strong> in einem gängigen, maschinenlesbaren Format (Art. 20 DSGVO)</li>
+                  <li><strong>Widerruf</strong> einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+                </ul>
+                <div class="callout">
+                  <p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit ich Daten auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) verarbeite, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch einlegen. Ich verarbeite die Daten dann nicht mehr, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+                </div>
+                <p style="margin-top:.9rem">Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an die oben genannten Kontaktdaten.</p>
+                <h3>Beschwerderecht bei der Aufsichtsbehörde</h3>
+                <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Zuständig für mich ist:</p>
+                <p>Landesbeauftragte für den Datenschutz Niedersachsen (LfD)<br>Prinzenstraße 5, 30159 Hannover<br>Telefon 0511 120-4500<br>E-Mail: <a href="mailto:poststelle@lfd.niedersachsen.de">poststelle@lfd.niedersachsen.de</a><br><a href="https://www.lfd.niedersachsen.de" target="_blank" rel="noopener noreferrer">www.lfd.niedersachsen.de</a></p>
+                <p>Sie können sich auch an die Aufsichtsbehörde an Ihrem gewöhnlichen Aufenthaltsort oder Arbeitsplatz wenden.</p>
+              </article>
+
+              <article class="glass glass-static legal-sec" id="ds-13">
+                <h2><span class="no">13</span>Datensicherheit und Änderungen</h2>
+                <!-- Voraussetzung: Die Website wird ausschließlich über HTTPS ausgeliefert (SSL/TLS-Zertifikat beim Hoster aktivieren). -->
+                <p>Diese Website wird über eine verschlüsselte HTTPS-Verbindung ausgeliefert. Ich treffe angemessene technische und organisatorische Maßnahmen, um Ihre Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen.</p>
+                <p>Ich passe diese Datenschutzerklärung an, wenn sich die Website, meine Leistungen oder die Rechtslage ändern. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+                <p class="stand">Stand: 20. November 2026</p>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap" style="padding-block: 48px 40px;">
+      <div class="grid md:grid-cols-[1.3fr_1fr_1fr] gap-10">
+        <div class="min-w-0">
+          <a href="#home" class="brand">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <defs><linearGradient id="lg-brand-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6b6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg-brand-2)"/>
+              <path d="M8.5 15.2 16 8.6l7.5 6.6V23a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" fill="none" stroke="#03140f" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M13.5 24v-5.2h5V24" fill="none" stroke="#03140f" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="bn">Kotte dat Webhus</span>
+          </a>
+          <p class="body-text text-sm mt-4 max-w-xs">Handwerkliches Webdesign und dauerhafte Betreuung für Betriebe, Dienstleister und Vereine im Emsland.</p>
+          <p class="mono text-sm mt-3" style="color: var(--accent)">kotte-webhus.de</p>
+        </div>
+        <div>
+          <p class="eyebrow" style="color: var(--dim)">Seiten</p>
+          <ul class="grid gap-2 mt-4" style="list-style:none;margin:0;padding:0">
+            <li><a class="foot-link" href="#home">Start</a></li>
+            <li><a class="foot-link" href="#leistungen">Leistungen &amp; Festpreise</a></li>
+            <li><a class="foot-link" href="#ablauf">7-Schritte-Ablauf</a></li>
+            <li><a class="foot-link" href="#ueber-mich">Über mich &amp; Emsland</a></li>
+            <li><a class="foot-link" href="#kontakt">Kontakt &amp; Anfrage</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow" style="color: var(--dim)">Kontakt</p>
+          <ul class="grid gap-2 mt-4" style="list-style:none;margin:0;padding:0">
+            <li><a class="foot-link" href="mailto:timokotte12@gmail.com" style="overflow-wrap:anywhere">timokotte12@gmail.com</a></li>
+            <li><a class="foot-link" href="tel:+4915751097021">01575 1097021</a></li>
+            <li class="foot-link">Adenauerstraße 70, 49733 Haren (Ems)</li>
+            <li><a class="foot-link" href="#impressum">Impressum</a></li>
+            <li><a class="foot-link" href="#datenschutz">Datenschutz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 flex flex-wrap items-center justify-between gap-3 text-sm" style="border-top: 1px solid var(--line); color: var(--dim);">
+        <span>© 2026 Timo Kotte · Kotte dat Webhus · <a class="foot-link" href="#impressum">Impressum</a> · <a class="foot-link" href="#datenschutz">Datenschutz</a></span>
+        <span>Kleinunternehmer gemäß § 19 UStG: keine Umsatzsteuer ausgewiesen.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== BEISPIEL-POPUP ===================== -->
+  <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Beispiel-Website" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <div class="modal-bar">
+        <div class="modal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="modal-url"><span class="ico" data-i="lock"></span><span id="demo-url">beispiel.de</span></div>
+        <div class="seg" role="group" aria-label="Darstellung">
+          <button type="button" data-device="desktop" aria-pressed="true"><span class="ico" data-i="monitor"></span>Desktop</button>
+          <button type="button" data-device="mobile" aria-pressed="false"><span class="ico" data-i="smartphone"></span>Smartphone</button>
+        </div>
+        <button type="button" class="icon-btn" id="demo-close" data-close aria-label="Popup schließen"><span class="ico" data-i="x"></span></button>
+      </div>
+      <div class="modal-stage">
+        <div class="device" id="demo-device"><iframe id="demo-frame" title="Beispiel-Website" referrerpolicy="no-referrer"></iframe></div>
+      </div>
+      <div class="modal-foot">
+        <div class="seg" role="group" aria-label="Beispiel wählen">
+          <button type="button" data-demo-tab="handwerk" aria-pressed="true">Handwerk</button>
+          <button type="button" data-demo-tab="verein" aria-pressed="false">Verein</button>
+          <button type="button" data-demo-tab="dienstleister" aria-pressed="false">Dienstleister</button>
+        </div>
+        <a class="btn btn-primary btn-sm" id="demo-cta" href="#kontakt">Solche Seite für mich anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ---------- Lucide-Icons (inline SVG) ---------- */
+  var P = {
+    'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    'check': '<path d="M20 6 9 17l-5-5"/>',
+    'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    'mail': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    'phone': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    'send': '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    'euro': '<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+    'pen-tool': '<path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
+    'rocket': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    'smartphone': '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+    'monitor': '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+    'heart': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    'shopping-cart': '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+    'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+    'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'cloud-upload': '<path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/>',
+    'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    'nextcloud': '<circle cx="4.5" cy="12" r="2.8"/><circle cx="12" cy="12" r="4.4"/><circle cx="19.5" cy="12" r="2.8"/>'
+  };
+  function svg(name) {
+    return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>';
+  }
+  function paintIcons(root) {
+    (root || document).querySelectorAll('[data-i]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-i')); });
+  }
+  paintIcons();
+
+  /* ---------- Routing (Hash-Ansichten) ---------- */
+  var VIEWS = ['home', 'leistungen', 'ablauf', 'ueber-mich', 'kontakt', 'impressum', 'datenschutz'];
+  var menuBtn = document.getElementById('menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  var menuIco = document.getElementById('menu-ico');
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    menuIco.setAttribute('data-i', open ? 'x' : 'menu');
+    paintIcons(menuBtn);
+  }
+  menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'rechtliches') h = 'impressum';
+    if (VIEWS.indexOf(h) === -1) h = 'home';
+    VIEWS.forEach(function (v) {
+      var el = document.getElementById('view-' + v);
+      var on = v === h;
+      el.hidden = !on;
+      el.classList.toggle('is-active', on);
+    });
+    document.querySelectorAll('[data-route]').forEach(function (a) {
+      if (a.getAttribute('data-route') === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    setMenu(false);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- Spotlight-Effekt auf Glaskarten ---------- */
+  document.addEventListener('pointermove', function (e) {
+    var card = e.target.closest ? e.target.closest('.glass') : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  /* ---------- Vereinsrabatt-Schalter ---------- */
+  var toggle = document.getElementById('verein-toggle');
+  var note = document.getElementById('verein-note');
+  var fmt = function (n) { return new Intl.NumberFormat('de-DE').format(n) + ' €'; };
+  function applyPrices() {
+    var on = toggle.checked;
+    document.querySelectorAll('.price[data-base]').forEach(function (p) {
+      var base = parseFloat(p.getAttribute('data-base'));
+      var once = p.getAttribute('data-once') === '1';
+      var old = p.querySelector('.price-old');
+      var now = p.querySelector('.price-now');
+      if (on && once) { old.hidden = false; old.textContent = fmt(base); now.textContent = fmt(Math.round(base * 0.8)); }
+      else { old.hidden = true; now.textContent = fmt(base); }
+    });
+    note.classList.toggle('is-on', on);
+  }
+  toggle.addEventListener('change', applyPrices);
+
+  /* ---------- Paket aus Preiskarte ins Formular übernehmen ---------- */
+  document.querySelectorAll('[data-package]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var val = a.getAttribute('data-package');
+      document.querySelectorAll('input[name="paket"]').forEach(function (r) { r.checked = (r.value === val); });
+    });
+  });
+
+  /* ---------- Kopieren ---------- */
+  function copyText(text, onOk, onFail) {
+    try {
+      navigator.clipboard.writeText(text).then(onOk, onFail);
+    } catch (err) { onFail(); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy'), function () {
+        btn.classList.add('ok'); btn.innerHTML = svg('check');
+        setTimeout(function () { btn.classList.remove('ok'); btn.innerHTML = svg('copy'); }, 1600);
+      }, function () {
+        var m = btn.parentNode.querySelector('.value');
+        var sel = window.getSelection(); var rg = document.createRange(); rg.selectNodeContents(m); sel.removeAllRanges(); sel.addRange(rg);
+      });
+    });
+  });
+
+  /* ---------- Kontaktformular ---------- */
+  var form = document.getElementById('contact-form');
+  var done = document.getElementById('form-done');
+  var resultText = document.getElementById('result-text');
+  var statusEl = document.getElementById('copy-status');
+  var MAIL = 'timokotte12@gmail.com';
+
+  function setErr(id, inputId, msg) {
+    var e = document.getElementById(id), i = document.getElementById(inputId);
+    if (msg) { e.textContent = msg; e.hidden = false; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', id); }
+    else { e.hidden = true; e.textContent = ''; i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
+    return !msg;
+  }
+  ['f-name', 'f-mail', 'f-text'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      var map = { 'f-name': 'e-name', 'f-mail': 'e-mail', 'f-text': 'e-text' };
+      setErr(map[id], id, '');
+    });
+  });
+  document.getElementById('f-consent').addEventListener('change', function () {
+    setErr('e-consent', 'f-consent', '');
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var firma = document.getElementById('f-firma').value.trim();
+    var mail = document.getElementById('f-mail').value.trim();
+    var text = document.getElementById('f-text').value.trim();
+    var paketEl = form.querySelector('input[name="paket"]:checked');
+    var paket = paketEl ? paketEl.value : 'Weiß ich noch nicht';
+    var okName = setErr('e-name', 'f-name', name ? '' : 'Bitte nennen Sie mir Ihren Namen.');
+    var okMail = setErr('e-mail', 'f-mail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? '' : 'Bitte geben Sie eine gültige E-Mail-Adresse an.');
+    var okText = setErr('e-text', 'f-text', text.length >= 10 ? '' : 'Bitte beschreiben Sie Ihr Projekt in mindestens einem Satz.');
+    var okConsent = setErr('e-consent', 'f-consent', document.getElementById('f-consent').checked ? '' : 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.');
+    if (!(okName && okMail && okText && okConsent)) {
+      var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus();
+      return;
+    }
+    var body = 'Moin Timo,\n\nich interessiere mich für: ' + paket + '\n\nName: ' + name +
+      (firma ? '\nBetrieb / Verein: ' + firma : '') + '\nE-Mail: ' + mail + '\n\nProjektwunsch:\n' + text + '\n\nViele Grüße\n' + name;
+    var subject = 'Anfrage über kotte-webhus.de' + (firma ? ' – ' + firma : ' – ' + name);
+    resultText.value = body;
+    document.getElementById('mailto-btn').setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    form.hidden = true; done.hidden = false; statusEl.textContent = '';
+    done.scrollIntoView({ block: 'nearest' });
+  });
+
+  document.getElementById('copy-result').addEventListener('click', function () {
+    copyText(resultText.value, function () { statusEl.textContent = 'Text kopiert.'; }, function () {
+      resultText.focus(); resultText.select(); statusEl.textContent = 'Text markiert. Bitte mit Strg+C bzw. Cmd+C kopieren.';
+    });
+  });
+  document.getElementById('form-reset').addEventListener('click', function () {
+    form.reset(); form.hidden = false; done.hidden = true;
+    document.getElementById('f-name').focus();
+  });
+  /* ---------- Inhaltsverzeichnis der Rechtstexte ---------- */
+  document.querySelectorAll('[data-scroll]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.getAttribute('data-scroll'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ---------- Beispiel-Popup ---------- */
+  var DEMOS = {
+    handwerk: { title: 'Tischlerei Eichenhain', url: 'tischlerei-beispiel.de', src: 'beispiele/handwerk.html' },
+    verein: { title: 'SV Grün-Weiß 1921', url: 'sv-beispiel.de', src: 'beispiele/verein.html' },
+    dienstleister: { title: 'Kontor Beratung', url: 'beratung-beispiel.de', src: 'beispiele/dienstleister.html' }
+  };
+  var modal = document.getElementById('demo-modal');
+  var frame = document.getElementById('demo-frame');
+  var device = document.getElementById('demo-device');
+  var urlEl = document.getElementById('demo-url');
+  var lastTrigger = null;
+
+  function loadDemo(id) {
+    var d = DEMOS[id]; if (!d) return;
+    urlEl.textContent = d.url;
+    frame.setAttribute('title', 'Beispiel-Website: ' + d.title);
+    frame.removeAttribute('srcdoc');
+    /* Im Artifact liegen die Seiten eingebettet vor (DEMO_DOCS), auf der echten Domain werden die Dateien geladen. */
+    if (window.DEMO_DOCS && window.DEMO_DOCS[id]) { frame.srcdoc = window.DEMO_DOCS[id]; }
+    else { frame.src = d.src; }
+    modal.querySelectorAll('[data-demo-tab]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-demo-tab') === id ? 'true' : 'false');
+    });
+  }
+  function openDemo(id, trigger) {
+    lastTrigger = trigger || null;
+    modal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    loadDemo(id);
+    document.getElementById('demo-close').focus();
+  }
+  function closeDemo() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    frame.removeAttribute('srcdoc');
+    frame.src = 'about:blank';
+    if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+  }
+  document.querySelectorAll('.tile[data-demo]').forEach(function (el) {
+    el.addEventListener('click', function () { openDemo(el.getAttribute('data-demo'), el); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDemo(el.getAttribute('data-demo'), el); }
+    });
+  });
+  modal.querySelectorAll('[data-demo-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { loadDemo(b.getAttribute('data-demo-tab')); });
+  });
+  modal.querySelectorAll('[data-device]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-device');
+      device.className = 'device' + (mode === 'mobile' ? ' mobile' : '');
+      modal.querySelectorAll('[data-device]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeDemo); });
+  document.getElementById('demo-cta').addEventListener('click', closeDemo);
+  window.addEventListener('hashchange', closeDemo);
+  window.addEventListener('message', function (e) {
+    if (e.data === 'kdw-contact') { closeDemo(); location.hash = 'kontakt'; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { closeDemo(); return; }
+    if (e.key === 'Tab') {
+      var f = Array.prototype.filter.call(modal.querySelectorAll('button, a[href]'), function (n) { return n.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

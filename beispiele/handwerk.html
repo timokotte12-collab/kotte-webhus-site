@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tischlerei Eichenhain – Beispiel-Entwurf</title>
+<style>@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/barlow-condensed-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-700.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-600.woff2) format('woff2')}</style>
+<style>
+:root{--ink:#14110e;--ink2:#1d1914;--oak:#d4873a;--oak2:#f0b363;--stone:#efebe5;--paper:#faf8f5;--text:#2a241d;--muted:#6b6258;--line:rgba(20,17,14,.12);--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:.005em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:4px;font-weight:600;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;font-family:var(--body)}
+.btn:hover{transform:translateY(-2px)}
+.btn-oak{background:var(--oak);color:#1b1208;box-shadow:0 10px 30px -10px rgba(212,135,58,.7)}
+.btn-oak:hover{background:var(--oak2)}
+.btn-line{border-color:rgba(243,236,227,.35);color:#f3ece3}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.eyebrow{font-family:var(--body);font-weight:600;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oak)}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(20,17,14,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3ece3;border-bottom:1px solid rgba(255,255,255,.07)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:.62rem;letter-spacing:.28em;color:var(--oak);margin-top:3px}
+.logo svg{width:34px;height:34px;flex:none}
+.nav{display:flex;gap:26px;font-size:.92rem;font-weight:500;color:#cfc5b8}
+.nav a:hover{color:#fff}
+.hdr .btn{padding:.6rem 1.1rem;font-size:.8rem}
+
+/* Hero */
+.hero{position:relative;background:var(--ink);color:#f3ece3;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(212,135,58,.28),transparent 65%),repeating-linear-gradient(100deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,96px)}
+.hero h1{font-size:clamp(3rem,8vw,6rem);font-weight:700;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--oak)}
+.hero p.lead{font-size:1.15rem;color:#c9bfb2;max-width:34em;margin-top:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:34px;font-size:.9rem;color:#cfc5b8}
+.trust span{display:inline-flex;align-items:center;gap:.5rem}
+.trust svg{width:18px;height:18px;color:var(--oak)}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.tag{position:absolute;left:-6px;bottom:22px;background:#fff;color:var(--ink);padding:.7rem 1rem;border-radius:6px;box-shadow:0 20px 40px -15px rgba(0,0,0,.6);font-size:.85rem;display:flex;gap:.6rem;align-items:center}
+.tag b{font-family:var(--display);font-size:1.5rem;color:var(--oak);line-height:1}
+
+/* Zahlen */
+.stats{background:var(--ink2);color:#f3ece3;border-top:1px solid rgba(255,255,255,.06)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:34px;padding-bottom:34px}
+.stat b{display:block;font-family:var(--display);font-size:2.6rem;color:var(--oak2);line-height:1}
+.stat span{font-size:.88rem;color:#b9ae9f}
+
+/* Sektionen */
+section{padding:clamp(56px,8vw,104px) 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-top:10px}
+.sec-head p{color:var(--muted);margin-top:14px}
+.services{background:var(--stone)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 50px -28px rgba(20,17,14,.5);border-color:rgba(212,135,58,.6)}
+.ico{width:50px;height:50px;border-radius:10px;background:var(--ink);color:var(--oak2);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:26px;height:26px}
+.card h3{font-size:1.6rem}
+.card p{color:var(--muted);font-size:.97rem;margin:8px 0 14px}
+.more{font-weight:600;font-size:.88rem;color:var(--oak);letter-spacing:.05em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.step{position:relative;padding-top:20px;border-top:3px solid var(--ink)}
+.step .n{font-family:var(--display);font-size:3.6rem;color:var(--oak);line-height:1;font-weight:700}
+.step h3{font-size:1.7rem;margin:6px 0 8px}
+.step p{color:var(--muted)}
+
+/* Projekte */
+.projects{background:var(--ink);color:#f3ece3}
+.projects .sec-head p{color:#b9ae9f}
+.proj{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.pj{position:relative;border-radius:10px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;isolation:isolate}
+.pj::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pj:hover::before{transform:scale(1.08)}
+.pj.a::before{background:repeating-linear-gradient(94deg,rgba(0,0,0,.09) 0 2px,transparent 2px 11px),linear-gradient(140deg,#d39a56,#8a5424)}
+.pj.b::before{background:repeating-linear-gradient(88deg,rgba(0,0,0,.08) 0 1px,transparent 1px 8px),linear-gradient(140deg,#e3c9a0,#b48a55)}
+.pj.c::before{background:repeating-linear-gradient(97deg,rgba(0,0,0,.14) 0 2px,transparent 2px 10px),linear-gradient(140deg,#6b4527,#2f1c0e)}
+.pj div{padding:22px;width:100%;background:linear-gradient(transparent,rgba(10,7,4,.85))}
+.pj h3{font-size:1.6rem}
+.pj span{font-size:.85rem;color:#e7d9c5}
+
+/* CTA + Kontakt */
+.band{background:linear-gradient(120deg,var(--oak),var(--oak2));color:#1b1208;padding:56px 0}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.band h2{font-size:clamp(2rem,4.4vw,3rem);max-width:15em}
+.band .btn{background:var(--ink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.info p{color:var(--muted);margin-top:12px}
+.hours{margin-top:26px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours b{font-weight:600}
+form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;display:grid;gap:16px;box-shadow:0 30px 60px -40px rgba(20,17,14,.5)}
+label{font-size:.85rem;font-weight:600;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:1rem;padding:.8rem .9rem;border:1.5px solid #d9d2c8;border-radius:6px;background:var(--paper);color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--oak);box-shadow:0 0 0 4px rgba(212,135,58,.18)}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:.9rem;color:#2d6a3e;background:#e7f3ea;border-radius:6px;padding:.8rem 1rem}
+footer{background:var(--ink);color:#b9ae9f;padding:34px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a.ex{color:var(--oak2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr}
+ .hero-art{max-width:420px;margin:0 auto;width:100%}
+ .stats .wrap{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr}
+ .proj{grid-template-columns:1fr}
+ .pj{min-height:220px}
+ .contact .wrap{grid-template-columns:1fr}
+ .nav{display:none}
+}
+@media(max-width:480px){.hdr .btn{display:none}.logo{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Tischlerei Eichenhain">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#d4873a" stroke-width="2"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="4" fill="#d4873a"/></svg>
+      <span>Eichenhain<small>Tischlerei · Emsland</small></span>
+    </a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#projekte">Projekte</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-oak" href="#kontakt">Termin vereinbaren</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Tischlerei Eichenhain · Emsland</p>
+      <h1>Möbel nach Maß.<br><em>Handwerk, das bleibt.</em></h1>
+      <p class="lead">Küchen, Treppen, Türen und Möbel, gefertigt in unserer eigenen Werkstatt. Von der ersten Skizze bis zur Montage bei Ihnen zu Hause.</p>
+      <div class="cta">
+        <a class="btn btn-oak" href="#kontakt">Beratungstermin anfragen</a>
+        <a class="btn btn-line" href="#projekte">Projekte ansehen</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Meisterbetrieb</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Festpreis-Angebot</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Montage inklusive</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 480" role="img">
+        <defs>
+          <linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d79a55"/><stop offset="1" stop-color="#8f5624"/></linearGradient>
+          <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5b072"/><stop offset="1" stop-color="#b9772f"/></linearGradient>
+          <pattern id="grain" width="18" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q9 1 18 3" stroke="rgba(60,30,8,.22)" stroke-width="1" fill="none"/></pattern>
+        </defs>
+        <rect x="40" y="30" width="360" height="420" rx="6" fill="url(#w1)"/>
+        <rect x="40" y="30" width="360" height="420" rx="6" fill="url(#grain)"/>
+        <rect x="62" y="52" width="316" height="376" rx="3" fill="#2a1b10"/>
+        <rect x="62" y="150" width="316" height="16" fill="url(#w2)"/>
+        <rect x="62" y="270" width="316" height="16" fill="url(#w2)"/>
+        <rect x="62" y="380" width="316" height="16" fill="url(#w2)"/>
+        <rect x="213" y="166" width="14" height="104" fill="url(#w2)"/>
+        <!-- oben links: Vase + Pflanze -->
+        <path d="M100 150c-6-30-6-60 6-76h18c12 16 12 46 6 76z" fill="#e8e1d4"/>
+        <circle cx="115" cy="62" r="16" fill="#4c8a52"/><circle cx="128" cy="72" r="13" fill="#3d7344"/><circle cx="104" cy="74" r="11" fill="#5a9b60"/>
+        <!-- oben rechts: Bücher -->
+        <rect x="250" y="84" width="16" height="66" rx="2" fill="#c9553b"/><rect x="268" y="98" width="14" height="52" rx="2" fill="#2f6f8f"/><rect x="284" y="78" width="18" height="72" rx="2" fill="#e5b072"/><rect x="304" y="92" width="14" height="58" rx="2" fill="#6a8f4c"/>
+        <path d="M328 150l22-50 22 50z" fill="#f0b363"/><rect x="348" y="90" width="4" height="12" fill="#e5b072"/>
+        <!-- mitte links: Schublade -->
+        <rect x="84" y="186" width="116" height="74" rx="4" fill="url(#w2)"/><rect x="128" y="218" width="28" height="6" rx="3" fill="#2a1b10"/>
+        <!-- mitte rechts: Korb -->
+        <path d="M250 270c0-30 6-52 20-52h74c14 0 20 22 20 52z" fill="#b07a3c"/><path d="M256 240h102M254 254h106" stroke="rgba(60,30,8,.35)" stroke-width="2"/>
+        <!-- unten: Lampe + Kiste -->
+        <rect x="96" y="318" width="76" height="62" rx="4" fill="#d79a55"/><rect x="96" y="318" width="76" height="62" rx="4" fill="url(#grain)"/>
+        <circle cx="300" cy="340" r="24" fill="#f6e3b8"/><rect x="296" y="360" width="8" height="20" fill="#e5b072"/>
+        <ellipse cx="300" cy="340" rx="46" ry="46" fill="#f0b363" opacity=".12"/>
+      </svg>
+      <div class="tag"><b>100%</b><span>Handarbeit<br>aus der Region</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>25+</b><span>Jahre Erfahrung</span></div>
+    <div class="stat"><b>1.200</b><span>Projekte umgesetzt</span></div>
+    <div class="stat"><b>12</b><span>Mitarbeitende im Team</span></div>
+    <div class="stat"><b>5 Jahre</b><span>Gewährleistung</span></div>
+  </div>
+</div>
+
+<section class="services" id="leistungen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Leistungen</p>
+      <h2>Was wir für Sie bauen</h2>
+      <p>Alles aus einer Hand: Planung, Fertigung und Einbau. Jedes Stück entsteht nach Ihren Maßen und Wünschen.</p>
+    </div>
+    <div class="grid4">
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></div><h3>Küchen</h3><p>Maßgefertigte Küchen, die zu Ihrem Alltag und Ihrem Raum passen.</p><a class="more" href="#kontakt">Anfragen →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h4v-4h4v-4h4V9h4V5h2"/></svg></div><h3>Treppen</h3><p>Holztreppen mit Charakter: gerade, gewendelt oder freitragend.</p><a class="more" href="#kontakt">Anfragen →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="1"/><circle cx="15" cy="12" r="1"/></svg></div><h3>Fenster &amp; Türen</h3><p>Energieeffizient, einbruchhemmend und langlebig verarbeitet.</p><a class="more" href="#kontakt">Anfragen →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>Möbel nach Maß</h3><p>Schränke, Regale und Garderoben, die jede Nische nutzen.</p><a class="more" href="#kontakt">Anfragen →</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Ablauf</p>
+      <h2>So kommt Ihr Projekt zu Ihnen</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Beratung vor Ort</h3><p>Wir kommen zu Ihnen, messen aus und hören zu. Sie bekommen erste Ideen und ehrliche Einschätzungen.</p></div>
+      <div class="step"><div class="n">02</div><h3>Planung &amp; Angebot</h3><p>Sie erhalten eine Zeichnung und ein Festpreis-Angebot. Erst wenn alles passt, legen wir los.</p></div>
+      <div class="step"><div class="n">03</div><h3>Fertigung &amp; Montage</h3><p>Wir bauen in der eigenen Werkstatt und montieren sauber bei Ihnen. Zum Schluss gehen wir alles gemeinsam durch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projekte">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Projekte</p>
+      <h2>Ausgewählte Arbeiten</h2>
+      <p>Drei Beispiele aus unserer Werkstatt. Weitere Projekte zeigen wir Ihnen gern im Gespräch.</p>
+    </div>
+    <div class="proj">
+      <div class="pj a"><div><h3>Wohnküche in Eiche</h3><span>Küche · Massivholz geölt</span></div></div>
+      <div class="pj b"><div><h3>Treppe in Esche</h3><span>Treppenbau · Altbau</span></div></div>
+      <div class="pj c"><div><h3>Garderobe in Nussbaum</h3><span>Möbel nach Maß</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <h2>Ihr Projekt beginnt mit einem Gespräch.</h2>
+    <a class="btn" href="#kontakt">Jetzt Termin anfragen</a>
+  </div>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="info">
+      <p class="eyebrow">Kontakt</p>
+      <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-top:10px">Sprechen wir<br>über Ihr Holz.</h2>
+      <p>Werkstattweg 12, 49733 Haren (Ems)<br>Telefon 05932 / 000 000<br>info@tischlerei-beispiel.de</p>
+      <div class="hours">
+        <div><span>Montag bis Freitag</span><b>7:00 – 17:00 Uhr</b></div>
+        <div><span>Samstag</span><b>nach Vereinbarung</b></div>
+        <div><span>Beratungstermine</span><b>auch bei Ihnen vor Ort</b></div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <label>Name<input type="text" placeholder="Ihr Name" required></label>
+      <label>Telefon oder E-Mail<input type="text" placeholder="Wie erreichen wir Sie?" required></label>
+      <label>Was möchten Sie bauen lassen?
+        <select><option>Küche</option><option>Treppe</option><option>Fenster &amp; Türen</option><option>Möbel nach Maß</option><option>Etwas anderes</option></select>
+      </label>
+      <label>Nachricht<textarea placeholder="Kurz beschreiben, worum es geht"></textarea></label>
+      <button class="btn btn-oak" type="submit">Anfrage senden</button>
+      <p class="note" id="note" hidden>Beispiel-Formular: Auf der echten Seite geht Ihre Nachricht jetzt direkt an die Tischlerei.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Tischlerei Eichenhain · Haren (Ems)</span>
+    <span>Beispiel-Entwurf von Kotte dat Webhus · <a class="ex" onclick="cta()">Solche Seite anfragen</a></span>
+  </div>
+</footer>
+
+<script>
+function cta(){ if (window.parent !== window) { window.parent.postMessage('kdw-contact', '*'); } else { location.href = '../index.html#kontakt'; } }
+document.getElementById('f').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('note').hidden = false; });
+</script>
+</body>
+</html>

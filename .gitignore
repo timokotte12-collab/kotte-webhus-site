@@ -1,0 +1,24 @@
+# Build-Ausgabe (wird vom Dashboard aus Datenbank + index.html erzeugt)
+dist/
+build/
+
+# Lokale Geheimnisse und Zugangsdaten (Hoster, SFTP)
+.env
+.env.*
+*.pem
+*.key
+deploy.env
+
+# Uploads und temporäre Dateien
+uploads/
+tmp/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Werkzeuge
+node_modules/
+.taste-skill/
+shots/
