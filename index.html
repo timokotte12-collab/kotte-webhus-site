@@ -398,10 +398,36 @@
   .consent a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .result-box { width: 100%; box-sizing: border-box; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--muted); background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; min-height: 190px; resize: vertical; }
 
-  /* ---------- Nextcloud-Dateiaustausch ---------- */
-  .btn-nc { background: #00679e; color: #fff; white-space: normal; text-align: center; box-shadow: 0 10px 28px -12px rgba(0, 103, 158, 0.9); }
-  .btn-nc:hover { background: #0a7ab8; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(0, 103, 158, 0.22), 0 14px 36px -10px rgba(0, 103, 158, 0.8); }
-  .btn-nc .ico-nc { width: 24px; height: 24px; }
+  /* ---------- Dateien hochladen (eigener Server) ---------- */
+  .dropzone {
+    position: relative; display: flex; align-items: center; gap: 0.9rem; cursor: pointer; padding: 16px 18px;
+    border: 1.5px dashed var(--line-hi); border-radius: 16px; background: rgba(255, 255, 255, 0.025); color: var(--muted); font-size: 0.92rem;
+    transition: border-color 200ms ease, background 200ms ease;
+  }
+  .dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .dropzone b { color: var(--fg); font-weight: 600; }
+  .dropzone .ico { width: 24px; height: 24px; color: var(--accent); flex: none; }
+  .dropzone:focus-within { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  .dropzone.is-drop, .dropzone:hover { border-color: var(--accent); background: rgba(46, 230, 182, 0.06); }
+  .dropzone-lg { flex-direction: column; justify-content: center; text-align: center; padding: clamp(28px, 6vw, 52px) 20px; }
+  .dropzone-lg .ico { width: 34px; height: 34px; }
+  .hint { margin: 0; font-size: 0.8rem; color: var(--dim); }
+  .file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .file-list:empty { display: none; }
+  .file-item { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0.7rem; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); font-size: 0.9rem; }
+  .file-item .ico { width: 18px; height: 18px; color: var(--muted); }
+  .file-item .nm { overflow-wrap: anywhere; color: var(--fg); }
+  .file-item .sz { color: var(--dim); font-size: 0.8rem; margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .file-item .bar { grid-column: 2 / 4; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+  .file-item .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); transition: transform 200ms linear; }
+  .file-item.is-done .ico { color: var(--accent); }
+  .file-item.is-error { border-color: rgba(255, 154, 167, 0.45); }
+  .file-item.is-error .ico, .file-item .msg { color: var(--danger); }
+  .file-item .msg { grid-column: 2 / 4; font-size: 0.82rem; }
+  .file-item .rm { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--muted); }
+  .file-item .rm:hover { color: var(--fg); background: rgba(255, 255, 255, 0.06); }
+  .file-item .rm .ico { width: 16px; height: 16px; }
+  .up-meta { display: flex; flex-wrap: wrap; gap: 8px; }
   .text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .text-link:hover { color: var(--accent-2); }
 
@@ -1095,7 +1121,7 @@
                 <span class="node">3</span>
                 <div class="glass pad step">
                   <div class="step-head"><h2 class="h3">Anzahlung &amp; Daten</h2><span class="phase">Planung</span></div>
-                  <p class="body-text">Mit der Anzahlung starten wir. Ich sage Ihnen genau, welche Texte, Logos und Bilder ich brauche. Wenn Sie eine Nextcloud haben, können Sie diese Dateien direkt <a class="text-link" href="#kontakt">über meine Cloud teilen</a>.</p>
+                  <p class="body-text">Mit der Anzahlung starten wir. Ich sage Ihnen genau, welche Texte, Logos und Bilder ich brauche. Die Dateien können Sie <a class="text-link" href="#kontakt">direkt hochladen</a>, sie landen auf meinem eigenen Server.</p>
                 </div>
               </li>
               <li class="reveal">
@@ -1284,17 +1310,13 @@
                 <div class="meta"><span class="label">Web</span><span class="value mono" style="font-size:.95rem">kotte-webhus.de</span></div>
               </div>
 
-              <!-- Dateiaustausch über Nextcloud (Server-zu-Server-Freigabe).
-                   Die Cloud-ID hinter "sharing#" muss eine von außen erreichbare Adresse sein, keine 192.168.x.x. -->
+              <!-- Dateien schicken: Uploads landen auf dem eigenen Server (Dashboard-Cloud), Ordner "Name_Datum". -->
               <div class="glass glass-static pad" style="border-color: rgba(34,211,238,.3);">
                 <div class="ico-box"><span class="ico" data-i="cloud-upload"></span></div>
-                <p class="eyebrow mt-5">Dateien austauschen</p>
-                <h2 class="h3 mt-2">Logo, Texte und Fotos direkt in meine Cloud legen.</h2>
-                <p class="body-text mt-3">Nutzen Sie selbst eine Nextcloud? Dann geben Sie Ihre Dateien mit einem Klick für mich frei. Das spart den E-Mail-Anhang, und ich habe alles sauber an einem Ort.</p>
-                <a class="btn btn-nc btn-block mt-5" href="https://nextcloud.com/sharing#tkotte@nextcloud.kotte-truenas.de" target="_blank" rel="noreferrer noopener">
-                  <span class="ico ico-nc" data-i="nextcloud"></span> Dateien über Nextcloud teilen <span class="ico" data-i="external-link"></span>
-                </a>
-                <p class="body-text text-sm mt-4" style="color: var(--dim)">Ohne eigene Nextcloud schicken Sie die Dateien einfach per E-Mail oder bringen sie zum Erstgespräch mit. Der Button führt zu nextcloud.com, erst beim Klick wird eine Verbindung dorthin aufgebaut. <a class="text-link" href="#datenschutz">Mehr im Datenschutz</a>.</p>
+                <p class="eyebrow mt-5">Dateien schicken</p>
+                <h2 class="h3 mt-2">Logo, Texte und Fotos gleich mitsenden.</h2>
+                <p class="body-text mt-3">Hängen Sie Ihre Dateien einfach an die Anfrage an. Sie landen auf meinem eigenen Server in einem Ordner nur für Ihr Projekt, ohne Umweg über fremde Cloud-Dienste.</p>
+                <p class="body-text text-sm mt-4" style="color: var(--dim)">Für größere Mengen bekommen Sie nach dem Erstgespräch einen persönlichen Upload-Link. <a class="text-link" href="#datenschutz">Mehr im Datenschutz</a>.</p>
               </div>
             </div>
 
@@ -1344,6 +1366,18 @@
                   <p class="err" id="e-text" hidden></p>
                 </div>
 
+                <div class="field mt-5">
+                  <span class="lbl" id="lbl-files">Dateien anhängen <span class="opt">(optional)</span></span>
+                  <label class="dropzone" for="f-files" data-dropzone>
+                    <input type="file" id="f-files" multiple aria-labelledby="lbl-files" aria-describedby="h-files" data-accept-list>
+                    <span class="ico" data-i="cloud-upload"></span>
+                    <span><b>Dateien auswählen</b> oder hierher ziehen</span>
+                  </label>
+                  <p class="hint" id="h-files">Logo, Texte, Fotos oder Unterlagen: bis zu 20 Dateien, je höchstens 50 MB (PDF, Bilder, Office-Dateien, ZIP).</p>
+                  <ul class="file-list" id="file-list" aria-label="Ausgewählte Dateien"></ul>
+                  <p class="err" id="e-files" hidden></p>
+                </div>
+
                 <div class="mt-5">
                   <label class="consent" for="f-consent">
                     <input type="checkbox" id="f-consent" name="consent" required>
@@ -1365,6 +1399,10 @@
                 <div class="ico-box"><span class="ico" data-i="check"></span></div>
                 <h2 class="h3 mt-5">Danke, Ihre Anfrage ist angekommen.</h2>
                 <p class="body-text mt-2">Ich melde mich persönlich bei Ihnen. Eine Kopie per E-Mail gibt es nicht, notieren Sie sich bei Bedarf kurz Ihre Angaben.</p>
+                <div id="sent-files" class="mt-5" hidden>
+                  <p class="body-text" id="sent-files-status" role="status" aria-live="polite">Ihre Dateien werden übertragen …</p>
+                  <ul class="file-list mt-3" id="sent-file-list"></ul>
+                </div>
                 <div class="mt-5"><button type="button" class="btn btn-ghost" id="form-again">Weitere Anfrage stellen</button></div>
               </div>
 
@@ -1383,6 +1421,40 @@
               </div>
             </div>
 
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DATEIEN HOCHLADEN (persönlicher Link, #hochladen=SCHLÜSSEL) ===================== -->
+    <section id="view-hochladen" class="view" aria-label="Dateien hochladen" hidden>
+      <div class="section">
+        <div class="wrap">
+          <div class="max-w-2xl intro">
+            <p class="eyebrow">Dateien hochladen</p>
+            <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);">Ihre Dateien für das Projekt.</h1>
+            <p class="lead mt-5">Logo, Texte, Fotos oder Unterlagen: Alles landet direkt auf meinem eigenen Server, in einem Ordner nur für Sie.</p>
+          </div>
+          <div class="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] gap-6 lg:gap-8 mt-10 items-start">
+            <div class="glass glass-static pad min-w-0" style="border-color: rgba(46,230,182,.28);">
+              <p class="body-text" id="up-status" role="status" aria-live="polite">Link wird geprüft …</p>
+              <div id="up-area" class="mt-5 grid gap-4" hidden>
+                <label class="dropzone dropzone-lg" for="up-files" data-dropzone>
+                  <input type="file" id="up-files" multiple aria-describedby="up-hint" data-accept-list>
+                  <span class="ico" data-i="cloud-upload"></span>
+                  <span><b>Dateien auswählen</b><br>oder hierher ziehen</span>
+                </label>
+                <p class="hint" id="up-hint"></p>
+                <ul class="file-list" id="up-list" aria-label="Dateien"></ul>
+                <div><button type="button" class="btn btn-primary" id="up-send" disabled>Hochladen <span class="ico ico-arrow" data-i="cloud-upload"></span></button></div>
+              </div>
+            </div>
+            <aside class="glass glass-static pad min-w-0">
+              <div class="ico-box"><span class="ico" data-i="lock"></span></div>
+              <h2 class="h3 mt-5">Sicher und ohne Konto</h2>
+              <p class="body-text mt-2">Die Übertragung ist verschlüsselt, die Dateien liegen nur auf meinem Server. Fremde Cloud-Dienste sind nicht beteiligt. Der Link ist persönlich und nur begrenzt gültig.</p>
+              <p class="body-text text-sm mt-4" style="color: var(--dim)">Probleme beim Hochladen? Rufen Sie mich an oder schreiben Sie mir über die <a class="text-link" href="#kontakt">Kontaktseite</a>. <a class="text-link" href="#datenschutz">Datenschutz</a></p>
+            </aside>
           </div>
         </div>
       </div>
@@ -1570,10 +1642,10 @@
                 <p>Mein E-Mail-Postfach wird bei Google (Gmail) geführt, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann es zu einer Verarbeitung durch die Google LLC in den USA kommen. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission einen Angemessenheitsbeschluss gemäß Art. 45 DSGVO erlassen hat. Bitte beachten Sie, dass normale E-Mails nicht Ende-zu-Ende-verschlüsselt sind. Senden Sie vertrauliche Informationen daher bevorzugt auf anderem Weg.</p>
                 <h3>Telefon</h3>
                 <p>Wenn Sie mich anrufen, verarbeite ich Ihre Rufnummer und die Informationen, die Sie mir im Gespräch mitteilen, um Ihr Anliegen zu bearbeiten. Rechtsgrundlage sind Art. 6 Abs. 1 lit. b oder lit. f DSGVO.</p>
-                <h3>Dateiaustausch über Nextcloud</h3>
-                <p>Für den Austausch von Dateien zu Ihrem Projekt (zum Beispiel Logo, Texte und Bilder) nutze ich eine Nextcloud-Instanz, die ich selbst betreibe. Der Server steht in <span class="fill">[Standort des Servers eintragen]</span>.</p>
-                <p>Der Button „Dateien über Nextcloud teilen“ auf der Seite „Kontakt“ ist ein einfacher Link auf nextcloud.com, die Website der Nextcloud GmbH. Erst wenn Sie ihn anklicken, wird eine Verbindung dorthin aufgebaut, und dabei wird unter anderem Ihre IP-Adresse übertragen. Die Adresse meiner Cloud ist Teil des Links. Dort geben Sie die Adresse Ihrer eigenen Nextcloud ein, um Dateien mit mir zu teilen.</p>
-                <p>Wenn Sie eine Datei mit mir teilen, verarbeitet mein Server Ihre Cloud-ID, die geteilten Dateien und technische Verbindungsdaten (zum Beispiel die IP-Adresse Ihres Servers), damit ich Ihr Projekt bearbeiten kann. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO, sonst Art. 6 Abs. 1 lit. f DSGVO. Geteilte Dateien lösche ich, sobald ich sie für das Projekt nicht mehr brauche. Bitte teilen Sie nur Dateien, die für Ihr Projekt nötig sind.</p>
+                <h3>Datei-Upload</h3>
+                <p>Mit dem Kontaktformular oder über einen persönlichen Upload-Link können Sie mir Dateien zu Ihrem Projekt schicken (zum Beispiel Logo, Texte und Bilder). Die Dateien werden verschlüsselt an meinen eigenen Server übertragen und dort in einem Ordner gespeichert, der nach Ihrem Namen und dem Datum benannt ist. Es ist kein externer Cloud- oder Speicherdienst beteiligt. Gespeichert werden die Dateien selbst, ihr Name, ihre Größe und der Zeitpunkt des Uploads.</p>
+                <p>Ein Upload-Link ist nur kurz gültig (beim Kontaktformular zwei Stunden, sonst höchstens 60 Tage) und lässt sich jederzeit sperren. Der Link enthält einen zufälligen Schlüssel, den ich nur verschlüsselt speichere. Zum Schutz vor Missbrauch wird Ihre IP-Adresse dabei wie beim Kontaktformular nur unumkehrbar verschlüsselt und höchstens 24 Stunden im Arbeitsspeicher gehalten.</p>
+                <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder vorvertragliche Maßnahmen). <strong>Speicherdauer:</strong> Dateien zu einer Anfrage, aus der kein Auftrag wird, löscht der Server zusammen mit der Anfrage nach spätestens 12 Monaten automatisch. Dateien zu einem Auftrag lösche ich, sobald ich sie für das Projekt nicht mehr brauche. Bitte schicken Sie nur Dateien, die für Ihr Projekt nötig sind.</p>
                 <p><strong>Pflicht zur Bereitstellung:</strong> Sie sind nicht verpflichtet, mir Daten mitzuteilen. Ohne die nötigen Angaben kann ich Ihre Anfrage aber nicht bearbeiten. Ihre Anfragedaten lösche ich, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
               </article>
 
@@ -1747,7 +1819,8 @@
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     'cloud-upload': '<path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/>',
     'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
-    'nextcloud': '<circle cx="4.5" cy="12" r="2.8"/><circle cx="12" cy="12" r="4.4"/><circle cx="19.5" cy="12" r="2.8"/>'
+    'file': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+    'alert': '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>'
   };
   function svg(name) {
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>';
@@ -1758,7 +1831,8 @@
   paintIcons();
 
   /* ---------- Routing (Hash-Ansichten) ---------- */
-  var VIEWS = ['home', 'leistungen', 'ablauf', 'ueber-mich', 'kontakt', 'impressum', 'datenschutz'];
+  var VIEWS = ['home', 'leistungen', 'ablauf', 'ueber-mich', 'kontakt', 'impressum', 'datenschutz', 'hochladen'];
+  var uploadToken = '';
   var menuBtn = document.getElementById('menu-btn');
   var menu = document.getElementById('mobile-menu');
   var menuIco = document.getElementById('menu-ico');
@@ -1774,6 +1848,8 @@
   function route() {
     var h = (location.hash || '').replace('#', '');
     if (h === 'rechtliches') h = 'impressum';
+    if (h.indexOf('hochladen=') === 0) { uploadToken = h.slice(10); h = 'hochladen'; }
+    else if (h === 'hochladen') uploadToken = '';
     if (VIEWS.indexOf(h) === -1) h = 'home';
     VIEWS.forEach(function (v) {
       var el = document.getElementById('view-' + v);
@@ -1786,6 +1862,7 @@
     });
     setMenu(false);
     window.scrollTo(0, 0);
+    if (h === 'hochladen') setTimeout(function () { openUploadView(); }, 0);
   }
   window.addEventListener('hashchange', route);
   route();
@@ -1847,8 +1924,193 @@
     });
   });
 
+  /* ---------- Dateien hochladen: eigener Server, Ordner "Name_Datum" (Dashboard-Cloud) ---------- */
+  var UP_TYPES = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.gif', '.heic', '.heif', '.avif', '.svg', '.tif', '.tiff',
+    '.ai', '.eps', '.psd', '.doc', '.docx', '.odt', '.rtf', '.txt', '.md', '.xls', '.xlsx', '.ods', '.csv',
+    '.ppt', '.pptx', '.odp', '.zip', '.mp4', '.mov', '.mp3', '.woff2', '.ttf', '.otf'];
+  var UP_MAX = 50 * 1024 * 1024;
+  var UP_MAX_FILES = 20;
+  document.querySelectorAll('[data-accept-list]').forEach(function (i) { i.setAttribute('accept', UP_TYPES.join(',')); });
+  var sizeNf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return sizeNf.format(n / 1024) + ' KB';
+    return sizeNf.format(n / 1048576) + ' MB';
+  }
+  function extOf(name) { var i = name.lastIndexOf('.'); return i > 0 ? name.slice(i).toLowerCase() : ''; }
+  function fileProblem(file, maxBytes) {
+    if (UP_TYPES.indexOf(extOf(file.name)) === -1) return '„' + file.name + '“: Dieser Dateityp wird nicht angenommen.';
+    if (!file.size) return '„' + file.name + '“ ist leer.';
+    if (file.size > maxBytes) return '„' + file.name + '“ ist zu groß (höchstens ' + fmtSize(maxBytes) + ').';
+    return '';
+  }
+  function fileRow(file, onRemove) {
+    var li = document.createElement('li');
+    li.className = 'file-item';
+    li.innerHTML = '<span class="ico" data-i="file"></span><span class="min-w-0"><span class="nm"></span><span class="sz"></span></span>' +
+      (onRemove ? '<button type="button" class="rm"><span class="ico" data-i="x"></span></button>' : '<span></span>') +
+      '<span class="bar" hidden><span></span></span>';
+    li.querySelector('.nm').textContent = file.name;
+    li.querySelector('.sz').textContent = fmtSize(file.size);
+    if (onRemove) {
+      var rm = li.querySelector('.rm');
+      rm.setAttribute('aria-label', file.name + ' entfernen');
+      rm.addEventListener('click', function () { onRemove(file); });
+    }
+    paintIcons(li);
+    return li;
+  }
+  function rowState(li, state, msg) {
+    li.classList.toggle('is-done', state === 'done');
+    li.classList.toggle('is-error', state === 'error');
+    var rm = li.querySelector('.rm'); if (rm && state !== 'ready') rm.remove();
+    li.querySelector('.bar').hidden = state !== 'busy';
+    var ico = li.querySelector('.ico'); ico.setAttribute('data-i', state === 'done' ? 'check' : state === 'error' ? 'alert' : 'file'); paintIcons(li);
+    var m = li.querySelector('.msg');
+    if (msg) { if (!m) { m = document.createElement('span'); m.className = 'msg'; li.appendChild(m); } m.textContent = msg; }
+  }
+  /** One file to /api/hochladen; the token travels in a header, never in a URL. */
+  function sendFile(token, file, li) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      x.open('POST', '/api/hochladen');
+      x.setRequestHeader('Content-Type', 'application/octet-stream');
+      x.setRequestHeader('X-Upload-Token', token);
+      x.setRequestHeader('X-File-Name', encodeURIComponent(file.name));
+      rowState(li, 'busy');
+      var bar = li.querySelector('.bar span');
+      x.upload.onprogress = function (e) { if (e.lengthComputable) bar.style.transform = 'scaleX(' + (e.loaded / e.total).toFixed(3) + ')'; };
+      x.onload = function () {
+        var data = {}; try { data = JSON.parse(x.responseText); } catch (err) { /* empty */ }
+        if (x.status === 201 || x.status === 200) { rowState(li, 'done'); resolve(data); }
+        else { var msg = data.error || 'Übertragung fehlgeschlagen.'; rowState(li, 'error', msg); reject(new Error(msg)); }
+      };
+      x.onerror = function () { rowState(li, 'error', 'Keine Verbindung zum Server.'); reject(new Error('offline')); };
+      x.send(file);
+    });
+  }
+  function bindDrop(zone, onFiles) {
+    zone.addEventListener('dragover', function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') !== -1) { e.preventDefault(); zone.classList.add('is-drop'); } });
+    zone.addEventListener('dragleave', function () { zone.classList.remove('is-drop'); });
+    zone.addEventListener('drop', function (e) {
+      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+      e.preventDefault(); zone.classList.remove('is-drop'); onFiles(e.dataTransfer.files);
+    });
+  }
+  /** Adds files to a list (no duplicates, type/size checked); returns the problems for the user. */
+  function addFiles(list, files, maxBytes, maxCount) {
+    var problems = [];
+    Array.prototype.forEach.call(files, function (f) {
+      var dup = list.some(function (o) { return o.file.name === f.name && o.file.size === f.size; });
+      if (dup) return;
+      var p = fileProblem(f, maxBytes);
+      if (!p && list.length >= maxCount) p = 'Höchstens ' + maxCount + ' Dateien auf einmal.';
+      if (p) problems.push(p); else list.push({ file: f, done: false });
+    });
+    return problems;
+  }
+
+  /* Persönlicher Upload-Link: #hochladen=SCHLÜSSEL */
+  var upStatus = document.getElementById('up-status');
+  var upArea = document.getElementById('up-area');
+  var upListEl = document.getElementById('up-list');
+  var upSend = document.getElementById('up-send');
+  var upInput = document.getElementById('up-files');
+  var upItems = [];
+  var upInfo = null;
+  var upBusy = false;
+  var dateFmtLong = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+  function upSay(text, strong) {
+    upStatus.textContent = '';
+    if (strong) { var b = document.createElement('b'); b.textContent = strong; b.style.color = 'var(--fg)'; upStatus.appendChild(b); }
+    upStatus.appendChild(document.createTextNode(text));
+  }
+  function upInfoText() {
+    return ' · gültig bis ' + dateFmtLong.format(new Date(upInfo.expires_at)) + ' · noch ' + upInfo.remaining_files + (upInfo.remaining_files === 1 ? ' Datei' : ' Dateien');
+  }
+  function upRender() {
+    upListEl.textContent = '';
+    upItems.forEach(function (o) {
+      o.li = fileRow(o.file, o.done ? null : function (f) { upItems = upItems.filter(function (x) { return x.file !== f; }); upRender(); });
+      if (o.done) rowState(o.li, 'done');
+      upListEl.appendChild(o.li);
+    });
+    upSend.disabled = upBusy || !upItems.some(function (o) { return !o.done; });
+  }
+  function openUploadView() {
+    upItems = []; upInfo = null; upRender(); upArea.hidden = true;
+    if (!uploadToken) {
+      upSay('Für diese Seite brauchen Sie einen persönlichen Upload-Link. Den bekommen Sie von mir nach dem Erstgespräch. Für eine erste Anfrage können Sie Dateien direkt im Kontaktformular anhängen.');
+      return;
+    }
+    upSay('Link wird geprüft …');
+    fetch('/api/hochladen', { headers: { 'X-Upload-Token': uploadToken }, cache: 'no-store' })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { status: res.status, data: d }; }); })
+      .then(function (r) {
+        if (r.status !== 200) { upSay(r.data.error || 'Dieser Upload-Link funktioniert nicht. Bitte fragen Sie nach einem neuen.'); return; }
+        upInfo = r.data;
+        if (upInfo.full || !upInfo.remaining_files) { upSay(' · Mit diesem Link wurden schon alle erlaubten Dateien hochgeladen. Vielen Dank!', upInfo.label); return; }
+        upSay(upInfoText(), 'Upload für ' + upInfo.label);
+        document.getElementById('up-hint').textContent = 'Je Datei höchstens ' + fmtSize(upInfo.max_file_bytes) + '. PDF, Bilder, Office-Dateien, ZIP oder Videos.';
+        upArea.hidden = false;
+      })
+      .catch(function () { upSay('Der Server ist gerade nicht erreichbar. Bitte versuchen Sie es später noch einmal.'); });
+  }
+  function upAdd(files) {
+    if (!upInfo) return;
+    var open = upItems.filter(function (o) { return !o.done; }).length;
+    var problems = addFiles(upItems, files, upInfo.max_file_bytes, upItems.length - open + Math.min(upInfo.remaining_files, 50));
+    upRender();
+    if (problems.length) upSay(' ' + problems.join(' '), 'Hinweis:');
+    else upSay(upInfoText(), 'Upload für ' + upInfo.label);
+  }
+  upInput.addEventListener('change', function () { upAdd(upInput.files); upInput.value = ''; });
+  bindDrop(upArea.querySelector('[data-dropzone]'), upAdd);
+  upSend.addEventListener('click', function () {
+    var queue = upItems.filter(function (o) { return !o.done; });
+    if (!queue.length || upBusy) return;
+    upBusy = true; upSend.disabled = true; upSend.setAttribute('aria-busy', 'true');
+    var ok = 0, failed = 0;
+    var next = function (i) {
+      if (i >= queue.length) {
+        upBusy = false; upSend.removeAttribute('aria-busy');
+        upItems = upItems.filter(function (o) { return o.done; });
+        upRender();
+        upSay(failed ? ' ' + ok + ' von ' + queue.length + ' Dateien sind angekommen. Bei den übrigen steht der Grund in der Liste.'
+          : ' ' + (ok === 1 ? 'Die Datei ist' : 'Alle ' + ok + ' Dateien sind') + ' angekommen. Danke! Sie können weitere hinzufügen.', 'Fertig:');
+        return;
+      }
+      var o = queue[i];
+      upSay(' Datei ' + (i + 1) + ' von ' + queue.length + ' …', 'Wird hochgeladen:');
+      sendFile(uploadToken, o.file, o.li)
+        .then(function (d) { o.done = true; ok++; upInfo.remaining_files = d.remaining_files; upInfo.max_file_bytes = d.max_file_bytes; })
+        .catch(function () { failed++; o.failed = true; })
+        .then(function () { next(i + 1); });
+    };
+    next(0);
+  });
+
   /* ---------- Kontaktformular ---------- */
   var form = document.getElementById('contact-form');
+  var formFiles = [];
+  var formListEl = document.getElementById('file-list');
+  var formFileInput = document.getElementById('f-files');
+  function renderFormFiles() {
+    formListEl.textContent = '';
+    formFiles.forEach(function (o) {
+      o.li = fileRow(o.file, function (f) { formFiles = formFiles.filter(function (x) { return x.file !== f; }); renderFormFiles(); });
+      formListEl.appendChild(o.li);
+    });
+  }
+  function addFormFiles(files) {
+    var problems = addFiles(formFiles, files, UP_MAX, UP_MAX_FILES);
+    var e = document.getElementById('e-files');
+    e.textContent = problems.join(' '); e.hidden = !problems.length;
+    renderFormFiles();
+  }
+  formFileInput.addEventListener('change', function () { addFormFiles(formFileInput.files); formFileInput.value = ''; });
+  bindDrop(form.querySelector('[data-dropzone]'), addFormFiles);
+  function clearFormFiles() { formFiles = []; renderFormFiles(); document.getElementById('e-files').hidden = true; }
   var done = document.getElementById('form-done');
   var resultText = document.getElementById('result-text');
   var statusEl = document.getElementById('copy-status');
@@ -1900,7 +2162,7 @@
     // Send to the own server (Caddy -> dashboard). If that is not possible, fall back to the prepared e-mail.
     submitBtn.setAttribute('aria-busy', 'true');
     var payload = { name: name, firma: firma, mail: mail, telefon: telefon, paket: paket, text: text, consent: true,
-      website: document.getElementById('f-website').value, t: Date.now() - formShownAt };
+      website: document.getElementById('f-website').value, t: Date.now() - formShownAt, files: formFiles.length };
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     fetch('/api/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
@@ -1908,7 +2170,7 @@
         return res.json().catch(function () { return {}; }).then(function (data) { return { status: res.status, data: data }; });
       })
       .then(function (r) {
-        if (r.status === 201 || r.status === 200) { showSent(); return; }
+        if (r.status === 201 || r.status === 200) { showSent(r.data && r.data.upload); return; }
         if (r.status === 422 && r.data && r.data.errors) {
           var map = { name: ['e-name', 'f-name'], mail: ['e-mail', 'f-mail'], telefon: ['e-telefon', 'f-telefon'], text: ['e-text', 'f-text'], consent: ['e-consent', 'f-consent'] };
           var shown = false;
@@ -1921,19 +2183,44 @@
       .then(function () { if (timer) clearTimeout(timer); submitBtn.removeAttribute('aria-busy'); });
   });
 
-  function showSent() {
+  function showSent(upload) {
     form.hidden = true; done.hidden = true; sent.hidden = false;
     sent.focus({ preventScroll: true }); sent.scrollIntoView({ block: 'nearest' });
+    var box = document.getElementById('sent-files');
+    var status = document.getElementById('sent-files-status');
+    var list = document.getElementById('sent-file-list');
+    list.textContent = '';
+    box.hidden = !formFiles.length;
+    if (!formFiles.length) return;
+    if (!upload || !upload.token) {
+      status.textContent = 'Ihre Dateien konnten nicht mitgeschickt werden. Bitte senden Sie sie per E-Mail oder bringen Sie sie zum Erstgespräch mit.';
+      return;
+    }
+    var queue = formFiles.slice(); var ok = 0;
+    queue.forEach(function (o) { o.li = fileRow(o.file, null); list.appendChild(o.li); });
+    var next = function (i) {
+      if (i >= queue.length) {
+        status.textContent = ok === queue.length
+          ? (ok === 1 ? 'Ihre Datei ist angekommen.' : 'Alle ' + ok + ' Dateien sind angekommen.')
+          : ok + ' von ' + queue.length + ' Dateien sind angekommen. Die übrigen schicken Sie bitte per E-Mail.';
+        clearFormFiles();
+        return;
+      }
+      status.textContent = 'Datei ' + (i + 1) + ' von ' + queue.length + ' wird übertragen …';
+      sendFile(upload.token, queue[i].file, queue[i].li).then(function () { ok++; }, function () {}).then(function () { next(i + 1); });
+    };
+    next(0);
   }
   function showFallback(reason) {
     var r = document.getElementById('done-reason');
-    r.textContent = (reason ? reason + ' ' : '') + 'Die Anfrage konnte gerade nicht direkt gesendet werden. Bitte schicken Sie sie per E-Mail.';
+    r.textContent = (reason ? reason + ' ' : '') + 'Die Anfrage konnte gerade nicht direkt gesendet werden. Bitte schicken Sie sie per E-Mail.' +
+      (formFiles.length ? ' Ihre Dateien hängen Sie dabei bitte selbst an.' : '');
     r.hidden = false;
     form.hidden = true; done.hidden = false; statusEl.textContent = '';
     done.scrollIntoView({ block: 'nearest' });
   }
   document.getElementById('form-again').addEventListener('click', function () {
-    form.reset(); form.hidden = false; sent.hidden = true; formShownAt = Date.now();
+    form.reset(); clearFormFiles(); form.hidden = false; sent.hidden = true; formShownAt = Date.now();
     document.getElementById('f-name').focus();
   });
 
@@ -1943,7 +2230,7 @@
     });
   });
   document.getElementById('form-reset').addEventListener('click', function () {
-    form.reset(); form.hidden = false; done.hidden = true; formShownAt = Date.now();
+    form.reset(); clearFormFiles(); form.hidden = false; done.hidden = true; formShownAt = Date.now();
     document.getElementById('f-name').focus();
   });
   /* ---------- Inhaltsverzeichnis der Rechtstexte ---------- */
