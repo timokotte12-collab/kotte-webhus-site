@@ -38,7 +38,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:.005em;text-
 
 /* Hero */
 .hero{position:relative;background:var(--ink);color:#f3ece3;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(212,135,58,.28),transparent 65%),repeating-linear-gradient(100deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14px)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,14,.97) 30%,rgba(20,17,14,.82)),url(../bilder/fotos/werkstatt-wand-1600.webp) center/cover}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,96px)}
 .hero h1{font-size:clamp(3rem,8vw,6rem);font-weight:700;margin-top:18px}
 .hero h1 em{font-style:normal;color:var(--oak)}
@@ -48,7 +48,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:.005em;text-
 .trust span{display:inline-flex;align-items:center;gap:.5rem}
 .trust svg{width:18px;height:18px;color:var(--oak)}
 .hero-art{position:relative}
-.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.hero-art img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
 .tag{position:absolute;left:-6px;bottom:22px;background:#fff;color:var(--ink);padding:.7rem 1rem;border-radius:6px;box-shadow:0 20px 40px -15px rgba(0,0,0,.6);font-size:.85rem;display:flex;gap:.6rem;align-items:center}
 .tag b{font-family:var(--display);font-size:1.5rem;color:var(--oak);line-height:1}
 
@@ -85,9 +85,9 @@ section{padding:clamp(56px,8vw,104px) 0}
 .pj{position:relative;border-radius:10px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;isolation:isolate}
 .pj::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .pj:hover::before{transform:scale(1.08)}
-.pj.a::before{background:repeating-linear-gradient(94deg,rgba(0,0,0,.09) 0 2px,transparent 2px 11px),linear-gradient(140deg,#d39a56,#8a5424)}
-.pj.b::before{background:repeating-linear-gradient(88deg,rgba(0,0,0,.08) 0 1px,transparent 1px 8px),linear-gradient(140deg,#e3c9a0,#b48a55)}
-.pj.c::before{background:repeating-linear-gradient(97deg,rgba(0,0,0,.14) 0 2px,transparent 2px 10px),linear-gradient(140deg,#6b4527,#2f1c0e)}
+.pj.a::before{background:#5a3a1e url(../bilder/fotos/werkstatt-raum-800.webp) center/cover}
+.pj.b::before{background:#b48a55 url(../bilder/fotos/stechbeitel-800.webp) center/cover}
+.pj.c::before{background:#2f1c0e url(../bilder/fotos/werkstatt-wand-800.webp) center/cover}
 .pj div{padding:22px;width:100%;background:linear-gradient(transparent,rgba(10,7,4,.85))}
 .pj h3{font-size:1.6rem}
 .pj span{font-size:.85rem;color:#e7d9c5}
@@ -158,35 +158,8 @@ footer a.ex{color:var(--oak2);text-decoration:underline;text-underline-offset:3p
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Montage inklusive</span>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 480" role="img">
-        <defs>
-          <linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d79a55"/><stop offset="1" stop-color="#8f5624"/></linearGradient>
-          <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5b072"/><stop offset="1" stop-color="#b9772f"/></linearGradient>
-          <pattern id="grain" width="18" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q9 1 18 3" stroke="rgba(60,30,8,.22)" stroke-width="1" fill="none"/></pattern>
-        </defs>
-        <rect x="40" y="30" width="360" height="420" rx="6" fill="url(#w1)"/>
-        <rect x="40" y="30" width="360" height="420" rx="6" fill="url(#grain)"/>
-        <rect x="62" y="52" width="316" height="376" rx="3" fill="#2a1b10"/>
-        <rect x="62" y="150" width="316" height="16" fill="url(#w2)"/>
-        <rect x="62" y="270" width="316" height="16" fill="url(#w2)"/>
-        <rect x="62" y="380" width="316" height="16" fill="url(#w2)"/>
-        <rect x="213" y="166" width="14" height="104" fill="url(#w2)"/>
-        <!-- oben links: Vase + Pflanze -->
-        <path d="M100 150c-6-30-6-60 6-76h18c12 16 12 46 6 76z" fill="#e8e1d4"/>
-        <circle cx="115" cy="62" r="16" fill="#4c8a52"/><circle cx="128" cy="72" r="13" fill="#3d7344"/><circle cx="104" cy="74" r="11" fill="#5a9b60"/>
-        <!-- oben rechts: Bücher -->
-        <rect x="250" y="84" width="16" height="66" rx="2" fill="#c9553b"/><rect x="268" y="98" width="14" height="52" rx="2" fill="#2f6f8f"/><rect x="284" y="78" width="18" height="72" rx="2" fill="#e5b072"/><rect x="304" y="92" width="14" height="58" rx="2" fill="#6a8f4c"/>
-        <path d="M328 150l22-50 22 50z" fill="#f0b363"/><rect x="348" y="90" width="4" height="12" fill="#e5b072"/>
-        <!-- mitte links: Schublade -->
-        <rect x="84" y="186" width="116" height="74" rx="4" fill="url(#w2)"/><rect x="128" y="218" width="28" height="6" rx="3" fill="#2a1b10"/>
-        <!-- mitte rechts: Korb -->
-        <path d="M250 270c0-30 6-52 20-52h74c14 0 20 22 20 52z" fill="#b07a3c"/><path d="M256 240h102M254 254h106" stroke="rgba(60,30,8,.35)" stroke-width="2"/>
-        <!-- unten: Lampe + Kiste -->
-        <rect x="96" y="318" width="76" height="62" rx="4" fill="#d79a55"/><rect x="96" y="318" width="76" height="62" rx="4" fill="url(#grain)"/>
-        <circle cx="300" cy="340" r="24" fill="#f6e3b8"/><rect x="296" y="360" width="8" height="20" fill="#e5b072"/>
-        <ellipse cx="300" cy="340" rx="46" ry="46" fill="#f0b363" opacity=".12"/>
-      </svg>
+    <div class="hero-art">
+      <img src="../bilder/fotos/werkstatt-haende-800.webp" srcset="../bilder/fotos/werkstatt-haende-800.webp 800w, ../bilder/fotos/werkstatt-haende-1600.webp 1600w" sizes="(max-width:900px) 420px, 480px" width="800" height="533" alt="Hände zeichnen mit Bleistift eine Linie auf ein Holzbrett">
       <div class="tag"><b>100%</b><span>Handarbeit<br>aus der Region</span></div>
     </div>
   </div>
@@ -239,9 +212,9 @@ footer a.ex{color:var(--oak2);text-decoration:underline;text-underline-offset:3p
       <p>Drei Beispiele aus unserer Werkstatt. Weitere Projekte zeigen wir Ihnen gern im Gespräch.</p>
     </div>
     <div class="proj">
-      <div class="pj a"><div><h3>Wohnküche in Eiche</h3><span>Küche · Massivholz geölt</span></div></div>
-      <div class="pj b"><div><h3>Treppe in Esche</h3><span>Treppenbau · Altbau</span></div></div>
-      <div class="pj c"><div><h3>Garderobe in Nussbaum</h3><span>Möbel nach Maß</span></div></div>
+      <div class="pj a"><div><h3>Werkbank &amp; Maschinenraum</h3><span>Unsere Werkstatt in Haren</span></div></div>
+      <div class="pj b"><div><h3>Schnitzarbeit in Linde</h3><span>Feinarbeit von Hand</span></div></div>
+      <div class="pj c"><div><h3>Werkzeug mit Geschichte</h3><span>Hobel, Beitel, Zwingen</span></div></div>
     </div>
   </div>
 </section>

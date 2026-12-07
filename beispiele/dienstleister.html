@@ -35,6 +35,10 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:clamp(48px,8vw,90px);padding-bottom:clamp(56px,8vw,96px)}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-top:16px;color:var(--navy)}
 .hero h1 span{background:linear-gradient(100deg,var(--ind),#8a4cf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.visual{position:relative;padding:56px 0 0 48px}
+.visual .desk{position:absolute;left:0;top:0;width:78%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -30px rgba(20,20,60,.45)}
+.visual .panel{position:relative}
+@media(max-width:900px){.visual{padding:40px 0 0 24px}}
 .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:32em;margin-top:20px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .checks{display:grid;gap:10px;margin-top:30px;list-style:none;font-weight:600;font-size:.97rem}
@@ -150,6 +154,8 @@ footer a.ex{color:var(--ind2);text-decoration:underline;text-underline-offset:3p
         <li><i>✓</i>Transparente Festpreise</li>
       </ul>
     </div>
+    <div class="visual">
+    <img class="desk" src="../bilder/fotos/schreibtisch-laptop-800.webp" srcset="../bilder/fotos/schreibtisch-laptop-800.webp 800w, ../bilder/fotos/schreibtisch-laptop-1600.webp 1600w" sizes="(max-width:900px) 90vw, 520px" width="800" height="533" alt="Laptop und Unterlagen auf einem Holzschreibtisch">
     <div class="panel" aria-label="Beispiel: Erstgespräch buchen">
       <div class="top"><b>Ihre Übersicht</b><span class="pill">Beispiel</span></div>
       <div class="bars" aria-hidden="true">
@@ -161,6 +167,7 @@ footer a.ex{color:var(--ind2);text-decoration:underline;text-underline-offset:3p
         <button type="button" aria-pressed="true">Mo 10:00</button><button type="button" aria-pressed="false">Di 14:00</button><button type="button" aria-pressed="false">Mi 9:30</button><button type="button" aria-pressed="false">Do 16:00</button>
       </div>
       <a class="btn btn-i" href="#kontakt" style="width:100%">Termin anfragen</a>
+    </div>
     </div>
   </div>
 </div>
