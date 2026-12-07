@@ -151,10 +151,29 @@
   .view { display: block; }
   .view.is-active { animation: viewIn 0.6s var(--ease-out) both; }
   @keyframes viewIn { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
-  @keyframes rise { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
-  @supports (animation-timeline: view()) {
-    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 32%; }
-  }
+  /* Einblenden beim Scrollen: Startzustand nur, wenn das Skript läuft (html.motion). */
+  .reveal, .reveal[data-stagger] > * { transition: opacity 700ms var(--ease-out), translate 900ms var(--ease-out); }
+  .reveal[data-stagger] { transition: none; }
+  .reveal[data-stagger] > * { transition-delay: calc(var(--i, 0) * 80ms); }
+  .motion .reveal:not([data-stagger]):not(.is-in) { opacity: 0; translate: 0 36px; }
+  .motion .reveal[data-stagger]:not(.is-in) > * { opacity: 0; translate: 0 44px; }
+  .motion .reveal[data-from="right"]:not(.is-in) { translate: 56px 0; }
+  .motion .reveal[data-from="left"]:not(.is-in) { translate: -56px 0; }
+  .motion .tl > li.reveal:not(.is-in) { translate: 64px 0; }
+
+  /* Seitenkopf jeder Ansicht: Zeilen steigen nacheinander aus einer Maske auf */
+  .view.is-active .intro > * { animation: introUp 900ms var(--ease-out) backwards; }
+  .view.is-active .intro > :nth-child(2) { animation-delay: 70ms; }
+  .view.is-active .intro > :nth-child(3) { animation-delay: 140ms; }
+  .view.is-active .intro > :nth-child(4) { animation-delay: 210ms; }
+  .view.is-active .intro > :nth-child(5) { animation-delay: 280ms; }
+  .view.is-active .intro > .h1 { animation-name: lineIn; animation-duration: 1000ms; }
+  @keyframes introUp { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes lineIn { from { clip-path: inset(0 0 100% 0); transform: translateY(0.45em); } to { clip-path: inset(0 0 0 0); transform: none; } }
+
+  /* Lesefortschritt unter der Navigation */
+  .scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); }
 
   /* ---------- Navigation ---------- */
   .nav {
@@ -599,6 +618,63 @@
   }
   @media (max-height: 640px) and (max-width: 1023px) { .story.is-live .story-steps p { display: none; } }
 
+  /* ---------- Leistungen: Preiskarten liegen gestapelt und fächern sich in ihre Spalten auf ---------- */
+  @media (min-width: 1024px) {
+    .motion .view .plans > .reveal.reveal:not(.is-in) { opacity: 1; translate: none; }
+    .motion .view.is-active .plans > * { animation: fanC 1100ms var(--ease-out) 220ms backwards; transform-origin: 50% 100%; }
+    .motion .view.is-active .plans > :nth-child(1) { animation-name: fanL; }
+    .motion .view.is-active .plans > :nth-child(3) { animation-name: fanR; }
+    .plans > :nth-child(2) { position: relative; z-index: 2; }
+  }
+  @keyframes fanL { from { transform: translate3d(62%, 70px, 0) rotate(-7deg); opacity: 0.35; } }
+  @keyframes fanR { from { transform: translate3d(-62%, 70px, 0) rotate(7deg); opacity: 0.35; } }
+  @keyframes fanC { from { transform: translate3d(0, 40px, 0) scale(0.9); opacity: 0; } }
+  .plans .plan .feat li { transition: opacity 500ms var(--ease-out), translate 600ms var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms + 200ms); }
+  .motion .plans > :not(.is-feat-in) .feat li { opacity: 0; translate: -14px 0; }
+
+  /* ---------- Ablauf: Linie zeichnet sich mit dem Scrollen ---------- */
+  .tl-wrap { position: relative; }
+  .tl > li:not(:last-child)::before { background: var(--line-hi); }
+  .tl-fill { position: absolute; left: 23.5px; width: 1px; z-index: 1; pointer-events: none; display: none;
+    background: linear-gradient(var(--accent), var(--accent-2)); transform-origin: 50% 0; transform: scaleY(0);
+    box-shadow: 0 0 12px 1px var(--glow); }
+  .motion .tl-fill { display: block; }
+  .tl .node { transition: background 300ms ease, color 300ms ease, border-color 300ms ease; }
+  .motion .tl > li:not(.is-lit) .node { background: #0f1318; color: var(--dim); border-color: var(--line-hi); box-shadow: none; }
+  .tl > li.is-lit .node { animation: nodePop 420ms var(--ease-out); }
+  @keyframes nodePop { 40% { transform: scale(1.14); } }
+  .tl-status { display: grid; gap: 10px; margin-top: 20px; }
+  .tl-status p { margin: 0; font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tl-status b { font-family: var(--font-display); font-size: 1.6rem; color: var(--fg); letter-spacing: -0.03em; margin-right: 4px; }
+  .tl-meter { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+  .tl-meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); transition: transform 400ms var(--ease-out); }
+
+  /* ---------- Über mich: Porträt, Foto-Fenster, Ems-Karte ---------- */
+  .view.is-active .portrait { animation: wipeUp 1100ms var(--ease-out) 120ms backwards; }
+  .view.is-active .portrait .slot-img { animation: settleIn 1600ms var(--ease-out) 120ms backwards; }
+  .view.is-active .portrait-tag { animation: introUp 800ms var(--ease-out) 700ms backwards; }
+  @keyframes settleIn { from { transform: scale(1.2); } }
+  .window { position: relative; }
+  .window-stage { position: relative; overflow: hidden; min-height: 70vh; display: grid; place-items: center; }
+  .window-frame { position: absolute; inset: 0; overflow: hidden; }
+  .window-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .window-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 16, 0.25), rgba(10, 12, 16, 0.7)); }
+  .window-text { position: relative; z-index: 2; text-align: center; padding-inline: 16px; max-width: 760px; }
+  .window-text h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 7vw, 5.4rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0; text-wrap: balance; }
+  .window-text p { margin: 18px auto 0; max-width: 44ch; color: #d4dbe1; font-size: clamp(1rem, 1.5vw, 1.15rem); }
+  .window.is-live { height: 220vh; }
+  .window.is-live .window-stage { position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); height: calc(100vh - 64px); height: calc(100svh - 64px - env(safe-area-inset-top, 0px)); min-height: 0; }
+  .window.is-live .window-frame { clip-path: inset(18% 22% round 28px); }
+  .window.is-live .window-frame img { transform: scale(1.3); }
+  .window.is-live .window-text > * { opacity: 0; }
+  .map-card .river { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .motion .map-card .river { stroke-dashoffset: 1; }
+  .map-card .pin, .map-card .lbl { transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  .motion .map-card:not(.is-pinned) .pin { opacity: 0; transform: scale(0.6); }
+  .motion .map-card:not(.is-pinned) .lbl { opacity: 0; transform: translateY(8px); }
+  .map-card .pin circle:first-child { animation: pinPulse 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pinPulse { 0% { transform: scale(0.7); opacity: 0.9; } 80%, 100% { transform: scale(1.8); opacity: 0; } }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 640px) {
     .facts { grid-template-columns: 1fr; }
@@ -627,6 +703,14 @@
     .case.is-in .case-media:hover .case-shot img { transform: none; }
     .device { transition: none; }
     .modal-panel, .modal-backdrop { animation: fadeOnly 0.2s ease both; }
+    .motion .reveal:not(.is-in), .motion .reveal[data-stagger]:not(.is-in) > *, .motion .plans > :not(.is-feat-in) .feat li { translate: none; }
+    .reveal, .reveal[data-stagger] > *, .plans .plan .feat li { transition: opacity 500ms ease; }
+    .view.is-active .intro > *, .view.is-active .portrait, .view.is-active .portrait-tag { animation: fadeOnly 0.5s ease backwards; }
+    .view.is-active .portrait .slot-img, .tl > li.is-lit .node, .map-card .pin circle:first-child { animation: none; }
+    .motion .view.is-active .plans > :nth-child(n) { animation: fadeOnly 0.5s ease backwards; }
+    .scroll-progress { display: none; }
+    .motion .map-card .river { stroke-dashoffset: 0; }
+    .map-card .pin, .map-card .lbl { transform: none !important; }
   }
 </style>
 <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SF Mono,Menlo,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.block{display:block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-14{gap:3.5rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.text-wrap{text-wrap:wrap}.border{border-width:1px}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.text-sm{font-size:.875rem;line-height:1.25rem}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-\[1\.3fr_1fr_1fr\]{grid-template-columns:1.3fr 1fr 1fr}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:inline-flex{display:inline-flex}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-\[1\.05fr_\.95fr\]{grid-template-columns:1.05fr .95fr}.lg\:grid-cols-\[minmax\(0\2c \.85fr\)_minmax\(0\2c 1\.15fr\)\]{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.lg\:grid-cols-\[minmax\(0\2c \.8fr\)_minmax\(0\2c 1\.2fr\)\]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.lg\:grid-cols-\[minmax\(0\2c 1\.35fr\)_minmax\(0\2c \.65fr\)\]{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}.lg\:grid-cols-\[minmax\(0\2c 1fr\)_auto\]{grid-template-columns:minmax(0,1fr) auto}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:gap-16{gap:4rem}.lg\:gap-8{gap:2rem}}</style>
@@ -670,6 +754,7 @@
         <a class="mobile-link" href="#kontakt" data-route="kontakt">Kontakt &amp; Anfrage</a>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <!--cms:banner--><!--/cms:banner-->
@@ -682,7 +767,7 @@
         <div class="wrap">
           <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-14 lg:gap-12 items-center">
 
-            <div class="min-w-0">
+            <div class="min-w-0 intro">
               <div class="pill"><span class="dot"></span> <!--cms:hero.pill-->Moin aus Haren (Ems)<!--/cms:hero.pill--></div>
               <h1 class="h1 mt-6"><!--cms:hero.title-->Ihre Website. <span class="grad-text">Handgemacht</span> im Emsland.<!--/cms:hero.title--></h1>
               <p class="lead mt-6 max-w-xl"><!--cms:hero.lead-->Handwerkliches Webdesign und dauerhafte technische Betreuung für Betriebe, Dienstleister und Vereine. Ohne Agentur-Overhead, direkt vor Ort.<!--/cms:hero.lead--></p>
@@ -720,7 +805,7 @@
       <!-- Vorstellung -->
       <div class="section-tight">
         <div class="wrap">
-          <div class="reveal grid md:grid-cols-3 gap-5">
+          <div class="reveal grid md:grid-cols-3 gap-5" data-stagger>
             <article class="glass pad">
               <div class="ico-box"><span class="ico" data-i="pen-tool"></span></div>
               <h2 class="h3 mt-5">Handwerklich gebaut</h2>
@@ -865,7 +950,7 @@
     <section id="view-leistungen" class="view" aria-label="Leistungen und Festpreise" hidden>
       <div class="section">
         <div class="wrap">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl intro">
             <p class="eyebrow">Leistungen &amp; Festpreise</p>
             <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);"><!--cms:leistungen.title-->Klare Preise. <span class="grad-text">Keine Überraschungen.</span><!--/cms:leistungen.title--></h1>
             <p class="lead mt-5"><!--cms:leistungen.lead-->Alle Angebote sind Festpreise. Sie wissen vorher, was Ihre Website kostet und was dafür geliefert wird.<!--/cms:leistungen.lead--></p>
@@ -879,7 +964,7 @@
             </label>
           </div>
 
-          <div class="grid lg:grid-cols-3 gap-5 mt-8 items-stretch">
+          <div class="plans grid lg:grid-cols-3 gap-5 mt-8 items-stretch">
 
             <div class="reveal min-w-0"><article class="glass pad plan">
               <div class="ico-box"><span class="ico" data-i="rocket"></span></div>
@@ -984,14 +1069,14 @@
     <section id="view-ablauf" class="view" aria-label="Der 7-Schritte-Ablauf" hidden>
       <div class="section">
         <div class="wrap">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl intro">
             <p class="eyebrow">Der Ablauf</p>
             <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);"><!--cms:ablauf.title-->Sieben Schritte bis <span class="grad-text">zum Livegang</span>.<!--/cms:ablauf.title--></h1>
             <p class="lead mt-5"><!--cms:ablauf.lead-->Transparent, planbar und mit festem Ansprechpartner. Sie wissen jederzeit, wo Ihr Projekt steht.<!--/cms:ablauf.lead--></p>
           </div>
 
           <div class="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] gap-10 lg:gap-14 mt-12 items-start">
-            <ol class="tl">
+            <div class="tl-wrap"><span class="tl-fill" aria-hidden="true"></span><ol class="tl">
               <!--cms:ablauf.steps--><li class="reveal">
                 <span class="node">1</span>
                 <div class="glass pad step">
@@ -1041,13 +1126,14 @@
                   <p class="body-text">Updates, Backups und Uptime-Check für 20 € im Monat, damit Ihre Seite dauerhaft läuft und aktuell bleibt.</p>
                 </div>
               </li><!--/cms:ablauf.steps-->
-            </ol>
+            </ol></div>
 
             <aside class="reveal sticky-aside min-w-0">
               <div class="glass glass-static pad" style="border-color: rgba(46,230,182,.3);">
                 <div class="ico-box"><span class="ico" data-i="shield-check"></span></div>
                 <h2 class="h3 mt-5">Festpreis von Anfang an</h2>
                 <p class="body-text mt-2"><!--cms:ablauf.aside_text-->Nach dem Erstgespräch wissen Sie, was es kostet. Ab 200 € für den Onepager, ab 550 € für die Firmenwebsite.<!--/cms:ablauf.aside_text--></p>
+                <div class="tl-status" aria-hidden="true"><p><b data-tl-count>0</b>von <span data-tl-total>7</span> Schritten gelesen</p><div class="tl-meter"><span data-tl-meter></span></div></div>
                 <a class="btn btn-primary btn-block mt-6" href="#kontakt">Erstgespräch anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
                 <a class="btn btn-ghost btn-block mt-3" href="#leistungen">Alle Preise ansehen</a>
               </div>
@@ -1073,7 +1159,7 @@
               </div>
             </div>
 
-            <div class="min-w-0">
+            <div class="min-w-0 intro">
               <p class="eyebrow">Über mich &amp; Emsland</p>
               <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);"><!--cms:about.title-->Moin, ich bin <span class="grad-text">Timo</span>.<!--/cms:about.title--></h1>
               <div class="mt-6 grid gap-4 measure">
@@ -1082,7 +1168,7 @@
                 <p class="body-text">Das Emsland ist mein Zuhause. Ich arbeite für Betriebe, Dienstleister und Vereine aus der Region, weil ich hier die Wege kurz halten und Ihre Seite auch nach dem Livegang weiter betreuen kann.</p><!--/cms:about.paragraphs-->
               </div>
 
-              <div class="facts mt-8">
+              <div class="facts mt-8 reveal" data-stagger>
                 <!--cms:about.facts--><div class="fact"><b>Festpreis</b><span>vor Projektstart, ohne Nachforderungen</span></div>
                 <div class="fact"><b>Vor Ort</b><span>Erstgespräch bei Ihnen im Emsland</span></div>
                 <div class="fact"><b>1 Kontakt</b><span>kein Agentur-Overhead dazwischen</span></div><!--/cms:about.facts-->
@@ -1094,7 +1180,7 @@
 
       <div class="section-tight">
         <div class="wrap">
-          <div class="reveal grid md:grid-cols-3 gap-5">
+          <div class="reveal grid md:grid-cols-3 gap-5" data-stagger>
             <article class="glass pad">
               <div class="ico-box"><span class="ico" data-i="pen-tool"></span></div>
               <h2 class="h3 mt-5">Ehrliche Handarbeit</h2>
@@ -1114,10 +1200,21 @@
         </div>
       </div>
 
+      <!-- Foto-Fenster: öffnet sich beim Scrollen (Foto: Sebastian Herrmann, Unsplash-Lizenz) -->
+      <section class="window" id="window" aria-labelledby="window-title">
+        <div class="window-stage">
+          <div class="window-frame" data-window="frame" aria-hidden="true"><img data-window="img" src="bilder/fotos/feldweg-1600.webp" srcset="bilder/fotos/feldweg-800.webp 800w, bilder/fotos/feldweg-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy"></div>
+          <div class="window-text" data-window="text">
+            <h2 id="window-title">Kurze Wege im Emsland.</h2>
+            <p>Vom ersten Gespräch bis zur Wartung bleibt alles in einer Hand und in der Region.</p>
+          </div>
+        </div>
+      </section>
+
       <div class="section" style="padding-top: clamp(32px, 5vw, 64px);">
         <div class="wrap">
           <div class="reveal grid lg:grid-cols-2 gap-5 items-stretch">
-            <div class="glass glass-static map-card" style="overflow:hidden;">
+            <div class="glass glass-static map-card" data-map style="overflow:hidden;">
               <!-- Abstrakte Kartenskizze, keine echte Karte. Hier eigenes Bild einfügen (z. B. Foto aus dem Emsland). -->
               <svg viewBox="0 0 480 300" role="img" aria-label="Skizze: Haren (Ems) an der Ems">
                 <defs>
@@ -1131,15 +1228,15 @@
                   <path d="M-10 210 C110 184 190 240 280 208 S430 178 490 214"/>
                   <path d="M-10 260 C120 236 200 290 290 258 S440 232 490 266"/>
                 </g>
-                <path d="M205 310 C190 250 250 220 232 170 S200 120 236 80 S250 20 244 -10" fill="none" stroke="url(#lg-river)" stroke-width="5" stroke-linecap="round"/>
+                <path class="river" pathLength="1" d="M205 310 C190 250 250 220 232 170 S200 120 236 80 S250 20 244 -10" fill="none" stroke="url(#lg-river)" stroke-width="5" stroke-linecap="round"/>
                 <text x="262" y="40" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">EMS</text>
-                <g transform="translate(222 120)">
+                <g transform="translate(222 120)"><g class="pin">
                   <circle r="22" fill="#2ee6b6" fill-opacity="0.16"/>
                   <circle r="10" fill="#2ee6b6" fill-opacity="0.35"/>
                   <circle r="5" fill="#2ee6b6"/>
-                </g>
-                <text x="252" y="118" fill="#eef3f6" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="20">Haren (Ems)</text>
-                <text x="252" y="138" fill="#9aa5b1" font-family="JetBrains Mono, monospace" font-size="11">52° 47′ N · 7° 14′ O</text>
+                </g></g>
+                <text class="lbl" x="252" y="118" fill="#eef3f6" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="20">Haren (Ems)</text>
+                <text class="lbl" x="252" y="138" fill="#9aa5b1" font-family="JetBrains Mono, monospace" font-size="11">52° 47′ N · 7° 14′ O</text>
                 <text x="16" y="284" fill="#6f7a87" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">SKIZZE · NICHT MASSSTÄBLICH</text>
               </svg>
             </div>
@@ -1158,7 +1255,7 @@
     <section id="view-kontakt" class="view" aria-label="Kontakt und Anfrage" hidden>
       <div class="section">
         <div class="wrap">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl intro">
             <p class="eyebrow">Kontakt &amp; Anfrage</p>
             <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);"><!--cms:kontakt.title-->Erzählen Sie mir <span class="grad-text">von Ihrem Projekt</span>.<!--/cms:kontakt.title--></h1>
             <p class="lead mt-5"><!--cms:kontakt.lead-->Ein paar Zeilen genügen. Alles Weitere klären wir persönlich, am liebsten bei Ihnen vor Ort.<!--/cms:kontakt.lead--></p>
@@ -1167,7 +1264,7 @@
           <div class="grid lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-6 lg:gap-8 mt-12 items-start">
 
             <!-- Kontaktdaten -->
-            <div class="grid gap-4 min-w-0">
+            <div class="grid gap-4 min-w-0 reveal" data-stagger>
               <div class="glass glass-static contact-line">
                 <div class="ico-box"><span class="ico" data-i="mail"></span></div>
                 <div class="meta"><span class="label">E-Mail</span><a class="value" href="mailto:timokotte12@gmail.com" data-cms="href:contact.email_href" id="mail-text"><!--cms:contact.email-->timokotte12@gmail.com<!--/cms:contact.email--></a></div>
@@ -1202,7 +1299,7 @@
             </div>
 
             <!-- Formular -->
-            <div class="glass glass-static pad min-w-0" style="border-color: rgba(46,230,182,.28);">
+            <div class="glass glass-static pad min-w-0 reveal" data-from="right" style="border-color: rgba(46,230,182,.28);">
               <form id="contact-form" novalidate>
                 <!-- Anbindung für den Live-Betrieb: Formular-Dienst (z. B. Formspree/Netlify Forms) hier per fetch() an den eigenen Endpunkt senden. -->
                 <div class="grid sm:grid-cols-2 gap-5">
@@ -1295,7 +1392,7 @@
     <section id="view-impressum" class="view" aria-label="Impressum" hidden>
       <div class="section">
         <div class="wrap">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl intro">
             <p class="eyebrow">Rechtliches</p>
             <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.6rem);">Impressum</h1>
             <p class="lead mt-5">Anbieterkennzeichnung gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
@@ -1396,7 +1493,7 @@
     <section id="view-datenschutz" class="view" aria-label="Datenschutzerklärung" hidden>
       <div class="section">
         <div class="wrap">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl intro">
             <p class="eyebrow">Rechtliches</p>
             <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.6rem);">Datenschutz&shy;erklärung</h1>
             <p class="lead mt-5">So gehe ich mit Ihren personenbezogenen Daten um: verständlich, knapp und vollständig.</p>
@@ -1905,14 +2002,112 @@
     var vh = window.innerHeight;
     if (S && story.classList.contains('is-live') && story.offsetParent !== null) drawStory(vh);
     drawParallax(vh);
+    drawExtras(vh);
   }
   function requestFrame() { drawScene(); }
+
+  /* ---------- Weitere Scroll-Szenen: Fortschritt, Preis-Fächer, Ablauf-Linie, Foto-Fenster, Ems-Karte ---------- */
+  var progressBar = document.querySelector('.scroll-progress');
+  var plans = document.querySelector('.plans');
+  var planItems = plans ? Array.prototype.slice.call(plans.children) : [];
+  var tlWrap = document.querySelector('.tl-wrap');
+  var tlFill = tlWrap ? tlWrap.querySelector('.tl-fill') : null;
+  var tlItems = tlWrap ? Array.prototype.slice.call(tlWrap.querySelectorAll('.tl > li')) : [];
+  var tlCount = document.querySelector('[data-tl-count]');
+  var tlMeter = document.querySelector('[data-tl-meter]');
+  var tlTotal = document.querySelector('[data-tl-total]');
+  if (tlTotal) tlTotal.textContent = tlItems.length;
+  var win = document.getElementById('window');
+  var W = win ? { frame: win.querySelector('[data-window="frame"]'), img: win.querySelector('[data-window="img"]'),
+                  kids: win.querySelectorAll('.window-text > *') } : null;
+  var mapCard = document.querySelector('[data-map]');
+  var river = mapCard ? mapCard.querySelector('.river') : null;
+  var lastLit = -1;
+
+  function shown(el) { return el && el.offsetParent !== null; }
+  function drawExtras(vh) {
+    var reduce = reduceMq.matches;
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - vh;
+      progressBar.style.transform = 'scaleX(' + (max > 0 ? clamp01(window.scrollY / max) : 0).toFixed(4) + ')';
+    }
+
+    /* Ablauf: Linie wächst mit, jeder erreichte Schritt leuchtet auf */
+    if (tlFill && shown(tlWrap)) {
+      var wr = tlWrap.getBoundingClientRect();
+      var nodes = tlItems.map(function (li) { var n = li.querySelector('.node').getBoundingClientRect(); return n.top + n.height / 2; });
+      var first = nodes[0], last = nodes[nodes.length - 1], mark = vh * 0.6;
+      tlFill.style.top = (first - wr.top).toFixed(1) + 'px';
+      tlFill.style.height = Math.max(0, last - first).toFixed(1) + 'px';
+      tlFill.style.transform = 'scaleY(' + (reduce ? 1 : clamp01((mark - first) / Math.max(1, last - first))).toFixed(4) + ')';
+      var lit = 0;
+      tlItems.forEach(function (li, i) { var on = reduce || nodes[i] < mark; li.classList.toggle('is-lit', on); if (on) lit++; });
+      if (lit !== lastLit) {
+        lastLit = lit;
+        if (tlCount) tlCount.textContent = lit;
+        if (tlMeter) tlMeter.style.transform = 'scaleX(' + (lit / Math.max(1, tlItems.length)).toFixed(3) + ')';
+      }
+    }
+
+    /* Über mich: Foto-Fenster öffnet sich zur vollen Breite, danach erscheint der Text */
+    if (W && win.classList.contains('is-live') && shown(win)) {
+      var r = win.getBoundingClientRect();
+      var stage = vh - 64;
+      var p = clamp01(-r.top / Math.max(1, r.height - stage));
+      var o = easeOut(seg(p, 0, 0.6)), q = 1 - o;
+      W.frame.style.clipPath = 'inset(' + (q * 18).toFixed(2) + '% ' + (q * 22).toFixed(2) + '% round ' + (q * 28).toFixed(1) + 'px)';
+      W.img.style.transform = 'scale(' + (1.3 - 0.3 * o).toFixed(4) + ')';
+      Array.prototype.forEach.call(W.kids, function (el, i) {
+        var t = easeOut(seg(p, 0.42 + i * 0.08, 0.72 + i * 0.08));
+        el.style.opacity = t.toFixed(3);
+        el.style.transform = 'translateY(' + ((1 - t) * 30).toFixed(1) + 'px)';
+      });
+    }
+
+    /* Ems-Karte: Fluss zeichnet sich, dann erscheint Haren */
+    if (river && shown(mapCard) && !reduce) {
+      var mr = mapCard.getBoundingClientRect();
+      var d = easeOut(clamp01((vh * 0.95 - mr.top) / (vh * 0.55)));
+      river.style.strokeDashoffset = (1 - d).toFixed(4);
+      if (d > 0.8) mapCard.classList.add('is-pinned');
+    }
+  }
+
+  /* Einblenden beim Scrollen (einmalig), mit Staffelung der Kinder */
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion');
+    document.querySelectorAll('.reveal[data-stagger]').forEach(function (el) {
+      Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty('--i', i); });
+    });
+    planItems.forEach(function (it) {
+      it.querySelectorAll('.feat li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+    });
+    var revealIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add(en.target.parentElement === plans ? 'is-feat-in' : 'is-in');
+        if (en.target.classList.contains('reveal')) en.target.classList.add('is-in');
+        revealIo.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { revealIo.observe(el); });
+    planItems.forEach(function (el) { if (!el.classList.contains('reveal')) revealIo.observe(el); });
+  }
 
   /* Reduzierte Bewegung: Szene steht still und vollständig da, Reihen blenden nur weich ein. */
   function applyMotionPref() {
     var reduce = reduceMq.matches;
     if (S) { story.classList.toggle('is-live', !reduce); if (reduce) resetStory(); }
     if (reduce) parallax.forEach(function (el) { el.style.transform = ''; });
+    if (W) {
+      win.classList.toggle('is-live', !reduce);
+      if (reduce) {
+        W.frame.style.clipPath = ''; W.img.style.transform = '';
+        Array.prototype.forEach.call(W.kids, function (el) { el.style.opacity = ''; el.style.transform = ''; });
+      }
+    }
+    if (reduce && river) river.style.strokeDashoffset = '';
+    if (reduce) drawExtras(window.innerHeight);
     window.removeEventListener('scroll', requestFrame);
     window.removeEventListener('resize', requestFrame);
     if (!reduce) {
