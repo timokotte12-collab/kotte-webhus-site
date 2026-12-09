@@ -1983,7 +1983,7 @@
       x.onload = function () {
         var data = {}; try { data = JSON.parse(x.responseText); } catch (err) { /* empty */ }
         if (x.status === 201 || x.status === 200) { rowState(li, 'done'); resolve(data); }
-        else { var msg = data.error || 'Übertragung fehlgeschlagen.'; rowState(li, 'error', msg); reject(new Error(msg)); }
+        else { var msg = data.error || ('Übertragung fehlgeschlagen (Fehler ' + x.status + ').'); rowState(li, 'error', msg); reject(new Error(msg)); }
       };
       x.onerror = function () { rowState(li, 'error', 'Keine Verbindung zum Server.'); reject(new Error('offline')); };
       x.send(file);
