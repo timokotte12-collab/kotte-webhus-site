@@ -6,6 +6,13 @@
 <meta name="description" content="Kotte dat Webhus: handwerkliches Webdesign und dauerhafte Betreuung für Betriebe, Dienstleister und Vereine im Emsland. Festpreise, direkt vor Ort in Haren (Ems).">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Kotte dat Webhus</title>
+<link rel="canonical" href="https://kotte-webhus.de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kotte dat Webhus">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://kotte-webhus.de/">
+<meta property="og:title" content="Kotte dat Webhus">
+<meta property="og:description" content="Handwerkliches Webdesign und dauerhafte Betreuung für Betriebe, Dienstleister und Vereine im Emsland. Festpreise, direkt vor Ort in Haren (Ems).">
 <style id="fonts">@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}</style>
@@ -316,6 +323,19 @@
   .feat { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; flex: 1; align-content: start; }
   .feat li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0.7rem; align-items: start; font-size: 0.96rem; color: var(--fg); }
   .feat .ico { color: var(--accent); margin-top: 3px; width: 18px; height: 18px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* Hosting & Betreuung: Komfort steht mobil zuerst, ab 1024px Basis links und Komfort rechts */
+  .hosting-plans { display: grid; gap: 20px; max-width: 980px; align-items: stretch; }
+  .hosting-plans .hosting-first { order: -1; }
+  @media (min-width: 1024px) { .hosting-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hosting-plans .hosting-first { order: 0; } }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 48px; padding: 14px 0; cursor: pointer; font-weight: 600; color: var(--fg); list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-family: var(--font-mono); font-size: 1.2rem; color: var(--accent); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  .faq details p { margin: 0 0 18px; color: var(--muted); line-height: 1.65; max-width: 62ch; }
   .note-box {
     display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: clamp(20px, 3vw, 28px);
     border-radius: 22px; border: 1px solid rgba(46, 230, 182, 0.35);
@@ -762,6 +782,7 @@
       <nav class="nav-links hidden md:flex" aria-label="Hauptnavigation">
         <a class="nav-link" href="#home" data-route="home">Start</a>
         <a class="nav-link" href="#leistungen" data-route="leistungen">Leistungen</a>
+        <a class="nav-link" href="#hosting" data-route="hosting">Hosting</a>
         <a class="nav-link" href="#ablauf" data-route="ablauf">Ablauf</a>
         <a class="nav-link" href="#ueber-mich" data-route="ueber-mich">Über mich</a>
         <a class="nav-link" href="#kontakt" data-route="kontakt">Kontakt</a>
@@ -775,6 +796,7 @@
       <div class="wrap">
         <a class="mobile-link" href="#home" data-route="home">Start</a>
         <a class="mobile-link" href="#leistungen" data-route="leistungen">Leistungen &amp; Festpreise</a>
+        <a class="mobile-link" href="#hosting" data-route="hosting">Hosting &amp; Betreuung</a>
         <a class="mobile-link" href="#ablauf" data-route="ablauf">Der 7-Schritte-Ablauf</a>
         <a class="mobile-link" href="#ueber-mich" data-route="ueber-mich">Über mich &amp; Emsland</a>
         <a class="mobile-link" href="#kontakt" data-route="kontakt">Kontakt &amp; Anfrage</a>
@@ -845,7 +867,8 @@
             <article class="glass pad">
               <div class="ico-box"><span class="ico" data-i="refresh-cw"></span></div>
               <h2 class="h3 mt-5">Dauerhaft betreut</h2>
-              <p class="body-text mt-2"><!--cms:home.maintenance_text-->Updates, Backups und Uptime-Check im Wartungspaket für 20 € im Monat. Damit Ihre Seite aktuell und erreichbar bleibt.<!--/cms:home.maintenance_text--></p>
+              <p class="body-text mt-2"><!--cms:home.maintenance_text-->Hosting in Deutschland, Updates, Backups und Überwachung ab 15 € im Monat. Damit Ihre Seite aktuell und erreichbar bleibt.<!--/cms:home.maintenance_text--></p>
+              <a class="text-link mt-3" href="#hosting" style="display:inline-block">Hosting &amp; Betreuung ansehen</a>
             </article>
           </div>
         </div>
@@ -1033,19 +1056,19 @@
             <div class="reveal min-w-0"><article class="glass pad plan">
               <div class="ico-box"><span class="ico" data-i="wrench"></span></div>
               <div>
-                <h2 class="h3"><!--cms:pkg.maintenance.title-->Wartungspaket<!--/cms:pkg.maintenance.title--></h2>
-                <p class="body-text mt-2"><!--cms:pkg.maintenance.description-->Ihre Seite bleibt aktuell, gesichert und erreichbar, ohne dass Sie sich kümmern müssen.<!--/cms:pkg.maintenance.description--></p>
+                <h2 class="h3">Hosting &amp; Betreuung</h2>
+                <p class="body-text mt-2">Ihre Seite bleibt aktuell, gesichert und erreichbar, ohne dass Sie sich kümmern müssen. Zwei Pakete, Server in Deutschland.</p>
               </div>
-              <div class="price" data-base="20" data-cms="data-base:pkg.maintenance.base" data-once="0">
-                <span class="price-old" hidden></span><span class="price-now"><!--cms:pkg.maintenance.price-->20 €<!--/cms:pkg.maintenance.price--></span><span class="price-unit"><!--cms:pkg.maintenance.unit-->pro Monat<!--/cms:pkg.maintenance.unit--></span>
+              <div class="price">
+                <span class="price-unit">ab</span><span class="price-now"><!--cms:pkg.hosting-basis.price-->15 €<!--/cms:pkg.hosting-basis.price--></span><span class="price-unit">pro Monat</span>
               </div>
               <ul class="feat">
-                <!--cms:pkg.maintenance.features--><li><span class="ico" data-i="check"></span> Updates</li>
-                <li><span class="ico" data-i="check"></span> Backups</li>
-                <li><span class="ico" data-i="check"></span> Uptime-Check</li>
-                <li><span class="ico" data-i="check"></span> Textanpassungen bis 30 Min.</li><!--/cms:pkg.maintenance.features-->
+                <li><span class="ico" data-i="check"></span> Hosting, Domain und SSL</li>
+                <li><span class="ico" data-i="check"></span> Updates und tägliche Backups</li>
+                <li><span class="ico" data-i="check"></span> Überwachung rund um die Uhr</li>
+                <li><span class="ico" data-i="check"></span> Im Komfort-Paket Änderungen inklusive</li>
               </ul>
-              <a class="btn btn-ghost btn-block" href="#kontakt" data-package="Wartungspaket (20 € / Monat)" data-cms="data-package:pkg.maintenance.label"><!--cms:pkg.maintenance.cta-->Wartung anfragen<!--/cms:pkg.maintenance.cta--> <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              <a class="btn btn-ghost btn-block" href="#hosting">Pakete vergleichen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
             </article></div>
           </div>
 
@@ -1055,7 +1078,7 @@
               <div class="ico-box"><span class="ico" data-i="heart"></span></div>
               <div class="min-w-0">
                 <h2 class="h3"><!--cms:verein.title-->Vereine erhalten 20 % Rabatt auf Einmalprojekte!<!--/cms:verein.title--></h2>
-                <p class="body-text mt-2"><!--cms:verein.text-->Gilt für Onepager und Firmenwebsite. Das Wartungspaket bleibt bei 20 € im Monat.<!--/cms:verein.text--></p>
+                <p class="body-text mt-2"><!--cms:verein.text-->Gilt für Onepager und Firmenwebsite. Hosting &amp; Betreuung kostet für alle gleich, ab 15 € im Monat.<!--/cms:verein.text--></p>
                 <div class="mini-prices">
                   <span class="mini-price">Onepager für Vereine <b><!--cms:price.verein_onepager-->160 €<!--/cms:price.verein_onepager--></b></span>
                   <span class="mini-price">Firmenwebsite für Vereine <b><!--cms:price.verein_firmenwebsite-->440 €<!--/cms:price.verein_firmenwebsite--></b></span>
@@ -1087,6 +1110,139 @@
           </div>
 
           <p class="body-text text-sm mt-8 max-w-2xl" style="color: var(--dim)"><!--cms:leistungen.tax_note-->Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet. Die genannten Preise sind Endpreise.<!--/cms:leistungen.tax_note--></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOSTING & BETREUUNG ===================== -->
+    <section id="view-hosting" class="view" aria-label="Hosting und Betreuung" hidden>
+      <div class="section" style="padding-bottom: clamp(32px, 5vw, 64px);">
+        <div class="wrap">
+          <div class="max-w-2xl intro">
+            <p class="eyebrow">Hosting &amp; Betreuung</p>
+            <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);">Ihre Website läuft. <span class="grad-text">Sie kümmern sich um Ihr Geschäft.</span></h1>
+            <p class="lead mt-5">Hosting in Deutschland, Updates und Backups, dazu ein persönlicher Ansprechpartner aus dem Emsland. Wenn etwas hakt, rufen Sie mich an und nicht eine Hotline.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="#kontakt?paket=hosting-komfort" data-package="Hosting Komfort (35 € / Monat)" data-cms="data-package:pkg.hosting-komfort.label">Paket anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              <a class="btn btn-ghost" href="tel:+4915751097021" data-cms="href:contact.phone_href"><span class="ico" data-i="phone"></span> <!--cms:contact.phone-->01575 1097021<!--/cms:contact.phone--></a>
+            </div>
+            <ul class="badges mt-8" aria-label="Kurz gesagt">
+              <li class="badge"><span class="ico" data-i="map-pin"></span> Server in Deutschland</li>
+              <li class="badge"><span class="ico" data-i="refresh-cw"></span> Updates und Backups</li>
+              <li class="badge"><span class="ico" data-i="users"></span> Ansprechpartner aus Haren</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top: 0;">
+        <div class="wrap">
+          <h2 class="sr-only">Pakete</h2>
+          <div class="hosting-plans" data-stagger>
+
+            <div class="reveal min-w-0"><article class="glass pad plan" data-hosting-plan="hosting-basis">
+              <div class="ico-box"><span class="ico" data-i="shield-check"></span></div>
+              <div>
+                <h3 class="h3"><!--cms:pkg.hosting-basis.title-->Basis<!--/cms:pkg.hosting-basis.title--></h3>
+                <p class="body-text mt-2"><!--cms:pkg.hosting-basis.description-->Ihre Website läuft sicher und wird überwacht. Änderungen erledige ich nach Aufwand.<!--/cms:pkg.hosting-basis.description--></p>
+              </div>
+              <div class="price" data-plan-price="15" data-cms="data-plan-price:pkg.hosting-basis.base">
+                <span class="price-now"><!--cms:pkg.hosting-basis.price-->15 €<!--/cms:pkg.hosting-basis.price--></span><span class="price-unit"><!--cms:pkg.hosting-basis.unit-->pro Monat<!--/cms:pkg.hosting-basis.unit--></span>
+              </div>
+              <ul class="feat">
+                <!--cms:pkg.hosting-basis.features--><li><span class="ico" data-i="map-pin"></span> Hosting auf Servern in Deutschland</li>
+                <li><span class="ico" data-i="globe"></span> Domain (.de) inklusive</li>
+                <li><span class="ico" data-i="lock"></span> SSL-Zertifikat (https)</li>
+                <li><span class="ico" data-i="shield-check"></span> Sicherheits-Updates</li>
+                <li><span class="ico" data-i="refresh-cw"></span> Tägliche Datensicherung und eine zweite Sicherung an anderem Ort</li>
+                <li><span class="ico" data-i="eye"></span> Überwachung rund um die Uhr: Ausfälle merke ich vor Ihnen</li>
+                <li><span class="ico" data-i="clock"></span> Reaktion bei Störungen innerhalb von 3 Werktagen</li>
+                <li><span class="ico" data-i="pen-tool"></span> Inhaltliche Änderungen nach Aufwand</li>
+                <li><span class="ico" data-i="file"></span> Jährlicher Kurzbericht</li><!--/cms:pkg.hosting-basis.features-->
+              </ul>
+              <a class="btn btn-ghost btn-block" href="#kontakt?paket=hosting-basis" data-package="Hosting Basis (15 € / Monat)" data-cms="data-package:pkg.hosting-basis.label"><!--cms:pkg.hosting-basis.cta-->Basis anfragen<!--/cms:pkg.hosting-basis.cta--> <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+            </article></div>
+
+            <div class="reveal min-w-0 hosting-first"><article class="glass pad plan plan-featured" data-hosting-plan="hosting-komfort">
+              <span class="plan-flag">Empfehlung</span>
+              <div class="ico-box"><span class="ico" data-i="heart"></span></div>
+              <div>
+                <h3 class="h3"><!--cms:pkg.hosting-komfort.title-->Komfort<!--/cms:pkg.hosting-komfort.title--></h3>
+                <p class="body-text mt-2"><!--cms:pkg.hosting-komfort.description-->Alles aus Basis, dazu schnellere Hilfe und kleine Änderungen jeden Monat inklusive.<!--/cms:pkg.hosting-komfort.description--></p>
+              </div>
+              <div class="price" data-plan-price="35" data-cms="data-plan-price:pkg.hosting-komfort.base">
+                <span class="price-now"><!--cms:pkg.hosting-komfort.price-->35 €<!--/cms:pkg.hosting-komfort.price--></span><span class="price-unit"><!--cms:pkg.hosting-komfort.unit-->pro Monat<!--/cms:pkg.hosting-komfort.unit--></span>
+              </div>
+              <ul class="feat">
+                <!--cms:pkg.hosting-komfort.features--><li><span class="ico" data-i="check"></span> Alles aus Basis</li>
+                <li><span class="ico" data-i="clock"></span> Reaktion bei Störungen innerhalb von 1 Werktag</li>
+                <li><span class="ico" data-i="pen-tool"></span> Bis zu 45 Minuten Änderungen pro Monat inklusive: Texte, Bilder, Öffnungszeiten, Preise, News</li>
+                <li><span class="ico" data-i="file"></span> Vierteljährlicher Kurzbericht</li>
+                <li><span class="ico" data-i="monitor"></span> Jährlicher Check: Ladezeit, Handy-Darstellung, Google-Unternehmensprofil, Hinweis zu Rechtstexten</li><!--/cms:pkg.hosting-komfort.features-->
+              </ul>
+              <a class="btn btn-primary btn-block" href="#kontakt?paket=hosting-komfort" data-package="Hosting Komfort (35 € / Monat)" data-cms="data-package:pkg.hosting-komfort.label"><!--cms:pkg.hosting-komfort.cta-->Komfort anfragen<!--/cms:pkg.hosting-komfort.cta--> <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+            </article></div>
+          </div>
+          <p class="body-text text-sm mt-6 max-w-2xl" style="color: var(--dim)">Mindestlaufzeit 12 Monate, danach monatlich kündbar. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+
+          <div class="grid lg:grid-cols-2 gap-5 mt-12">
+            <section class="reveal glass glass-static pad" aria-labelledby="h-abschied">
+              <div class="ico-box"><span class="ico" data-i="heart"></span></div>
+              <h2 class="h3 mt-5" id="h-abschied">Fair beim Abschied</h2>
+              <p class="body-text mt-2">Die Domain gehört immer Ihnen. Wenn Sie kündigen, bekommen Sie den Umzugs-Code und eine vollständige Kopie Ihrer Website, kostenlos. Ich halte niemanden fest.</p>
+            </section>
+            <section class="reveal glass glass-static pad" aria-labelledby="h-nicht">
+              <div class="ico-box"><span class="ico" data-i="alert"></span></div>
+              <h2 class="h3 mt-5" id="h-nicht">Nicht enthalten</h2>
+              <ul class="feat mt-4">
+                <li><span class="ico" data-i="x"></span> Neue Seiten oder Funktionen (Angebot auf Anfrage)</li>
+                <li><span class="ico" data-i="x"></span> E-Mail-Postfächer</li>
+                <li><span class="ico" data-i="x"></span> Rechtsberatung und das Erstellen von Rechtstexten</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="faq mt-12 max-w-2xl">
+            <h2 class="h2" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem);">Häufige Fragen</h2>
+            <details class="mt-6">
+              <summary>Was passiert, wenn meine Website ausfällt?</summary>
+              <p>Die Überwachung prüft Ihre Seite rund um die Uhr und meldet mir Ausfälle sofort, meist bevor Sie etwas merken. Ich kümmere mich im Basis-Paket innerhalb von 3 Werktagen, im Komfort-Paket innerhalb von 1 Werktag. Größere Ausfälle behebe ich so schnell wie möglich und sage Ihnen, was passiert ist.</p>
+            </details>
+            <details>
+              <summary>Kann ich mit meiner bestehenden Website zu Ihnen umziehen?</summary>
+              <p>Ja. Ich übernehme den Umzug, auch den der Domain. Ihre E-Mail-Postfächer laufen beim bisherigen Anbieter weiter.</p>
+            </details>
+            <details>
+              <summary>Wo liegen meine Daten?</summary>
+              <p>In einem Rechenzentrum in Deutschland. Den Vertrag zur Auftragsverarbeitung nach DSGVO bekommen Sie von mir inklusive.</p>
+            </details>
+            <details>
+              <summary>Wer vertritt Sie bei Krankheit oder Urlaub?</summary>
+              <p>Es gibt eine benannte Vertretung und einen Notfallplan mit allen nötigen Zugängen. Ihre Website bleibt also auch dann betreut, wenn ich nicht erreichbar bin.</p>
+            </details>
+            <details>
+              <summary>Was ist, wenn ich mehr als 45 Minuten Änderungen brauche?</summary>
+              <p>Dann sprechen wir vorher kurz ab, was zu tun ist. Die zusätzliche Zeit rechne ich zum Stundensatz ab.</p>
+            </details>
+            <details>
+              <summary>Kann ich das Paket wechseln?</summary>
+              <p>Ja. Nach oben jederzeit, nach unten zum Monatsende, sobald die Mindestlaufzeit vorbei ist.</p>
+            </details>
+          </div>
+
+          <div class="reveal mt-12">
+            <div class="glass glass-static pad" style="border-color: rgba(34,211,238,.3);">
+              <div class="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-6 lg:gap-10 items-center">
+                <div class="min-w-0">
+                  <h2 class="h2" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem);">Welches Paket passt zu Ihnen?</h2>
+                  <p class="body-text mt-3 max-w-2xl">Schreiben Sie mir kurz, was Sie haben und was Sie brauchen. Ich melde mich persönlich, ohne Verkaufsgespräch.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <a class="btn btn-primary" href="#kontakt?paket=hosting-komfort" data-package="Hosting Komfort (35 € / Monat)" data-cms="data-package:pkg.hosting-komfort.label">Unverbindlich anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1354,7 +1510,8 @@
                   <div class="chips">
                     <label class="chip"><input type="radio" name="paket" value="Onepager (200 €)" data-cms="value:pkg.onepager.label"><span>Onepager</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Firmenwebsite (550 €)" data-cms="value:pkg.business.label"><span>Firmenwebsite</span></label>
-                    <label class="chip"><input type="radio" name="paket" value="Wartungspaket (20 € / Monat)" data-cms="value:pkg.maintenance.label"><span>Wartung</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Hosting Basis (15 € / Monat)" data-slug="hosting-basis" data-cms="value:pkg.hosting-basis.label"><span>Hosting Basis</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Hosting Komfort (35 € / Monat)" data-slug="hosting-komfort" data-cms="value:pkg.hosting-komfort.label"><span>Hosting Komfort</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Individuelle Lösung (z. B. Online-Shop)"><span>Individuell / Shop</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Weiß ich noch nicht" checked><span>Weiß ich noch nicht</span></label>
                   </div>
@@ -1735,6 +1892,7 @@
           <ul class="grid gap-2 mt-4" style="list-style:none;margin:0;padding:0">
             <li><a class="foot-link" href="#home">Start</a></li>
             <li><a class="foot-link" href="#leistungen">Leistungen &amp; Festpreise</a></li>
+            <li><a class="foot-link" href="#hosting">Hosting &amp; Betreuung</a></li>
             <li><a class="foot-link" href="#ablauf">7-Schritte-Ablauf</a></li>
             <li><a class="foot-link" href="#ueber-mich">Über mich &amp; Emsland</a></li>
             <li><a class="foot-link" href="#kontakt">Kontakt &amp; Anfrage</a></li>
@@ -1831,7 +1989,7 @@
   paintIcons();
 
   /* ---------- Routing (Hash-Ansichten) ---------- */
-  var VIEWS = ['home', 'leistungen', 'ablauf', 'ueber-mich', 'kontakt', 'impressum', 'datenschutz', 'hochladen'];
+  var VIEWS = ['home', 'leistungen', 'hosting', 'ablauf', 'ueber-mich', 'kontakt', 'impressum', 'datenschutz', 'hochladen'];
   var uploadToken = '';
   var menuBtn = document.getElementById('menu-btn');
   var menu = document.getElementById('mobile-menu');
@@ -1850,6 +2008,9 @@
     if (h === 'rechtliches') h = 'impressum';
     if (h.indexOf('hochladen=') === 0) { uploadToken = h.slice(10); h = 'hochladen'; }
     else if (h === 'hochladen') uploadToken = '';
+    var preset = '';
+    var qi = h.indexOf('?');
+    if (qi !== -1) { var pm = /(?:^|&)paket=([a-z0-9-]+)/.exec(h.slice(qi + 1)); preset = pm ? pm[1] : ''; h = h.slice(0, qi); }
     if (VIEWS.indexOf(h) === -1) h = 'home';
     VIEWS.forEach(function (v) {
       var el = document.getElementById('view-' + v);
@@ -1863,7 +2024,63 @@
     setMenu(false);
     window.scrollTo(0, 0);
     if (h === 'hochladen') setTimeout(function () { openUploadView(); }, 0);
+    if (h === 'kontakt' && preset) {
+      var chip = document.querySelector('input[name="paket"][data-slug="' + preset + '"]');
+      if (chip) chip.checked = true;
+    }
+    setViewMeta(h);
   }
+
+  /* ---------- Titel und Beschreibung je Ansicht (Hash-Routen) ---------- */
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var ogTitle = document.querySelector('meta[property="og:title"]');
+  var ogDesc = document.querySelector('meta[property="og:description"]');
+  var BASE_META = { title: document.title, desc: metaDesc ? metaDesc.content : '' };
+  function hostingFrom() {
+    var el = document.querySelector('[data-hosting-plan="hosting-basis"] .price-now');
+    return el ? el.textContent.trim() : '15 €';
+  }
+  function setViewMeta(view) {
+    var m = BASE_META;
+    if (view === 'hosting') {
+      m = {
+        title: 'Website-Hosting & Betreuung im Emsland – ab ' + hostingFrom() + '/Monat | Kotte dat Webhus',
+        desc: 'Hosting in Deutschland, Updates, tägliche Backups und ein persönlicher Ansprechpartner aus dem Emsland. Zwei Pakete ab ' + hostingFrom() + ' im Monat, fair kündbar.'
+      };
+    }
+    document.title = m.title;
+    if (metaDesc) metaDesc.content = m.desc;
+    if (ogTitle) ogTitle.content = m.title;
+    if (ogDesc) ogDesc.content = m.desc;
+  }
+
+  /* ---------- Strukturierte Daten: Hosting-Pakete als Service mit Angeboten (Preise aus dem CMS) ---------- */
+  (function () {
+    var plans = document.querySelectorAll('[data-hosting-plan]');
+    if (!plans.length) return;
+    var tel = document.querySelector('a[href^="tel:"]');
+    var offers = Array.prototype.map.call(plans, function (a) {
+      var price = (a.querySelector('[data-plan-price]') || {}).getAttribute ? a.querySelector('[data-plan-price]').getAttribute('data-plan-price') : '';
+      return {
+        '@type': 'Offer', name: 'Hosting ' + a.querySelector('h3').textContent.trim(), price: price, priceCurrency: 'EUR',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: price, priceCurrency: 'EUR', unitText: 'Monat',
+          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+        url: 'https://kotte-webhus.de/#hosting'
+      };
+    });
+    var ld = {
+      '@context': 'https://schema.org', '@type': 'Service', name: 'Website-Hosting & Betreuung',
+      serviceType: 'Webhosting und Website-Betreuung', areaServed: { '@type': 'AdministrativeArea', name: 'Emsland' },
+      provider: { '@type': 'LocalBusiness', name: 'Kotte dat Webhus', url: 'https://kotte-webhus.de/',
+        telephone: tel ? tel.getAttribute('href').replace('tel:', '') : undefined,
+        address: { '@type': 'PostalAddress', addressLocality: 'Haren (Ems)', postalCode: '49733', addressCountry: 'DE' } },
+      offers: offers
+    };
+    var sc = document.createElement('script');
+    sc.type = 'application/ld+json';
+    sc.textContent = JSON.stringify(ld);
+    document.head.appendChild(sc);
+  })();
   window.addEventListener('hashchange', route);
   route();
 
