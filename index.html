@@ -6,11 +6,9 @@
 <meta name="description" content="Kotte dat Webhus: handwerkliches Webdesign und dauerhafte Betreuung für Betriebe, Dienstleister und Vereine im Emsland. Festpreise, direkt vor Ort in Haren (Ems).">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Kotte dat Webhus</title>
-<link rel="canonical" href="https://kotte-webhus.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kotte dat Webhus">
 <meta property="og:locale" content="de_DE">
-<meta property="og:url" content="https://kotte-webhus.de/">
 <meta property="og:title" content="Kotte dat Webhus">
 <meta property="og:description" content="Handwerkliches Webdesign und dauerhafte Betreuung für Betriebe, Dienstleister und Vereine im Emsland. Festpreise, direkt vor Ort in Haren (Ems).">
 <style id="fonts">@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
@@ -123,13 +121,13 @@
                  box-shadow: 0 8px 28px -10px var(--glow); }
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(46, 230, 182, 0.14), 0 14px 40px -8px var(--glow); }
-      }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.075); transform: translateY(-2px); }
+    .btn:hover .ico-arrow { transform: translateX(3px); }
+  }
   .btn-ghost { background: rgba(255, 255, 255, 0.035); border-color: var(--line-hi); color: var(--fg); }
-  .btn-ghost:hover { background: rgba(255, 255, 255, 0.075); transform: translateY(-2px); }
   .btn-sm { padding: 0.6rem 1.05rem; font-size: 0.88rem; }
   .btn-block { width: 100%; }
   .btn .ico { width: 18px; height: 18px; transition: transform 0.25s ease; }
-  .btn:hover .ico-arrow { transform: translateX(3px); }
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
     outline: 2px solid var(--accent-2); outline-offset: 3px;
   }
@@ -156,7 +154,7 @@
 
   /* Ansichten und Scroll-Animation */
   .view { display: block; }
-  .view.is-active { animation: viewIn 0.6s var(--ease-out) both; }
+  .view.is-active { animation: viewIn 0.45s var(--ease-out) both; }
   @keyframes viewIn { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
   /* Einblenden beim Scrollen: Startzustand nur, wenn das Skript läuft (html.motion). */
   .reveal, .reveal[data-stagger] > * { transition: opacity 700ms var(--ease-out), translate 900ms var(--ease-out); }
@@ -265,8 +263,8 @@
     animation: floaty 6s ease-in-out infinite alternate;
   }
   .float-chip .ico { width: 18px; height: 18px; color: var(--accent); }
-  .fc-1 { right: 8px; top: -14px; }
-  .fc-2 { right: -8px; bottom: 14%; animation-delay: -3s; }
+  .fc-1 { right: 22%; top: -19px; }
+  .fc-2 { left: 18px; bottom: -19px; animation-delay: -3s; }
   @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-8px); } }
 
   /* Referenz-Kacheln */
@@ -546,20 +544,64 @@
     .modal-foot .btn { width: 100%; }
   }
 
-  /* ---------- Startseite: Foto-Hero ---------- */
-  .hero-photo {
+  /* ---------- Startseite: Live-Build im Code-Editor ---------- */
+  .hero-code {
+    --code-fs: clamp(10.5px, 2.9vw, 13px);
     position: relative; z-index: 1; width: min(100%, 500px); margin-left: auto; aspect-ratio: 4 / 5;
-    border-radius: 26px; overflow: hidden; background: #15120e;
-    box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    border-radius: 22px; overflow: hidden; background: #0c0f14; border: 1px solid var(--line-hi);
+    box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.03);
     animation: wipeUp 1100ms var(--ease-out) 100ms both;
+    transform-origin: 50% 60%;
   }
-  .hero-photo .px { position: absolute; inset: -6% 0; will-change: transform; }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: settle 1600ms var(--ease-out) 100ms both; }
-  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10, 12, 16, 0.55)); pointer-events: none; }
-  .hero-phone { position: absolute; z-index: 3; left: -4%; bottom: -8%; width: clamp(118px, 30%, 168px); will-change: transform; }
-  .hero-phone .phone { animation: liftIn 900ms var(--ease-out) 650ms both; }
+  .code-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); }
+  .code-bar > span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+  .code-bar b { margin-left: 10px; padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); font: 500 0.72rem/1.2 var(--font-mono); color: #cfd8df; }
+  .code-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: normal 500 0.7rem/1 var(--font-mono); color: var(--dim); }
+  .code-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dim); transition: background 300ms ease, box-shadow 300ms ease; }
+  .is-done .code-live { color: var(--accent); }
+  .is-done .code-live::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(46, 230, 182, 0.16); }
+  .code-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px 16px 0 10px; overflow: hidden;
+    font-family: var(--font-mono); font-size: var(--code-fs); line-height: 1.75; font-variant-ligatures: none; }
+  .code-gutter { list-style: none; margin: 0; padding: 0; counter-reset: ln; text-align: right; color: #3e4753; user-select: none; }
+  .code-gutter li { counter-increment: ln; min-width: 2ch; }
+  .code-gutter li::before { content: counter(ln); }
+  .code-lines { min-width: 0; color: #e6edf2; }
+  .code-lines .ln { display: block; width: max-content; max-width: none; white-space: pre; }
+  .code-lines .t { color: #22d3ee; }
+  .code-lines .a { color: #f0b363; }
+  .code-lines .s { color: #2ee6b6; }
+  .code-lines .c { color: #5d6875; font-style: italic; }
+  .ln-caret { display: block; height: 1.75em; }
+  .caret { display: inline-block; width: 0.6ch; height: 1.15em; vertical-align: -0.2em; background: var(--accent); opacity: 0; }
+  .is-done .caret { opacity: 1; animation: blink 1.1s steps(1, end) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .code-term { list-style: none; margin: 0; padding: 12px 16px 16px; border-top: 1px solid var(--line); display: grid; gap: 4px;
+    font: 500 0.74rem/1.5 var(--font-mono); color: #aab4be; background: rgba(255, 255, 255, 0.02); }
+  .code-term span { color: var(--accent); margin-right: 6px; }
+
+  /* Ablauf, nur mit JavaScript scharf geschaltet: Zeilen tippen sich Zeichen für Zeichen, das Handy zieht mit */
+  .is-armed .code-lines .ln { clip-path: inset(0 100% 0 0); }
+  .is-run .code-lines .ln { animation: typeLine var(--t, 200ms) steps(var(--n, 20), end) var(--d, 0ms) forwards; }
+  .is-done .code-lines .ln { clip-path: none; animation: none; }
+  @keyframes typeLine { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .is-armed .code-term li { opacity: 0; transform: translateY(6px); }
+  .is-done .code-term li { opacity: 1; transform: none; transition: opacity 400ms var(--ease-out), transform 500ms var(--ease-out); transition-delay: calc(var(--i, 0) * 140ms); }
+  .is-armed .float-chip { opacity: 0; scale: 0.94; }
+  .is-done .float-chip { opacity: 1; scale: 1; transition: opacity 450ms var(--ease-out), scale 600ms var(--ease-out); }
+  .is-done .fc-2 { transition-delay: 160ms; }
+
+  .hero-phone { position: absolute; z-index: 3; right: -5%; bottom: -8%; width: clamp(104px, 28%, 160px); }
+  .hero-phone .phone { animation: liftIn 900ms var(--ease-out) 450ms both; }
+  .phone-screen { position: relative; background:
+      linear-gradient(#1d1a17 0 9%, transparent 9%),
+      repeating-linear-gradient(180deg, transparent 0 14px, rgba(255, 255, 255, 0.05) 14px 22px) 12% 18% / 70% 60% no-repeat, #141210; }
+  .phone-screen img { clip-path: inset(0 0 calc(100% - var(--reveal, 100%)) 0); transition: clip-path 520ms var(--ease-out); }
+  .scan-track { position: absolute; inset: 0; pointer-events: none; transform: translateY(var(--reveal, 100%)); transition: transform 520ms var(--ease-out); }
+  .scan { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+    box-shadow: 0 0 14px 2px rgba(46, 230, 182, 0.55); opacity: 0; transition: opacity 300ms ease; }
+  .is-run:not(.is-done) .scan { opacity: 1; }
   @keyframes wipeUp { from { clip-path: inset(100% 0 0 0 round 26px); } to { clip-path: inset(0 0 0 0 round 26px); } }
-  @keyframes settle { from { transform: scale(1.22); } to { transform: scale(1.04); } }
   @keyframes liftIn { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
 
   .phone {
@@ -649,8 +691,8 @@
   .region .glass { background: rgba(10, 12, 16, 0.72); }
 
   @media (max-width: 1023px) {
-    .hero-photo { width: calc(100% - 28px); aspect-ratio: 5 / 4; }
-    .hero-phone { left: -2%; width: clamp(104px, 27%, 150px); }
+    .hero-code { width: calc(100% - 26px); margin-left: 0; aspect-ratio: auto; }
+    .hero-phone { right: 0; bottom: -6%; width: clamp(96px, 27%, 150px); }
     .story-inner { grid-template-columns: minmax(0, 1fr); }
     .story-devices { width: min(100%, 560px); }
     .story.is-live .story-inner { gap: 20px; align-content: center; }
@@ -704,7 +746,7 @@
   .window-stage { position: relative; overflow: hidden; min-height: 70vh; display: grid; place-items: center; }
   .window-frame { position: absolute; inset: 0; overflow: hidden; }
   .window-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .window-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 16, 0.25), rgba(10, 12, 16, 0.7)); }
+  .window-frame::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(10, 12, 16, 0.55), rgba(10, 12, 16, 0.25) 70%), linear-gradient(180deg, rgba(10, 12, 16, 0.3), rgba(10, 12, 16, 0.75)); }
   .window-text { position: relative; z-index: 2; text-align: center; padding-inline: 16px; max-width: 760px; }
   .window-text h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 7vw, 5.4rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0; text-wrap: balance; }
   .window-text p { margin: 18px auto 0; max-width: 44ch; color: #d4dbe1; font-size: clamp(1rem, 1.5vw, 1.15rem); }
@@ -725,7 +767,7 @@
   @media (max-width: 640px) {
     .facts { grid-template-columns: 1fr; }
     .note-box { grid-template-columns: 1fr; }
-    .fc-1 { right: 4px; } .fc-2 { right: 4px; }
+    .fc-1 { right: 34%; } .fc-2 { left: 12px; }
     .mk-cards { gap: 6px; }
     .brand span.bn { font-size: 1.02rem; }
   }
@@ -736,8 +778,8 @@
   @media (prefers-reduced-motion: reduce) {
     .blob, .float-chip, .dot, .reveal { animation: none; }
     .view.is-active { animation: fadeOnly 0.3s ease both; }
-    .hero-photo, .hero-phone .phone { animation: fadeOnly 0.5s ease both; }
-    .hero-photo img { animation: none; transform: scale(1.04); }
+    .hero-code, .hero-phone .phone { animation: fadeOnly 0.5s ease both; }
+    .is-done .caret { animation: none; }
     .btn, .glass, .btn .ico { transition-property: background, border-color, box-shadow, color; }
     .btn:active, .btn:hover, .glass:hover, .btn:hover .ico-arrow { transform: none; }
     .case-browser, .case-shot img { transition: none; }
@@ -831,16 +873,39 @@
               <!--/cms:hero.badges--></ul>
             </div>
 
-            <!-- Hero-Bild: Werkstatt-Foto (Unsplash-Lizenz, siehe Impressum › Bildnachweis) mit Handy-Ansicht der Beispiel-Tischlerei.
-                 Eigenes Foto: Datei in bilder/ ablegen und src/srcset unten austauschen. Keine externen Bildquellen einbinden. -->
-            <div class="hero-visual">
-              <div class="hero-photo slot" data-image-slot="hero">
-                <div class="px" data-parallax="0.08">
-                  <img src="bilder/fotos/werkstatt-haende-800.webp" srcset="bilder/fotos/werkstatt-haende-800.webp 800w, bilder/fotos/werkstatt-haende-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 500px" width="800" height="533" alt="Hände zeichnen mit Bleistift eine Linie auf ein Holzbrett" fetchpriority="high">
+            <!-- Hero: Code-Editor tippt die Beispiel-Tischlerei, das Handy zeigt dabei Abschnitt für Abschnitt die fertige Seite.
+                 Rein dekorativ (aria-hidden), ohne externe Quellen. Ohne JavaScript oder bei reduzierter Bewegung steht alles sofort fertig da. -->
+            <div class="hero-visual" data-build>
+              <div class="hero-code" aria-hidden="true">
+                <div class="code-bar"><span></span><span></span><span></span><b>index.html</b><i class="code-live">Vorschau</i></div>
+                <div class="code-body">
+                  <ol class="code-gutter"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+                  <div class="code-lines">
+                    <span class="ln"><span class="c">&lt;!-- tischlerei-beispiel.de --&gt;</span></span>
+                    <span class="ln"><span class="t">&lt;header</span> <span class="a">class</span>=<span class="s">"kopf"</span><span class="t">&gt;</span></span>
+                    <span class="ln" data-r="8">  <span class="t">&lt;b&gt;</span>Eichenhain<span class="t">&lt;/b&gt;</span> Tischlerei</span>
+                    <span class="ln"><span class="t">&lt;/header&gt;</span></span>
+                    <span class="ln"><span class="t">&lt;main&gt;</span></span>
+                    <span class="ln" data-r="22">  <span class="t">&lt;h1&gt;</span>Möbel nach Maß.<span class="t">&lt;/h1&gt;</span></span>
+                    <span class="ln" data-r="36">  <span class="t">&lt;em&gt;</span>Handwerk, das bleibt.<span class="t">&lt;/em&gt;</span></span>
+                    <span class="ln" data-r="52">  <span class="t">&lt;p&gt;</span>Küchen, Treppen, Türen …<span class="t">&lt;/p&gt;</span></span>
+                    <span class="ln">  <span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"#termin"</span><span class="t">&gt;</span></span>
+                    <span class="ln" data-r="66">    Beratungstermin anfragen<span class="t">&lt;/a&gt;</span></span>
+                    <span class="ln" data-r="73">  <span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"#projekte"</span><span class="t">&gt;</span>Projekte<span class="t">&lt;/a&gt;</span></span>
+                    <span class="ln" data-r="83">  <span class="t">&lt;ul</span> <span class="a">class</span>=<span class="s">"haken"</span><span class="t">&gt;</span>…<span class="t">&lt;/ul&gt;</span></span>
+                    <span class="ln">  <span class="t">&lt;img</span> <span class="a">src</span>=<span class="s">"werkstatt.webp"</span></span>
+                    <span class="ln" data-r="100">       <span class="a">loading</span>=<span class="s">"lazy"</span><span class="t">&gt;</span></span>
+                    <span class="ln"><span class="t">&lt;/main&gt;</span></span>
+                    <span class="ln-caret"><span class="caret"></span></span></div>
                 </div>
+                <ul class="code-term">
+                  <li><span>✓</span> Vorschau aktualisiert</li>
+                  <li><span>✓</span> Handy-Ansicht geprüft</li>
+                  <li><span>✓</span> Online: tischlerei-beispiel.de</li>
+                </ul>
               </div>
-              <div class="hero-phone" data-parallax="-0.14">
-                <div class="phone"><img src="bilder/referenzen/handwerk-mobil.jpg" width="780" height="1688" alt="Beispiel-Website einer Tischlerei auf dem Smartphone"></div>
+              <div class="hero-phone">
+                <div class="phone"><div class="phone-screen" data-build-screen><img src="bilder/referenzen/handwerk-mobil.jpg" width="780" height="1688" alt="Beispiel-Website einer Tischlerei auf dem Smartphone" fetchpriority="high"><span class="scan-track" aria-hidden="true"><span class="scan"></span></span></div></div>
               </div>
               <div class="float-chip fc-1"><span class="ico" data-i="smartphone"></span> Mobil-optimiert</div>
               <div class="float-chip fc-2"><span class="ico" data-i="shield-check"></span> DSGVO-konform</div>
@@ -874,17 +939,17 @@
         </div>
       </div>
 
-      <!-- Scroll-Story: Vom Werkstück zur Website -->
+      <!-- Scroll-Story: Vom Gespräch zur Website (Foto: Florian Olivo, Unsplash-Lizenz) -->
       <section class="story" id="story" aria-labelledby="story-title">
         <div class="story-stage">
-          <div class="story-bg" aria-hidden="true"><img data-story="bg" src="bilder/fotos/werkstatt-wand-1600.webp" srcset="bilder/fotos/werkstatt-wand-800.webp 800w, bilder/fotos/werkstatt-wand-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy"></div>
+          <div class="story-bg" aria-hidden="true"><img data-story="bg" src="bilder/fotos/code-html-1600.webp" srcset="bilder/fotos/code-html-800.webp 800w, bilder/fotos/code-html-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy"></div>
           <div class="story-shade" data-story="shade" aria-hidden="true"></div>
           <div class="wrap story-inner">
             <div class="min-w-0">
-              <h2 class="story-title" id="story-title">Vom Werkstück zur Website.</h2>
+              <h2 class="story-title" id="story-title">Vom Gespräch zur fertigen Website.</h2>
               <ol class="story-steps">
                 <li data-step="0"><span class="n" aria-hidden="true">1</span><b>Gespräch in Ihrem Betrieb</b><p>Ich komme vorbei, schaue mir Werkstatt, Laden oder Vereinsheim an und höre zu.</p></li>
-                <li data-step="1"><span class="n" aria-hidden="true">2</span><b>Von Hand gebaut</b><p>Aus Ihren Fotos, Texten und Ideen entsteht eine eigene Seite. Kein Baukasten, keine Vorlage.</p></li>
+                <li data-step="1"><span class="n" aria-hidden="true">2</span><b>Von Hand programmiert</b><p>Aus Ihren Fotos, Texten und Ideen entsteht Zeile für Zeile eine eigene Seite. Kein Baukasten, keine Vorlage.</p></li>
                 <li data-step="2"><span class="n" aria-hidden="true">3</span><b>Online, auch auf dem Handy</b><p>Telefonnummer, Adresse und Öffnungszeiten sind sofort sichtbar. Danach halte ich alles aktuell.</p></li>
               </ol>
             </div>
@@ -979,9 +1044,9 @@
         </div>
       </div>
 
-      <!-- Abschluss-CTA vor Emsland-Kulisse -->
+      <!-- Abschluss-CTA vor Website-Skizzen (Foto: Compagnons, Unsplash-Lizenz) -->
       <section class="region" aria-labelledby="cta-title">
-        <div class="region-bg" data-parallax="0.12" aria-hidden="true"><img src="bilder/fotos/heide-1600.webp" srcset="bilder/fotos/heide-800.webp 800w, bilder/fotos/heide-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy"></div>
+        <div class="region-bg" data-parallax="0.12" aria-hidden="true"><img src="bilder/fotos/wireframe-skizze-1600.webp" srcset="bilder/fotos/wireframe-skizze-800.webp 800w, bilder/fotos/wireframe-skizze-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="" loading="lazy"></div>
         <div class="wrap">
           <div class="reveal glass glass-static pad text-center" style="padding-block: clamp(36px, 6vw, 68px); border-color: rgba(46,230,182,.3);">
             <h2 class="h2 max-w-2xl mx-auto" id="cta-title">Wie soll Ihre Website aussehen?</h2>
@@ -1214,7 +1279,7 @@
             </details>
             <details>
               <summary>Wo liegen meine Daten?</summary>
-              <p>In einem Rechenzentrum in Deutschland. Den Vertrag zur Auftragsverarbeitung nach DSGVO bekommen Sie von mir inklusive.</p>
+              <p>Auf meinem Server in Deutschland. Den Vertrag zur Auftragsverarbeitung nach DSGVO bekommen Sie von mir inklusive.</p>
             </details>
             <details>
               <summary>Wer vertritt Sie bei Krankheit oder Urlaub?</summary>
@@ -1382,13 +1447,13 @@
         </div>
       </div>
 
-      <!-- Foto-Fenster: öffnet sich beim Scrollen (Foto: Sebastian Herrmann, Unsplash-Lizenz) -->
+      <!-- Foto-Fenster: öffnet sich beim Scrollen (Foto: Fotis Fotopoulos, Unsplash-Lizenz) -->
       <section class="window" id="window" aria-labelledby="window-title">
         <div class="window-stage">
-          <div class="window-frame" data-window="frame" aria-hidden="true"><img data-window="img" src="bilder/fotos/feldweg-1600.webp" srcset="bilder/fotos/feldweg-800.webp 800w, bilder/fotos/feldweg-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy"></div>
+          <div class="window-frame" data-window="frame" aria-hidden="true"><img data-window="img" src="bilder/fotos/arbeitsplatz-code-1600.webp" srcset="bilder/fotos/arbeitsplatz-code-800.webp 800w, bilder/fotos/arbeitsplatz-code-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy"></div>
           <div class="window-text" data-window="text">
-            <h2 id="window-title">Kurze Wege im Emsland.</h2>
-            <p>Vom ersten Gespräch bis zur Wartung bleibt alles in einer Hand und in der Region.</p>
+            <h2 id="window-title">Hier entsteht Ihre Website.</h2>
+            <p>Von Hand programmiert in Haren (Ems). Vom ersten Gespräch bis zur Wartung bleibt alles in einer Hand und in der Region.</p>
           </div>
         </div>
       </section>
@@ -1697,17 +1762,19 @@
                 <h3>Hinweis zu den Beispiel-Seiten</h3>
                 <p>Die auf der Startseite gezeigten Beispiel-Seiten sind frei erfundene Entwürfe. Namen, Zahlen, Adressen und Telefonnummern darin sind Platzhalter. Ähnlichkeiten mit realen Unternehmen, Vereinen oder Personen sind zufällig.</p>
                 <h3 id="imp-bildnachweis">Bildnachweis</h3>
-                <p>Die Fotos auf der Startseite und in den Beispiel-Seiten stammen von <a href="https://unsplash.com" rel="noopener">Unsplash</a> und werden unter der <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a> genutzt. Sie liegen auf diesem Server, es werden keine Bilder von Unsplash nachgeladen.</p>
+                <p>Die Fotos auf dieser Website und in den Beispiel-Seiten stammen von <a href="https://unsplash.com" rel="noopener">Unsplash</a> und werden unter der <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a> genutzt. Sie liegen auf diesem Server, es werden keine Bilder von Unsplash nachgeladen.</p>
                 <ul>
-                  <li>Werkstatt, Hände mit Bleistift: Craft Kitties</li>
-                  <li>Werkzeugwand: Minh Đức</li>
-                  <li>Werkbank: HENG YIN</li>
-                  <li>Schnitzarbeit: Dominik Scythe</li>
-                  <li>Fußball auf Rasen: Carlos Felipe Ramírez Mesa</li>
-                  <li>Sportplatz: Emrah Kara</li>
-                  <li>Schreibtisch mit Laptop: 2H Media</li>
-                  <li>Feldweg: Sebastian Herrmann</li>
-                  <li>Heidelandschaft: Hans-Joachim Amann</li>
+                  <li>HTML-Code auf dem Bildschirm: Florian Olivo</li>
+                  <li>Arbeitsplatz mit Code: Fotis Fotopoulos</li>
+                  <li>Website-Skizzen auf Papier: Compagnons</li>
+                  <li>Werkstatt, Hände mit Bleistift (Beispiel-Seite): Craft Kitties</li>
+                  <li>Werkzeugwand (Beispiel-Seite): Minh Đức</li>
+                  <li>Werkbank (Beispiel-Seite): HENG YIN</li>
+                  <li>Schnitzarbeit (Beispiel-Seite): Dominik Scythe</li>
+                  <li>Fußball auf Rasen (Beispiel-Seite): Carlos Felipe Ramírez Mesa</li>
+                  <li>Sportplatz (Beispiel-Seite): Emrah Kara</li>
+                  <li>Schreibtisch mit Laptop (Beispiel-Seite): 2H Media</li>
+                  <li>Feldweg (Beispiel-Seite): Sebastian Herrmann</li>
                 </ul>
                 <p class="stand">Stand: 16. November 2026</p>
               </article>
@@ -1727,7 +1794,7 @@
             <h1 class="h1 mt-4" style="font-size: clamp(2.2rem, 5.2vw, 3.6rem);">Datenschutz&shy;erklärung</h1>
             <p class="lead mt-5">So gehe ich mit Ihren personenbezogenen Daten um: verständlich, knapp und vollständig.</p>
             <ul class="badges mt-7" aria-label="Das Wichtigste in Kürze">
-              <li class="badge"><span class="ico" data-i="shield-check"></span> Keine Cookies</li>
+              <li class="badge"><span class="ico" data-i="shield-check"></span> Keine Tracking-Cookies</li>
               <li class="badge"><span class="ico" data-i="shield-check"></span> Kein Tracking</li>
               <li class="badge"><span class="ico" data-i="shield-check"></span> Schriften vom eigenen Server</li>
               <li class="badge"><span class="ico" data-i="shield-check"></span> Formular auf eigenem Server</li>
@@ -1771,25 +1838,26 @@
               </article>
 
               <article class="glass glass-static legal-sec" id="ds-3">
-                <h2><span class="no">3</span>Hosting und Server-Logfiles</h2>
+                <h2><span class="no">3</span>Hosting, Cloudflare und Server-Logfiles</h2>
                 <p>Diese Website läuft auf meinem eigenen Server in Deutschland. Ein externer Hosting-Anbieter ist nicht beteiligt.</p>
+                <p><strong>Cloudflare:</strong> Alle Aufrufe dieser Website, auch das Kontaktformular und Datei-Uploads, laufen über das Netzwerk der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Cloudflare schützt meinen Server vor Angriffen und Überlastung und leitet die verschlüsselte Verbindung an ihn weiter. Dabei verarbeitet Cloudflare Ihre IP-Adresse, die aufgerufene Adresse, Datum und Uhrzeit, Browserangaben und die übertragenen Inhalte. Cloudflare kann dafür technisch notwendige Sicherheits-Cookies setzen (z. B. „__cf_bm“ oder „cf_clearance“), um automatisierte Angriffe zu erkennen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und erreichbaren Angebot), für die Sicherheits-Cookies § 25 Abs. 2 Nr. 2 TDDDG. Mit Cloudflare besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission einen Angemessenheitsbeschluss nach Art. 45 DSGVO erlassen hat. Mehr dazu: <a href="https://www.cloudflare.com/de-de/privacypolicy/" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
                 <p>Beim Aufruf einer Seite verarbeitet der Webserver technisch notwendig Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei sowie Browserangaben, um Ihnen die Seite auszuliefern. <strong>Zugriffsprotokolle (Server-Logfiles) mit diesen Daten werden nicht gespeichert.</strong> <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und fehlerfreien Betrieb).</p>
               </article>
 
               <article class="glass glass-static legal-sec" id="ds-4">
                 <h2><span class="no">4</span>Schriftarten, Skripte und lokale Einbindung</h2>
-                <p>Alle Schriftarten, Stylesheets, Skripte und Icons dieser Website werden von meinem eigenen Server ausgeliefert. Es findet <strong>keine Verbindung zu Google Fonts, Content-Delivery-Netzwerken oder anderen Drittservern</strong> statt, und Ihre IP-Adresse wird dafür an niemanden übermittelt. Bilder und Grafiken sind ebenfalls lokal eingebunden.</p>
+                <p>Alle Schriftarten, Stylesheets, Skripte, Icons, Bilder und Grafiken dieser Website werden von meinem eigenen Server ausgeliefert (über Cloudflare, siehe Abschnitt 3). Es werden <strong>keine Inhalte von Google Fonts oder anderen Drittservern nachgeladen</strong>, und Ihre IP-Adresse wird dafür an keinen weiteren Anbieter übermittelt.</p>
               </article>
 
               <article class="glass glass-static legal-sec" id="ds-5">
                 <h2><span class="no">5</span>Cookies und Tracking</h2>
-                <p>Diese Website setzt keine Cookies und speichert keine Informationen in Ihrem Endgerät (Local Storage o. Ä.), die nicht technisch zwingend erforderlich wären. Es kommen keine Tracking-, Analyse- oder Werbewerkzeuge zum Einsatz. Eine Einwilligungsabfrage (Cookie-Banner) ist deshalb nicht nötig. Sollte sich das künftig ändern, passe ich diese Erklärung an und hole vorab Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO ein.</p>
+                <p>Diese Website setzt selbst keine Cookies und speichert keine Informationen in Ihrem Endgerät (Local Storage o. Ä.), die nicht technisch zwingend erforderlich wären. Ausnahme sind die technisch notwendigen Sicherheits-Cookies von Cloudflare (Abschnitt 3), die nur dem Schutz vor Angriffen dienen. Es kommen keine Tracking-, Analyse- oder Werbewerkzeuge zum Einsatz. Eine Einwilligungsabfrage (Cookie-Banner) ist deshalb nicht nötig. Sollte sich das künftig ändern, passe ich diese Erklärung an und hole vorab Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO ein.</p>
               </article>
 
               <article class="glass glass-static legal-sec" id="ds-6">
                 <h2><span class="no">6</span>Kontaktaufnahme und Dateiaustausch</h2>
                 <h3>Kontaktformular</h3>
-                <p>Wenn Sie das Formular auf der Seite „Kontakt“ absenden, werden Ihre Angaben (Name, Betrieb oder Verein, E-Mail-Adresse, Telefonnummer falls angegeben, gewähltes Paket, Projektwunsch) verschlüsselt an meinen eigenen Server übertragen und in meiner Kundenverwaltung gespeichert. Es ist kein externer Formular-Dienst beteiligt. Zusätzlich speichere ich den Zeitpunkt Ihrer Einwilligung.</p>
+                <p>Wenn Sie das Formular auf der Seite „Kontakt“ absenden, werden Ihre Angaben (Name, Betrieb oder Verein, E-Mail-Adresse, Telefonnummer falls angegeben, gewähltes Paket, Projektwunsch) verschlüsselt über Cloudflare (Abschnitt 3) an meinen eigenen Server übertragen und in meiner Kundenverwaltung gespeichert. Es ist kein externer Formular-Dienst beteiligt. Zusätzlich speichere ich den Zeitpunkt Ihrer Einwilligung.</p>
                 <p>Zweck ist die Bearbeitung Ihrer Anfrage und gegebenenfalls die Vorbereitung eines Angebots. <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie jederzeit mit Wirkung für die Zukunft widerrufen können, etwa per E-Mail.</p>
                 <p>Zum Schutz vor automatisiertem Missbrauch wird Ihre IP-Adresse beim Absenden nur in unumkehrbar verschlüsselter Form und höchstens 24 Stunden im Arbeitsspeicher gehalten, nicht dauerhaft gespeichert (Art. 6 Abs. 1 lit. f DSGVO).</p>
                 <p><strong>Speicherdauer:</strong> Kommt kein Auftrag zustande, werden Ihre Anfragedaten nach spätestens 12 Monaten automatisch gelöscht. Wird daraus ein Auftrag, gelten die Angaben in Abschnitt 7.</p>
@@ -1800,7 +1868,7 @@
                 <h3>Telefon</h3>
                 <p>Wenn Sie mich anrufen, verarbeite ich Ihre Rufnummer und die Informationen, die Sie mir im Gespräch mitteilen, um Ihr Anliegen zu bearbeiten. Rechtsgrundlage sind Art. 6 Abs. 1 lit. b oder lit. f DSGVO.</p>
                 <h3>Datei-Upload</h3>
-                <p>Mit dem Kontaktformular oder über einen persönlichen Upload-Link können Sie mir Dateien zu Ihrem Projekt schicken (zum Beispiel Logo, Texte und Bilder). Die Dateien werden verschlüsselt an meinen eigenen Server übertragen und dort in einem Ordner gespeichert, der nach Ihrem Namen und dem Datum benannt ist. Es ist kein externer Cloud- oder Speicherdienst beteiligt. Gespeichert werden die Dateien selbst, ihr Name, ihre Größe und der Zeitpunkt des Uploads.</p>
+                <p>Mit dem Kontaktformular oder über einen persönlichen Upload-Link können Sie mir Dateien zu Ihrem Projekt schicken (zum Beispiel Logo, Texte und Bilder). Die Dateien werden verschlüsselt über Cloudflare (Abschnitt 3) an meinen eigenen Server übertragen und dort in einem Ordner gespeichert, der nach Ihrem Namen und dem Datum benannt ist. Es ist kein externer Cloud- oder Speicherdienst beteiligt. Gespeichert werden die Dateien selbst, ihr Name, ihre Größe und der Zeitpunkt des Uploads.</p>
                 <p>Ein Upload-Link ist nur kurz gültig (beim Kontaktformular zwei Stunden, sonst höchstens 60 Tage) und lässt sich jederzeit sperren. Der Link enthält einen zufälligen Schlüssel, den ich nur verschlüsselt speichere. Zum Schutz vor Missbrauch wird Ihre IP-Adresse dabei wie beim Kontaktformular nur unumkehrbar verschlüsselt und höchstens 24 Stunden im Arbeitsspeicher gehalten.</p>
                 <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder vorvertragliche Maßnahmen). <strong>Speicherdauer:</strong> Dateien zu einer Anfrage, aus der kein Auftrag wird, löscht der Server zusammen mit der Anfrage nach spätestens 12 Monaten automatisch. Dateien zu einem Auftrag lösche ich, sobald ich sie für das Projekt nicht mehr brauche. Bitte schicken Sie nur Dateien, die für Ihr Projekt nötig sind.</p>
                 <p><strong>Pflicht zur Bereitstellung:</strong> Sie sind nicht verpflichtet, mir Daten mitzuteilen. Ohne die nötigen Angaben kann ich Ihre Anfrage aber nicht bearbeiten. Ihre Anfragedaten lösche ich, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
@@ -1825,7 +1893,7 @@
 
               <article class="glass glass-static legal-sec" id="ds-10">
                 <h2><span class="no">10</span>Empfänger und Übermittlung in Drittländer</h2>
-                <p>Empfänger Ihrer Daten sind, soweit erforderlich: der Hosting-Anbieter (siehe Abschnitt 3), der E-Mail-Anbieter (siehe Abschnitt 6) sowie bei Aufträgen Banken, Zahlungsdienstleister und Steuerberater. Eine darüber hinausgehende Weitergabe findet nicht statt. Außerhalb des Europäischen Wirtschaftsraums werden Daten nur im Rahmen des in Abschnitt 6 beschriebenen Data Privacy Frameworks verarbeitet. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.</p>
+                <p>Empfänger Ihrer Daten sind, soweit erforderlich: Cloudflare als vorgeschalteter Netzwerk- und Sicherheitsdienst (siehe Abschnitt 3), der E-Mail-Anbieter (siehe Abschnitt 6) sowie bei Aufträgen Banken, Zahlungsdienstleister und Steuerberater. Eine darüber hinausgehende Weitergabe findet nicht statt. Außerhalb des Europäischen Wirtschaftsraums werden Daten nur bei Cloudflare und Google im Rahmen des EU-US Data Privacy Frameworks verarbeitet (siehe Abschnitte 3 und 6). Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.</p>
               </article>
 
               <article class="glass glass-static legal-sec" id="ds-11">
@@ -1859,7 +1927,7 @@
                 <!-- Voraussetzung: Die Website wird ausschließlich über HTTPS ausgeliefert (SSL/TLS-Zertifikat beim Hoster aktivieren). -->
                 <p>Diese Website wird über eine verschlüsselte HTTPS-Verbindung ausgeliefert. Ich treffe angemessene technische und organisatorische Maßnahmen, um Ihre Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen.</p>
                 <p>Ich passe diese Datenschutzerklärung an, wenn sich die Website, meine Leistungen oder die Rechtslage ändern. Es gilt die jeweils hier veröffentlichte Fassung.</p>
-                <p class="stand">Stand: 20. November 2026</p>
+                <p class="stand">Stand: 11. Dezember 2026</p>
               </article>
 
             </div>
@@ -2029,6 +2097,7 @@
       if (chip) chip.checked = true;
     }
     setViewMeta(h);
+    if (h === 'home' && typeof heroBuild === 'function') heroBuild();
   }
 
   /* ---------- Titel und Beschreibung je Ansicht (Hash-Routen) ---------- */
@@ -2065,13 +2134,13 @@
         '@type': 'Offer', name: 'Hosting ' + a.querySelector('h3').textContent.trim(), price: price, priceCurrency: 'EUR',
         priceSpecification: { '@type': 'UnitPriceSpecification', price: price, priceCurrency: 'EUR', unitText: 'Monat',
           referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
-        url: 'https://kotte-webhus.de/#hosting'
+        url: location.origin + '/#hosting'
       };
     });
     var ld = {
       '@context': 'https://schema.org', '@type': 'Service', name: 'Website-Hosting & Betreuung',
       serviceType: 'Webhosting und Website-Betreuung', areaServed: { '@type': 'AdministrativeArea', name: 'Emsland' },
-      provider: { '@type': 'LocalBusiness', name: 'Kotte dat Webhus', url: 'https://kotte-webhus.de/',
+      provider: { '@type': 'LocalBusiness', name: 'Kotte dat Webhus', url: location.origin + '/',
         telephone: tel ? tel.getAttribute('href').replace('tel:', '') : undefined,
         address: { '@type': 'PostalAddress', addressLocality: 'Haren (Ems)', postalCode: '49733', addressCountry: 'DE' } },
       offers: offers
@@ -2576,6 +2645,69 @@
       if (d > 0.8) mapCard.classList.add('is-pinned');
     }
   }
+
+  /* ---------- Hero: Live-Build (Code tippt, Handy rendert mit) ---------- */
+  var heroBuild = null;
+  (function () {
+    var box = document.querySelector('[data-build]');
+    if (!box || reduceMq.matches || !('IntersectionObserver' in window)) return;
+    var lines = box.querySelectorAll('.code-lines .ln');
+    var screen = box.querySelector('[data-build-screen]');
+    var t = 650, last = 0;
+    Array.prototype.forEach.call(lines, function (ln) {
+      var n = Math.max(1, ln.textContent.length);
+      var dur = Math.max(60, n * 9);
+      ln.style.setProperty('--n', n);
+      ln.style.setProperty('--d', t + 'ms');
+      ln.style.setProperty('--t', dur + 'ms');
+      t += dur + (n < 12 ? 30 : 60);
+      last = t;
+    });
+    box.querySelectorAll('.code-term li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+    box.classList.add('is-armed');
+    screen.style.setProperty('--reveal', '0%');
+    var started = false;
+    /* Das Handy folgt dem Ende der getippten Zeilen (animationend), nicht der Uhr: so bleibt beides synchron, auch wenn der erste Frame spät kommt */
+    var lastLine = lines[lines.length - 1];
+    function finish() { box.classList.add('is-done'); screen.style.setProperty('--reveal', '100%'); }
+    box.addEventListener('animationend', function (e) {
+      var ln = e.target;
+      if (!ln.classList || !ln.classList.contains('ln')) return;
+      var r = ln.getAttribute('data-r');
+      if (r) screen.style.setProperty('--reveal', r + '%');
+      if (ln === lastLine) setTimeout(finish, 150);
+    });
+    heroBuild = function () {
+      if (started) return;
+      started = true;
+      box.classList.add('is-run');
+      setTimeout(finish, last + 4000); /* Sicherheitsnetz, falls keine Animation läuft */
+    };
+    var home = document.getElementById('view-home');
+    if (home && !home.hidden) heroBuild();
+  })();
+
+  /* Hero: leichte Neigung zur Maus, gefedert (nur Maus, nie bei reduzierter Bewegung) */
+  (function () {
+    var box = document.querySelector('[data-build]');
+    if (!box || reduceMq.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var code = box.querySelector('.hero-code'), phone = box.querySelector('.hero-phone .phone');
+    var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    function step() {
+      x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+      code.style.transform = 'perspective(1400px) rotateX(' + (-y * 5).toFixed(3) + 'deg) rotateY(' + (x * 7).toFixed(3) + 'deg)';
+      phone.style.translate = (x * -14).toFixed(2) + 'px ' + (y * -10).toFixed(2) + 'px';
+      if (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) raf = requestAnimationFrame(step); else raf = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(step); }
+    box.addEventListener('pointermove', function (e) {
+      var r = box.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      kick();
+    });
+    box.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+  })();
 
   /* Einblenden beim Scrollen (einmalig), mit Staffelung der Kinder */
   if ('IntersectionObserver' in window) {
