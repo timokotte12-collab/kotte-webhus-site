@@ -323,9 +323,24 @@
   .feat .ico { color: var(--accent); margin-top: 3px; width: 18px; height: 18px; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   /* Hosting & Betreuung: Komfort steht mobil zuerst, ab 1024px Basis links und Komfort rechts */
-  .hosting-plans { display: grid; gap: 20px; max-width: 980px; align-items: stretch; }
+  .hosting-plans { display: grid; gap: 20px; align-items: stretch; }
   .hosting-plans .hosting-first { order: -1; }
-  @media (min-width: 1024px) { .hosting-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hosting-plans .hosting-first { order: 0; } }
+  @media (min-width: 1024px) { .hosting-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hosting-plans .hosting-first { order: 0; } }
+  .price-text { font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1.4; }
+  .move-steps { display: grid; gap: 20px; list-style: none; padding: 0; margin-bottom: 0; }
+  @media (min-width: 768px) { .move-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .compare { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid var(--line); color: var(--muted); }
+  .compare thead th { border-top: 0; font-weight: 600; color: var(--fg); }
+  .compare tbody th { font-weight: 600; color: var(--fg); width: 28%; }
+  @media (max-width: 639px) {
+    .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; }
+    .compare tr { border-top: 1px solid var(--line); padding: 14px 0; }
+    .compare tbody th, .compare td { border: 0; padding: 3px 0; width: auto; }
+    .compare td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+    .compare td::before { content: attr(data-label); color: var(--dim); }
+  }
   .faq details { border-top: 1px solid var(--line); }
   .faq details:last-of-type { border-bottom: 1px solid var(--line); }
   .faq summary { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 48px; padding: 14px 0; cursor: pointer; font-weight: 600; color: var(--fg); list-style: none; }
@@ -1122,7 +1137,7 @@
               <div class="ico-box"><span class="ico" data-i="wrench"></span></div>
               <div>
                 <h2 class="h3">Hosting &amp; Betreuung</h2>
-                <p class="body-text mt-2">Ihre Seite bleibt aktuell, gesichert und erreichbar, ohne dass Sie sich kümmern müssen. Zwei Pakete, Server in Deutschland.</p>
+                <p class="body-text mt-2">Ihre Seite bleibt aktuell, gesichert und erreichbar, ohne dass Sie sich kümmern müssen. Drei Pakete, Server in Deutschland.</p>
               </div>
               <div class="price">
                 <span class="price-unit">ab</span><span class="price-now"><!--cms:pkg.hosting-basis.price-->15 €<!--/cms:pkg.hosting-basis.price--></span><span class="price-unit">pro Monat</span>
@@ -1247,8 +1262,52 @@
               </ul>
               <a class="btn btn-primary btn-block" href="#kontakt?paket=hosting-komfort" data-package="Hosting Komfort (35 € / Monat)" data-cms="data-package:pkg.hosting-komfort.label"><!--cms:pkg.hosting-komfort.cta-->Komfort anfragen<!--/cms:pkg.hosting-komfort.cta--> <span class="ico ico-arrow" data-i="arrow-right"></span></a>
             </article></div>
+
+            <div class="reveal min-w-0"><article class="glass pad plan">
+              <div class="ico-box"><span class="ico" data-i="monitor"></span></div>
+              <div>
+                <h3 class="h3">Individuell</h3>
+                <p class="body-text mt-2">Für Online-Shops, Buchungssysteme und Programme mit eigener Datenbank.</p>
+              </div>
+              <div class="price"><span class="price-now price-text">Auf Anfrage</span></div>
+              <ul class="feat">
+                <li><span class="ico" data-i="check"></span> Alles aus Komfort</li>
+                <li><span class="ico" data-i="globe"></span> Auf Wunsch ein eigener Server nur für Sie</li>
+                <li><span class="ico" data-i="refresh-cw"></span> Datensicherung passend dazu, wie oft sich Ihre Daten ändern</li>
+                <li><span class="ico" data-i="clock"></span> Reaktionszeit und Änderungszeit nach Absprache</li>
+                <li><span class="ico" data-i="file"></span> Schriftliches Angebot mit festem Monatspreis</li>
+              </ul>
+              <a class="btn btn-ghost btn-block" href="#kontakt?paket=hosting-individuell" data-package="Hosting Individuell (auf Anfrage)">Angebot anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+            </article></div>
           </div>
-          <p class="body-text text-sm mt-6 max-w-2xl" style="color: var(--dim)">Mindestlaufzeit 12 Monate, danach monatlich kündbar. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+          <p class="body-text text-sm mt-6 max-w-2xl" style="color: var(--dim)">Mindestlaufzeit 12 Monate, danach zum Ende jedes Monats kündbar. Die Rechnung kommt einmal im Jahr im Voraus, auf Wunsch monatlich. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+
+          <section class="reveal mt-12" aria-labelledby="h-vergleich">
+            <h2 class="h2" id="h-vergleich" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem);">Die Pakete im Vergleich</h2>
+            <table class="compare mt-6">
+              <thead><tr><th scope="col"><span class="sr-only">Leistung</span></th><th scope="col">Basis</th><th scope="col">Komfort</th><th scope="col">Individuell</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Passt zu</th><td data-label="Basis">Seiten, die sich selten ändern</td><td data-label="Komfort">Seiten mit wechselnden Zeiten, Preisen oder News</td><td data-label="Individuell">Shops und eigene Programme</td></tr>
+                <tr><th scope="row">Hilfe bei Störungen</th><td data-label="Basis">innerhalb von 3 Werktagen</td><td data-label="Komfort">innerhalb von 1 Werktag</td><td data-label="Individuell">nach Absprache</td></tr>
+                <tr><th scope="row">Änderungen an Inhalten</th><td data-label="Basis">nach Aufwand</td><td data-label="Komfort">jeden Monat Zeit inklusive</td><td data-label="Individuell">nach Absprache</td></tr>
+                <tr><th scope="row">Server</th><td data-label="Basis">gemeinsamer Server</td><td data-label="Komfort">gemeinsamer Server</td><td data-label="Individuell">auf Wunsch eigener Server</td></tr>
+                <tr><th scope="row">Bericht</th><td data-label="Basis">einmal im Jahr</td><td data-label="Komfort">jedes Vierteljahr</td><td data-label="Individuell">nach Absprache</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="mt-12" aria-labelledby="h-umzug">
+            <div class="max-w-2xl">
+              <h2 class="h2" id="h-umzug" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem);">So läuft der Umzug zu mir</h2>
+              <p class="body-text mt-3">Ihre bisherige Seite bleibt online, bis die neue Umgebung geprüft ist.</p>
+            </div>
+            <ol class="move-steps mt-8">
+              <li class="glass glass-static pad"><h3 class="h3">1. Ansehen</h3><p class="body-text mt-2">Ich schaue mir Ihre Website und den bisherigen Vertrag an und sage Ihnen, was der Umzug kostet und wann Sie dort kündigen können.</p></li>
+              <li class="glass glass-static pad"><h3 class="h3">2. Kopieren</h3><p class="body-text mt-2">Ich richte eine Kopie auf meinem Server ein. Sie prüfen sie in Ruhe über einen eigenen Link.</p></li>
+              <li class="glass glass-static pad"><h3 class="h3">3. Umschalten</h3><p class="body-text mt-2">Ihre Domain zeigt ab dann auf meinen Server. Wo Ihre E-Mail-Postfächer weiterlaufen, klären wir vorher.</p></li>
+              <li class="glass glass-static pad"><h3 class="h3">4. Kündigen</h3><p class="body-text mt-2">Erst wenn Website und E-Mail sicher laufen, kündigen Sie den alten Vertrag. Den Umzug der Domain bereite ich mit Ihnen vor.</p></li>
+            </ol>
+          </section>
 
           <div class="grid lg:grid-cols-2 gap-5 mt-12">
             <section class="reveal glass glass-static pad" aria-labelledby="h-abschied">
@@ -1271,7 +1330,7 @@
             <h2 class="h2" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem);">Häufige Fragen</h2>
             <details class="mt-6">
               <summary>Was passiert, wenn meine Website ausfällt?</summary>
-              <p>Die Überwachung prüft Ihre Seite rund um die Uhr und meldet mir Ausfälle sofort, meist bevor Sie etwas merken. Ich kümmere mich im Basis-Paket innerhalb von 3 Werktagen, im Komfort-Paket innerhalb von 1 Werktag. Größere Ausfälle behebe ich so schnell wie möglich und sage Ihnen, was passiert ist.</p>
+              <p>Die Überwachung prüft Ihre Seite rund um die Uhr alle 5 Minuten. Antwortet sie nicht, bekomme ich eine Meldung, meist bevor Sie etwas merken. Ich kümmere mich im Basis-Paket innerhalb von 3 Werktagen, im Komfort-Paket innerhalb von 1 Werktag. Größere Ausfälle behebe ich so schnell wie möglich und sage Ihnen, was passiert ist.</p>
             </details>
             <details>
               <summary>Kann ich mit meiner bestehenden Website zu Ihnen umziehen?</summary>
@@ -1288,6 +1347,14 @@
             <details>
               <summary>Was ist, wenn ich mehr als 45 Minuten Änderungen brauche?</summary>
               <p>Dann sprechen wir vorher kurz ab, was zu tun ist. Die zusätzliche Zeit rechne ich zum Stundensatz ab.</p>
+            </details>
+            <details>
+              <summary>Wann bekomme ich die Rechnung?</summary>
+              <p>Einmal im Jahr für zwölf Monate im Voraus. Wenn Ihnen eine monatliche Rechnung lieber ist, sagen Sie einfach Bescheid.</p>
+            </details>
+            <details>
+              <summary>Bekomme ich auch einen eigenen Server, den ich selbst verwalte?</summary>
+              <p>Nein. Ich betreue Websites und Programme auf meinen Servern, damit Sie sich nicht um Technik kümmern müssen. Wenn Ihr Projekt einen eigenen Server braucht, richte ich ihn ein und verwalte ihn für Sie.</p>
             </details>
             <details>
               <summary>Kann ich das Paket wechseln?</summary>
@@ -1577,6 +1644,7 @@
                     <label class="chip"><input type="radio" name="paket" value="Firmenwebsite (550 €)" data-cms="value:pkg.business.label"><span>Firmenwebsite</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Basis (15 € / Monat)" data-slug="hosting-basis" data-cms="value:pkg.hosting-basis.label"><span>Hosting Basis</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Komfort (35 € / Monat)" data-slug="hosting-komfort" data-cms="value:pkg.hosting-komfort.label"><span>Hosting Komfort</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Hosting Individuell (auf Anfrage)" data-slug="hosting-individuell"><span>Hosting Individuell</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Individuelle Lösung (z. B. Online-Shop)"><span>Individuell / Shop</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Weiß ich noch nicht" checked><span>Weiß ich noch nicht</span></label>
                   </div>
@@ -2114,7 +2182,7 @@
     if (view === 'hosting') {
       m = {
         title: 'Website-Hosting & Betreuung im Emsland – ab ' + hostingFrom() + '/Monat | Kotte dat Webhus',
-        desc: 'Hosting in Deutschland, Updates, tägliche Backups und ein persönlicher Ansprechpartner aus dem Emsland. Zwei Pakete ab ' + hostingFrom() + ' im Monat, fair kündbar.'
+        desc: 'Hosting in Deutschland, Updates, tägliche Backups und ein persönlicher Ansprechpartner aus dem Emsland. Pakete ab ' + hostingFrom() + ' im Monat, fair kündbar.'
       };
     }
     document.title = m.title;
