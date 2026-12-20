@@ -356,6 +356,16 @@
     transition: box-shadow 0.4s ease, border-color 0.4s ease;
   }
   .note-box.is-on { box-shadow: 0 0 0 4px rgba(46, 230, 182, 0.12), 0 30px 80px -40px var(--glow); border-color: var(--accent); }
+  /* Selbst pflegen mit CMS (Leistungen) */
+  .cms-plans { display: grid; gap: 20px; align-items: stretch; }
+  @media (min-width: 900px) { .cms-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cms-care { display: grid; gap: 20px; }
+  @media (min-width: 900px) { .cms-care { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cms-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+  .cms-head .price { margin: 0; }
+  .cms-care .price-now { font-size: clamp(1.6rem, 2.6vw, 2rem); }
+  .cms-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.7rem; font-variant-numeric: tabular-nums; }
+  .cms-sum b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
   .mini-prices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .mini-price { padding: 0.5rem 0.85rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); font-size: 0.88rem; }
   .mini-price b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -1167,6 +1177,102 @@
             </div>
           </div>
 
+          <!-- Selbst pflegen mit CMS: Zusatzpakete zur Firmenwebsite. Preise kommen aus dem Dashboard (price.cms_*). -->
+          <section class="mt-12" aria-labelledby="h-cms" id="cms">
+            <div class="max-w-2xl">
+              <p class="eyebrow">Zusatzpaket zur Firmenwebsite</p>
+              <h2 class="h2 mt-3" id="h-cms" style="font-size: clamp(1.8rem, 3.6vw, 2.7rem);">Selbst pflegen mit CMS</h2>
+              <p class="lead mt-4">Öffnungszeiten, Preise und Bilder ändern Sie selbst, wann Sie wollen, ohne jedes Mal anzurufen. Sie melden sich in einem einfachen Admin-Bereich an und tippen los.</p>
+            </div>
+
+            <div class="cms-plans mt-8">
+              <article class="glass pad plan reveal min-w-0" data-cms-offer="CMS Basic" data-price="300" data-cms="data-price:price.cms_basic">
+                <div class="ico-box"><span class="ico" data-i="pen-tool"></span></div>
+                <div>
+                  <h3 class="h3">CMS Basic</h3>
+                  <p class="body-text mt-2">Für Betriebe, bei denen sich vor allem Zeiten, Preise und Fotos ändern.</p>
+                </div>
+                <div class="price"><span class="price-unit">+</span><span class="price-now"><!--cms:price.cms_basic-->300 €<!--/cms:price.cms_basic--></span><span class="price-unit">einmalig</span></div>
+                <ul class="feat">
+                  <li><span class="ico" data-i="check"></span> Texte selbst ändern</li>
+                  <li><span class="ico" data-i="clock"></span> Öffnungszeiten und Urlaub eintragen</li>
+                  <li><span class="ico" data-i="euro"></span> Preise und Leistungen anpassen</li>
+                  <li><span class="ico" data-i="layers"></span> Bilder austauschen</li>
+                </ul>
+                <a class="btn btn-ghost btn-block" href="#kontakt" data-package="Firmenwebsite mit CMS">Basic anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+
+              <article class="glass pad plan plan-featured reveal min-w-0" data-cms-offer="CMS Plus" data-price="450" data-cms="data-price:price.cms_plus">
+                <span class="plan-flag">Beliebt</span>
+                <div class="ico-box"><span class="ico" data-i="message-circle"></span></div>
+                <div>
+                  <h3 class="h3">CMS Plus</h3>
+                  <p class="body-text mt-2">Für alle, die regelmäßig Neuigkeiten zeigen und Anfragen an einem Ort sammeln wollen.</p>
+                </div>
+                <div class="price"><span class="price-unit">+</span><span class="price-now"><!--cms:price.cms_plus-->450 €<!--/cms:price.cms_plus--></span><span class="price-unit">einmalig</span></div>
+                <ul class="feat">
+                  <li><span class="ico" data-i="check"></span> Alles aus Basic</li>
+                  <li><span class="ico" data-i="file"></span> Blog und News</li>
+                  <li><span class="ico" data-i="message-circle"></span> Häufige Fragen selbst pflegen</li>
+                  <li><span class="ico" data-i="layers"></span> Galerie</li>
+                  <li><span class="ico" data-i="mail"></span> Anfragen aus dem Kontaktformular im Admin-Bereich</li>
+                </ul>
+                <a class="btn btn-primary btn-block" href="#kontakt" data-package="Firmenwebsite mit CMS">Plus anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+
+              <article class="glass pad plan reveal min-w-0" data-cms-offer="CMS Pro" data-price="600" data-cms="data-price:price.cms_pro">
+                <div class="ico-box"><span class="ico" data-i="users"></span></div>
+                <div>
+                  <h3 class="h3">CMS Pro</h3>
+                  <p class="body-text mt-2">Für Gastronomie, Vereine und Teams mit mehreren Leuten und eigenen Abläufen.</p>
+                </div>
+                <div class="price"><span class="price-unit">+ ab</span><span class="price-now"><!--cms:price.cms_pro-->600 €<!--/cms:price.cms_pro--></span><span class="price-unit">einmalig</span></div>
+                <ul class="feat">
+                  <li><span class="ico" data-i="check"></span> Alles aus Plus</li>
+                  <li><span class="ico" data-i="users"></span> Mehrere Benutzer mit eigenen Rechten</li>
+                  <li><span class="ico" data-i="plus"></span> Eigene Bereiche, z. B. Speisekarte, Termine oder Mitglieder</li>
+                  <li><span class="ico" data-i="euro"></span> Endpreis nach Umfang, vorher schriftlich</li>
+                </ul>
+                <a class="btn btn-ghost btn-block" href="#kontakt" data-package="Firmenwebsite mit CMS">Pro anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+            </div>
+            <p class="body-text text-sm mt-5 max-w-2xl" style="color: var(--dim)">Jedes Paket enthält eine persönliche Einweisung (30 bis 60 Minuten). Die Zusatzpakete gibt es zur Firmenwebsite. Der Vereinsrabatt gilt nur für Onepager und Firmenwebsite.</p>
+
+            <h3 class="h3 mt-10">Betreuung: Pflicht beim CMS</h3>
+            <p class="body-text mt-2 max-w-2xl">Ein Admin-Bereich braucht regelmäßige Updates, sonst wird er zur Sicherheitslücke. Deshalb gehört eine Betreuung dazu. Hosting ist darin schon enthalten.</p>
+            <div class="cms-care mt-6">
+              <article class="glass glass-static pad reveal min-w-0" data-cms-offer="CMS-Betreuung Basis" data-monthly="1" data-price="20" data-cms="data-price:price.cms_care_basic_monthly">
+                <div class="cms-head"><h4 class="h3">CMS-Betreuung Basis</h4><p class="price"><span class="price-now"><!--cms:price.cms_betreuung_basis-->20 €<!--/cms:price.cms_betreuung_basis--></span><span class="price-unit">pro Monat</span></p></div>
+                <ul class="feat mt-5">
+                  <li><span class="ico" data-i="map-pin"></span> Hosting auf Servern in Deutschland, Domain und SSL</li>
+                  <li><span class="ico" data-i="shield-check"></span> Sicherheits-, PHP- und CMS-Updates</li>
+                  <li><span class="ico" data-i="refresh-cw"></span> Tägliche Datensicherung</li>
+                  <li><span class="ico" data-i="message-circle"></span> Hilfe bei Fragen zum Admin-Bereich</li>
+                  <li><span class="ico" data-i="clock"></span> Hilfe bei Störungen innerhalb von 3 Werktagen</li>
+                </ul>
+              </article>
+              <article class="glass glass-static pad reveal min-w-0" data-cms-offer="CMS-Betreuung Komfort" data-monthly="1" data-price="40" data-cms="data-price:price.cms_care_comfort_monthly">
+                <div class="cms-head"><h4 class="h3">CMS-Betreuung Komfort</h4><p class="price"><span class="price-now"><!--cms:price.cms_betreuung_komfort-->40 €<!--/cms:price.cms_betreuung_komfort--></span><span class="price-unit">pro Monat</span></p></div>
+                <ul class="feat mt-5">
+                  <li><span class="ico" data-i="check"></span> Alles aus Basis</li>
+                  <li><span class="ico" data-i="pen-tool"></span> Bis zu <!--cms:price.cms_minuten-->45<!--/cms:price.cms_minuten--> Minuten Änderungen pro Monat, die ich für Sie erledige</li>
+                  <li><span class="ico" data-i="clock"></span> Hilfe bei Störungen innerhalb von 1 Werktag</li>
+                  <li><span class="ico" data-i="file"></span> Vierteljährlicher Kurzbericht</li>
+                </ul>
+              </article>
+            </div>
+            <p class="body-text text-sm mt-5 max-w-2xl" style="color: var(--dim)">Mindestlaufzeit 12 Monate, danach zum Ende jedes Monats kündbar. Die Rechnung kommt einmal im Jahr im Voraus.</p>
+
+            <div class="note-box reveal mt-8">
+              <div class="ico-box"><span class="ico" data-i="euro"></span></div>
+              <div class="min-w-0">
+                <h3 class="h3">Ein Beispiel</h3>
+                <p class="cms-sum body-text mt-3"><span>Firmenwebsite <b><!--cms:pkg.business.price-->550 €<!--/cms:pkg.business.price--></b></span><span aria-hidden="true">+</span><span>CMS Plus <b><!--cms:price.cms_plus-->450 €<!--/cms:price.cms_plus--></b></span><span aria-hidden="true">=</span><span><b><!--cms:price.firmenwebsite_cms_plus-->1.000 €<!--/cms:price.firmenwebsite_cms_plus--></b> einmalig</span></p>
+                <p class="body-text mt-2">Dazu die Betreuung ab <!--cms:price.cms_betreuung_basis-->20 €<!--/cms:price.cms_betreuung_basis--> im Monat.</p>
+              </div>
+            </div>
+          </section>
+
           <!-- Individuelle Lösungen -->
           <div class="reveal mt-6">
             <div class="glass glass-static pad" style="border-color: rgba(34,211,238,.3);">
@@ -1642,6 +1748,7 @@
                   <div class="chips">
                     <label class="chip"><input type="radio" name="paket" value="Onepager (200 €)" data-cms="value:pkg.onepager.label"><span>Onepager</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Firmenwebsite (550 €)" data-cms="value:pkg.business.label"><span>Firmenwebsite</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Firmenwebsite mit CMS" data-slug="firmenwebsite-cms"><span>Firmenwebsite mit CMS</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Basis (15 € / Monat)" data-slug="hosting-basis" data-cms="value:pkg.hosting-basis.label"><span>Hosting Basis</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Komfort (35 € / Monat)" data-slug="hosting-komfort" data-cms="value:pkg.hosting-komfort.label"><span>Hosting Komfort</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Individuell (auf Anfrage)" data-slug="hosting-individuell"><span>Hosting Individuell</span></label>
@@ -2216,6 +2323,29 @@
     var sc = document.createElement('script');
     sc.type = 'application/ld+json';
     sc.textContent = JSON.stringify(ld);
+    document.head.appendChild(sc);
+  })();
+  /* ---------- Strukturierte Daten: CMS-Zusatzpakete und Betreuung (Preise aus dem CMS) ---------- */
+  (function () {
+    var items = document.querySelectorAll('[data-cms-offer]');
+    if (!items.length) return;
+    var offers = Array.prototype.map.call(items, function (el) {
+      var price = el.getAttribute('data-price');
+      var o = { '@type': 'Offer', name: el.getAttribute('data-cms-offer'), price: price, priceCurrency: 'EUR', url: location.origin + '/#leistungen' };
+      if (el.getAttribute('data-monthly')) {
+        o.priceSpecification = { '@type': 'UnitPriceSpecification', price: price, priceCurrency: 'EUR', unitText: 'Monat',
+          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } };
+      }
+      return o;
+    });
+    var sc = document.createElement('script');
+    sc.type = 'application/ld+json';
+    sc.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Service', name: 'Website mit eigenem Verwaltungsbereich (CMS)',
+      serviceType: 'Content-Management-System für Firmenwebsites', areaServed: { '@type': 'AdministrativeArea', name: 'Emsland' },
+      provider: { '@type': 'LocalBusiness', name: 'Kotte dat Webhus', url: location.origin + '/' },
+      offers: offers
+    });
     document.head.appendChild(sc);
   })();
   window.addEventListener('hashchange', route);
