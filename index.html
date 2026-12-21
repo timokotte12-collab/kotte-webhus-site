@@ -854,6 +854,7 @@
         <a class="nav-link" href="#ueber-mich" data-route="ueber-mich">Über mich</a>
         <a class="nav-link" href="#kontakt" data-route="kontakt">Kontakt</a>
       </nav>
+      <a class="btn btn-ghost btn-sm hidden lg:inline-flex" href="https://portal.kotte-webhus.de" data-cms="href:contact.portal_url" rel="noopener"><span class="ico" data-i="lock"></span> Kundenportal</a>
       <a class="btn btn-primary btn-sm hidden lg:inline-flex" href="#kontakt">Projekt anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
       <button class="menu-btn md:hidden" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
         <span class="ico" id="menu-ico" data-i="menu"></span>
@@ -867,6 +868,7 @@
         <a class="mobile-link" href="#ablauf" data-route="ablauf">Der 7-Schritte-Ablauf</a>
         <a class="mobile-link" href="#ueber-mich" data-route="ueber-mich">Über mich &amp; Emsland</a>
         <a class="mobile-link" href="#kontakt" data-route="kontakt">Kontakt &amp; Anfrage</a>
+        <a class="mobile-link" href="https://portal.kotte-webhus.de" data-cms="href:contact.portal_url" rel="noopener"><span class="ico" data-i="lock"></span> Kundenportal</a>
       </div>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -1178,6 +1180,65 @@
           </div>
 
           <!-- Selbst pflegen mit CMS: Zusatzpakete zur Firmenwebsite. Preise kommen aus dem Dashboard (price.cms_*). -->
+          <section class="mt-12" aria-labelledby="h-branche" id="branchenpakete">
+            <div class="max-w-2xl">
+              <p class="eyebrow">Gesamtpakete</p>
+              <h2 class="h2 mt-3" id="h-branche" style="font-size: clamp(1.8rem, 3.6vw, 2.7rem);">Fertig geschnürt für Ihre Branche</h2>
+              <p class="lead mt-4">Website, Verwaltungsbereich und das passende Modul zum Festpreis. Günstiger als einzeln und ohne langes Zusammenstellen.</p>
+            </div>
+            <div class="cms-plans mt-8">
+              <article class="glass pad plan reveal min-w-0" data-cms-offer="Handwerk-Paket" data-price="950" data-cms="data-price:price.bundle_craft">
+                <div class="ico-box"><span class="ico" data-i="wrench"></span></div>
+                <div>
+                  <h3 class="h3">Handwerk-Paket</h3>
+                  <p class="body-text mt-2">Für Betriebe, die Aufträge und Termine online annehmen wollen.</p>
+                </div>
+                <div class="price"><span class="price-now"><!--cms:price.paket_handwerk-->950 €<!--/cms:price.paket_handwerk--></span><span class="price-unit">einmalig</span></div>
+                <p class="body-text text-sm" style="color: var(--dim)">Einzeln <span class="price-old"><!--cms:price.paket_handwerk_statt-->1.100 €<!--/cms:price.paket_handwerk_statt--></span></p>
+                <ul class="feat">
+                  <li><span class="ico" data-i="check"></span> Firmenwebsite bis 7 Seiten</li>
+                  <li><span class="ico" data-i="pen-tool"></span> CMS Basic zum Selbstpflegen</li>
+                  <li><span class="ico" data-i="clock"></span> Online-Terminbuchung</li>
+                  <li><span class="ico" data-i="map-pin"></span> Google-Unternehmensprofil eingerichtet</li>
+                </ul>
+                <a class="btn btn-ghost btn-block" href="#kontakt" data-package="Branchenpaket">Handwerk-Paket anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+              <article class="glass pad plan plan-featured reveal min-w-0" data-cms-offer="Gastro-Paket" data-price="990" data-cms="data-price:price.bundle_gastro">
+                <div class="ico-box"><span class="ico" data-i="file"></span></div>
+                <div>
+                  <h3 class="h3">Gastro-Paket</h3>
+                  <p class="body-text mt-2">Für Cafés, Restaurants und Imbisse mit Gästen von beiden Seiten der Grenze.</p>
+                </div>
+                <div class="price"><span class="price-now"><!--cms:price.paket_gastro-->990 €<!--/cms:price.paket_gastro--></span><span class="price-unit">einmalig</span></div>
+                <p class="body-text text-sm" style="color: var(--dim)">Einzeln <span class="price-old"><!--cms:price.paket_gastro_statt-->1.150 €<!--/cms:price.paket_gastro_statt--></span></p>
+                <ul class="feat">
+                  <li><span class="ico" data-i="check"></span> Firmenwebsite bis 7 Seiten</li>
+                  <li><span class="ico" data-i="pen-tool"></span> CMS Basic zum Selbstpflegen</li>
+                  <li><span class="ico" data-i="file"></span> Speisekarte mit QR-Code</li>
+                  <li><span class="ico" data-i="globe"></span> Sprachversion Niederländisch oder Englisch</li>
+                </ul>
+                <a class="btn btn-primary btn-block" href="#kontakt" data-package="Branchenpaket">Gastro-Paket anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+              <article class="glass pad plan reveal min-w-0" data-cms-offer="Vereins-Paket" data-price="890" data-cms="data-price:price.bundle_club">
+                <div class="ico-box"><span class="ico" data-i="users"></span></div>
+                <div>
+                  <h3 class="h3">Vereins-Paket</h3>
+                  <p class="body-text mt-2">Für Vereine, die Mitglieder informieren und gemeinsam planen.</p>
+                </div>
+                <div class="price"><span class="price-now"><!--cms:price.paket_verein-->890 €<!--/cms:price.paket_verein--></span><span class="price-unit">einmalig</span></div>
+                <p class="body-text text-sm" style="color: var(--dim)">Einzeln <span class="price-old"><!--cms:price.paket_verein_statt-->1.250 €<!--/cms:price.paket_verein_statt--></span></p>
+                <ul class="feat">
+                  <li><span class="ico" data-i="check"></span> Firmenwebsite bis 7 Seiten</li>
+                  <li><span class="ico" data-i="pen-tool"></span> CMS Basic zum Selbstpflegen</li>
+                  <li><span class="ico" data-i="lock"></span> Vereinsbereich mit Mitglieder-Login</li>
+                  <li><span class="ico" data-i="layers"></span> Planungsboard für Aufgaben und Termine</li>
+                </ul>
+                <a class="btn btn-ghost btn-block" href="#kontakt" data-package="Branchenpaket">Vereins-Paket anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+            </div>
+            <p class="body-text text-sm mt-5 max-w-2xl" style="color: var(--dim)">Dazu kommt die CMS-Betreuung ab <!--cms:price.cms_betreuung_basis-->20 €<!--/cms:price.cms_betreuung_basis--> im Monat. Die Pakete haben schon einen Festpreis, weitere Rabatte wie der Vereinsrabatt kommen nicht dazu.</p>
+          </section>
+
           <section class="mt-12" aria-labelledby="h-cms" id="cms">
             <div class="max-w-2xl">
               <p class="eyebrow">Zusatzpaket zur Firmenwebsite</p>
@@ -1343,6 +1404,22 @@
               </article>
             </div>
             <p class="body-text text-sm mt-5 max-w-2xl" style="color: var(--dim)">Terminbuchung, Speisekarte und Vereinsbereich laufen über den Admin-Bereich, dafür brauchen Sie ein CMS-Paket und die passende Betreuung. Die Sprachversionen gibt es zu jeder Website. Der Vereinsrabatt gilt nur für Onepager und Firmenwebsite.</p>
+          </section>
+
+          <section class="mt-12" aria-labelledby="h-empfehlung" id="empfehlung">
+            <div class="note-box reveal">
+              <div class="ico-box"><span class="ico" data-i="heart"></span></div>
+              <div class="min-w-0">
+                <h2 class="h3" id="h-empfehlung">Empfehlen lohnt sich</h2>
+                <p class="body-text mt-2">Sie sind Kunde und empfehlen mich weiter? Dann bekommen Sie 50 € Gutschrift auf Ihre nächste Rechnung oder 3 Monate Betreuung gratis. Der neue Kunde spart 20 € auf sein Projekt.</p>
+                <ul class="feat mt-4">
+                  <li><span class="ico" data-i="check"></span> Gilt für Empfehlungen von bestehenden Kunden, die neue Kunden nennen beim Anfragen Ihren Namen.</li>
+                  <li><span class="ico" data-i="euro"></span> Der Bonus kommt, sobald der neue Kunde mindestens <!--cms:price.empfehlung_mindestwert-->500 €<!--/cms:price.empfehlung_mindestwert--> bezahlt hat. Eine Anzahlung allein reicht nicht.</li>
+                  <li><span class="ico" data-i="shield-check"></span> Höchstens <!--cms:price.empfehlung_pro_jahr-->3<!--/cms:price.empfehlung_pro_jahr--> Boni pro Jahr. Eigene Firmen, gegenseitige Empfehlungen und Bestandskunden zählen nicht.</li>
+                  <li><span class="ico" data-i="file"></span> Der Bonus wird verrechnet, nicht bar ausgezahlt.</li>
+                </ul>
+              </div>
+            </div>
           </section>
 
           <!-- Individuelle Lösungen -->
@@ -1820,6 +1897,7 @@
                   <div class="chips">
                     <label class="chip"><input type="radio" name="paket" value="Onepager (200 €)" data-cms="value:pkg.onepager.label"><span>Onepager</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Firmenwebsite (550 €)" data-cms="value:pkg.business.label"><span>Firmenwebsite</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Branchenpaket" data-slug="branchenpaket"><span>Branchenpaket</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Firmenwebsite mit CMS" data-slug="firmenwebsite-cms"><span>Firmenwebsite mit CMS</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Website mit Zusatzmodul" data-slug="zusatzmodul"><span>Website mit Zusatzmodul</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Basis (15 € / Monat)" data-slug="hosting-basis" data-cms="value:pkg.hosting-basis.label"><span>Hosting Basis</span></label>
@@ -2220,6 +2298,7 @@
             <li><a class="foot-link" href="mailto:timokotte12@gmail.com" data-cms="href:contact.email_href" style="overflow-wrap:anywhere"><!--cms:contact.email-->timokotte12@gmail.com<!--/cms:contact.email--></a></li>
             <li><a class="foot-link" href="tel:+4915751097021" data-cms="href:contact.phone_href"><!--cms:contact.phone-->01575 1097021<!--/cms:contact.phone--></a></li>
             <li class="foot-link"><!--cms:contact.address-->Adenauerstraße 70, 49733 Haren (Ems)<!--/cms:contact.address--></li>
+            <li><a class="foot-link" href="https://portal.kotte-webhus.de" data-cms="href:contact.portal_url" rel="noopener">Kundenportal</a></li>
             <li><a class="foot-link" href="#impressum">Impressum</a></li>
             <li><a class="foot-link" href="#datenschutz">Datenschutz</a></li>
           </ul>
