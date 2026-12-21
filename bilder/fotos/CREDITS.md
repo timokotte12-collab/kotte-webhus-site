@@ -15,7 +15,7 @@ Motive ohne erkennbare Gesichter und ohne Markenlogos.
 | schreibtisch-laptop-* | Laptop und Unterlagen | 2H Media | https://unsplash.com/photos/3q4V539j_bw |
 | schreibtisch-papier-* | Tisch mit Papier und Stift (derzeit nicht eingebunden) | 2H Media | https://unsplash.com/photos/VnK5iT01HYQ |
 | feldweg-* | Feldweg | Sebastian Herrmann | https://unsplash.com/photos/vqiJ7HesBAQ |
-| heide-* | Heidelandschaft (derzeit nicht eingebunden) | Hans-Joachim Amann | https://unsplash.com/photos/W1OE1fca3AI |
+| heide-* | Heidelandschaft (Beispiel-Seite Kontor) | Hans-Joachim Amann | https://unsplash.com/photos/W1OE1fca3AI |
 | code-html-* | HTML-Code auf dem Bildschirm | Florian Olivo | https://unsplash.com/photos/4hbJ-eymZ1o |
 | arbeitsplatz-code-* | Arbeitsplatz mit Code-Editor | Fotis Fotopoulos | https://unsplash.com/photos/LJ9KY8pIH3E |
 | wireframe-skizze-* | Website-Skizzen auf Papier | Compagnons | https://unsplash.com/photos/4UGmm3WRUoQ |
