@@ -1407,6 +1407,55 @@
             <p class="body-text text-sm mt-5 max-w-2xl" style="color: var(--dim)">Terminbuchung, Speisekarte und Vereinsbereich laufen über den Admin-Bereich, dafür brauchen Sie ein CMS-Paket und die passende Betreuung. Die Sprachversionen gibt es zu jeder Website. Der Vereinsrabatt gilt nur für Onepager und Firmenwebsite.</p>
           </section>
 
+          <section class="mt-12" aria-labelledby="h-schulung" id="it-schulungen">
+            <div class="max-w-2xl">
+              <p class="eyebrow">IT-Schulungen</p>
+              <h2 class="h2 mt-3" id="h-schulung" style="font-size: clamp(1.8rem, 3.6vw, 2.7rem);">Betrug erkennen und Konten schützen</h2>
+              <p class="lead mt-4">Falsche Rechnungen, gefälschte Paket-SMS, ein Anruf vom angeblichen Chef. Ich zeige Ihrem Team in 90 Minuten, woran man so etwas erkennt und was dann zu tun ist.</p>
+            </div>
+
+            <div class="note-box reveal mt-8">
+              <div class="ico-box"><span class="ico" data-i="shield-check"></span></div>
+              <div class="min-w-0">
+                <h3 class="h3">Darum geht es</h3>
+                <ul class="feat mt-3">
+                  <li><span class="ico" data-i="mail"></span> Betrügerische E-Mails, SMS und Anrufe an Beispielen erkennen</li>
+                  <li><span class="ico" data-i="lock"></span> Gute Passwörter anlegen und merken, ohne Zettel am Bildschirm</li>
+                  <li><span class="ico" data-i="smartphone"></span> Konten mit einem zweiten Schritt beim Anmelden absichern</li>
+                  <li><span class="ico" data-i="alert"></span> Was zu tun ist, wenn doch jemand geklickt hat</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cms-care mt-8">
+              <article class="glass pad plan reveal min-w-0">
+                <div>
+                  <h3 class="h3">Bis 8 Personen</h3>
+                </div>
+                <div class="price"><span class="price-now"><!--cms:price.schulung_klein-->220 €<!--/cms:price.schulung_klein--></span><span class="price-unit">pro Termin</span></div>
+                <ul class="feat">
+                  <li><span class="ico" data-i="clock"></span> 90 Minuten, Fragen inklusive</li>
+                  <li><span class="ico" data-i="map-pin"></span> Bei Ihnen im Betrieb</li>
+                  <li><span class="ico" data-i="users"></span> Kleine Runde, jeder kommt zu Wort</li>
+                </ul>
+                <a class="btn btn-ghost btn-block" href="#kontakt?paket=it-schulung" data-package="IT-Schulung">Schulung anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+              <article class="glass pad plan reveal min-w-0">
+                <div>
+                  <h3 class="h3">9 bis 15 Personen</h3>
+                </div>
+                <div class="price"><span class="price-now"><!--cms:price.schulung_gross-->290 €<!--/cms:price.schulung_gross--></span><span class="price-unit">pro Termin</span></div>
+                <ul class="feat">
+                  <li><span class="ico" data-i="clock"></span> 90 Minuten, Fragen inklusive</li>
+                  <li><span class="ico" data-i="map-pin"></span> Bei Ihnen im Betrieb</li>
+                  <li><span class="ico" data-i="users"></span> Das ganze Team auf einmal</li>
+                </ul>
+                <a class="btn btn-ghost btn-block" href="#kontakt?paket=it-schulung" data-package="IT-Schulung">Schulung anfragen <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+              </article>
+            </div>
+            <p class="body-text text-sm mt-5 max-w-2xl" style="color: var(--dim)">Anfahrt je nach Entfernung, den Betrag nenne ich Ihnen vorher. Eine Schulung senkt das Risiko, einen vollständigen Schutz vor Betrug kann niemand versprechen. Der Vereinsrabatt gilt hier nicht.</p>
+          </section>
+
           <section class="mt-12" aria-labelledby="h-empfehlung" id="empfehlung">
             <div class="note-box reveal">
               <div class="ico-box"><span class="ico" data-i="heart"></span></div>
@@ -1904,6 +1953,7 @@
                     <label class="chip"><input type="radio" name="paket" value="Hosting Basis (15 € / Monat)" data-slug="hosting-basis" data-cms="value:pkg.hosting-basis.label"><span>Hosting Basis</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Komfort (35 € / Monat)" data-slug="hosting-komfort" data-cms="value:pkg.hosting-komfort.label"><span>Hosting Komfort</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Individuell (auf Anfrage)" data-slug="hosting-individuell"><span>Hosting Individuell</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="IT-Schulung" data-slug="it-schulung"><span>IT-Schulung</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Individuelle Lösung (z. B. Online-Shop)"><span>Individuell / Shop</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Weiß ich noch nicht" checked><span>Weiß ich noch nicht</span></label>
                   </div>
@@ -1911,7 +1961,7 @@
 
                 <div class="field mt-5">
                   <label for="f-text">Projektwunsch</label>
-                  <textarea class="input" id="f-text" name="text" placeholder="Was soll Ihre Website leisten? Gibt es schon eine Seite? Bis wann soll es online sein?" required></textarea>
+                  <textarea class="input" id="f-text" name="text" placeholder="Was soll Ihre Website leisten? Bis wann soll sie online sein? Bei einer Schulung: Wie viele Personen, wo und wann ungefähr?" required></textarea>
                   <p class="err" id="e-text" hidden></p>
                 </div>
 
