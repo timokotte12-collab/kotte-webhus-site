@@ -192,8 +192,9 @@
   .nav-links { display: flex; align-items: center; gap: 2px; }
   .nav-link {
     padding: 0.5rem 0.9rem; border-radius: 999px; color: var(--muted); font-size: 0.92rem; font-weight: 500;
-    transition: color 0.2s ease, background 0.2s ease;
+    transition: color 0.2s ease, background 0.2s ease; white-space: nowrap;
   }
+  .nav-inner .btn { white-space: nowrap; }
   .nav-link:hover { color: var(--fg); background: rgba(255, 255, 255, 0.05); }
   .nav-link[aria-current="page"] { color: var(--fg); background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 -2px 0 var(--accent); }
   .menu-btn {
@@ -201,6 +202,19 @@
     border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04); color: var(--fg);
   }
   .menu-btn .ico { width: 22px; height: 22px; }
+  /* Sieben Menüpunkte: unter 900px das Klappmenü, bis 1279px engere Abstände */
+  @media (min-width: 768px) and (max-width: 899px) {
+    .nav-inner .nav-links.nav-links { display: none; }
+    .nav-inner .menu-btn.menu-btn { display: inline-grid; }
+    header .mobile-menu.mobile-menu:not([hidden]) { display: block; }
+  }
+  @media (min-width: 900px) and (max-width: 1279px) {
+    .nav-link { padding-inline: 0.55rem; font-size: 0.88rem; }
+    .nav-inner { gap: 10px; }
+    .nav-inner .btn { padding-inline: 0.8rem; }
+  }
+  @media (max-width: 1119px) { .nav-inner .btn-primary.btn-primary { display: none; } } /* „Kontakt“ steht daneben im Menü */
+  @media (min-width: 1280px) { .nav-link { padding-inline: 0.7rem; } }
   .mobile-menu { border-top: 1px solid var(--line); background: rgba(10, 12, 16, 0.97); }
   .mobile-menu .wrap { display: grid; gap: 4px; padding-block: 12px 18px; }
   .mobile-link { display: block; padding: 0.85rem 0.9rem; border-radius: 14px; font-weight: 500; color: var(--muted); }
@@ -359,6 +373,31 @@
   /* Selbst pflegen mit CMS (Leistungen) */
   .cms-plans { display: grid; gap: 20px; align-items: stretch; }
   @media (min-width: 900px) { .cms-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* Hilfe & Einrichtung: größere Schrift und heller Text, auch für ältere Augen */
+  .help .lead { font-size: clamp(1.25rem, 1.8vw, 1.4rem); color: var(--fg); }
+  .help .body-text { font-size: 1.125rem; color: var(--fg); }
+  .help .btn { font-size: 1.125rem; min-height: 56px; }
+  .help-tel {
+    display: inline-flex; align-items: center; gap: 1rem; margin-top: 28px; padding: 1rem 1.6rem; border-radius: 22px;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: var(--accent-ink); text-decoration: none;
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .help-tel small { display: block; font-family: var(--font-body); font-weight: 600; font-size: 1.0625rem; letter-spacing: 0; }
+  .help-tel .ico { width: 32px; height: 32px; flex: none; }
+  .help-stack { display: grid; gap: clamp(24px, 4vw, 40px); }
+  .help-stack > * { min-width: 0; scroll-margin-top: 88px; }
+  .help-text { max-width: 48rem; }
+  .help-cols { display: grid; gap: 32px; }
+  .help-list { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; align-content: start; }
+  .help-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0.9rem; font-size: 1.2rem; line-height: 1.55; color: var(--fg); }
+  .help-list strong { display: block; }
+  .help-list .ico { width: 26px; height: 26px; margin-top: 3px; color: var(--accent); }
+  .help-prices { margin: 0; align-self: start; border-top: 1px solid var(--line); }
+  .help-prices div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .help-prices dt { font-size: 1.2rem; font-weight: 600; color: var(--fg); min-width: 0; }
+  .help-prices small { display: block; font-size: 1.0625rem; font-weight: 400; }
+  .help-prices dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1; white-space: nowrap; color: var(--fg); }
+  @media (min-width: 1024px) { .help-cols { grid-template-columns: 1.25fr 1fr; gap: 56px; } }
   .cms-care { display: grid; gap: 20px; }
   @media (min-width: 900px) { .cms-care { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .cms-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
@@ -850,6 +889,7 @@
         <a class="nav-link" href="#home" data-route="home">Start</a>
         <a class="nav-link" href="#leistungen" data-route="leistungen">Leistungen</a>
         <a class="nav-link" href="#hosting" data-route="hosting">Hosting</a>
+        <a class="nav-link" href="#hilfe" data-route="hilfe">Hilfe</a>
         <a class="nav-link" href="#ablauf" data-route="ablauf">Ablauf</a>
         <a class="nav-link" href="#ueber-mich" data-route="ueber-mich">Über mich</a>
         <a class="nav-link" href="#kontakt" data-route="kontakt">Kontakt</a>
@@ -865,6 +905,7 @@
         <a class="mobile-link" href="#home" data-route="home">Start</a>
         <a class="mobile-link" href="#leistungen" data-route="leistungen">Leistungen &amp; Festpreise</a>
         <a class="mobile-link" href="#hosting" data-route="hosting">Hosting &amp; Betreuung</a>
+        <a class="mobile-link" href="#hilfe" data-route="hilfe">Hilfe &amp; Einrichtung</a>
         <a class="mobile-link" href="#ablauf" data-route="ablauf">Der 7-Schritte-Ablauf</a>
         <a class="mobile-link" href="#ueber-mich" data-route="ueber-mich">Über mich &amp; Emsland</a>
         <a class="mobile-link" href="#kontakt" data-route="kontakt">Kontakt &amp; Anfrage</a>
@@ -1499,6 +1540,77 @@
       </div>
     </section>
 
+    <!-- ===================== HILFE & EINRICHTUNG (große Schrift) ===================== -->
+    <section id="view-hilfe" class="view help" aria-label="Hilfe und Einrichtung" hidden>
+      <div class="section" style="padding-bottom: clamp(24px, 4vw, 48px);">
+        <div class="wrap">
+          <div class="help-text intro">
+            <h1 class="h1" style="font-size: clamp(2.2rem, 5.2vw, 3.8rem);">Hilfe bei Handy, Computer und Fernseher</h1>
+            <p class="lead mt-5">Ich komme zu Ihnen nach Hause oder Sie kommen in die Sprechstunde. Ich erkläre alles in Ruhe und so, dass Sie es verstehen.</p>
+            <a class="help-tel" href="tel:+4915751097021" data-cms="href:contact.phone_href">
+              <span class="ico" data-i="phone"></span>
+              <span><small>Rufen Sie einfach an</small><!--cms:contact.phone-->01575 1097021<!--/cms:contact.phone--></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top: 0;">
+        <div class="wrap help-stack">
+
+          <section class="glass glass-static pad reveal" aria-labelledby="h-einrichten" id="handy-einrichten">
+            <h2 class="h2" id="h-einrichten">Handy und Tablet einrichten</h2>
+            <p class="lead mt-4">Sie haben ein neues Gerät? Ich mache es startklar, damit Sie gleich damit telefonieren, schreiben und fotografieren können.</p>
+            <div class="help-cols mt-8">
+              <ul class="help-list">
+                <li><span class="ico" data-i="smartphone"></span><span><strong>Gerät startklar machen.</strong> Sprache, WLAN, Schriftgröße und Sperre stelle ich mit Ihnen zusammen ein.</span></li>
+                <li><span class="ico" data-i="refresh-cw"></span><span><strong>Daten umziehen.</strong> Kontakte, Fotos und Nachrichten kommen vom alten auf das neue Gerät, soweit das alte Gerät es zulässt.</span></li>
+                <li><span class="ico" data-i="mail"></span><span><strong>E-Mail und Apps.</strong> Ich richte ein, was Sie wirklich brauchen, und zeige Ihnen, wie es geht.</span></li>
+                <li><span class="ico" data-i="users"></span><span><strong>Diensthandys.</strong> Auch für Betriebe: Ich richte die Handys für Ihre Leute ein.</span></li>
+              </ul>
+              <dl class="help-prices">
+                <div><dt>Handy oder Tablet einrichten<small>mit Datenumzug, pro Gerät</small></dt><dd><!--cms:price.einrichten-->49 €<!--/cms:price.einrichten--></dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ghost mt-8" href="#kontakt?paket=handy-einrichten" data-package="Handy oder Tablet einrichten">Lieber schreiben <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+          </section>
+
+          <section class="glass glass-static pad reveal" aria-labelledby="h-hilfe" id="hilfe-zu-hause">
+            <h2 class="h2" id="h-hilfe">Hilfe für Privatleute und Senioren</h2>
+            <p class="lead mt-4">Etwas geht nicht mehr oder ist neu und ungewohnt? Wir schauen es uns gemeinsam an. Keine Frage ist zu einfach.</p>
+            <div class="help-cols mt-8">
+              <ul class="help-list">
+                <li><span class="ico" data-i="smartphone"></span><span><strong>Handy.</strong> Nachrichten schreiben, Fotos verschicken, Videoanrufe mit der Familie.</span></li>
+                <li><span class="ico" data-i="monitor"></span><span><strong>Computer.</strong> Wenn er langsam ist, etwas meldet oder Sie etwas nicht finden.</span></li>
+                <li><span class="ico" data-i="printer"></span><span><strong>Drucker.</strong> Anschließen, verbinden und wieder zum Drucken bringen.</span></li>
+                <li><span class="ico" data-i="tv"></span><span><strong>Fernseher.</strong> Sender sortieren, mit dem Internet verbinden, Mediathek zeigen.</span></li>
+              </ul>
+              <dl class="help-prices">
+                <div><dt>Hilfe zu Hause<small>erste Stunde</small></dt><dd><!--cms:price.hilfe_stunde-->45 €<!--/cms:price.hilfe_stunde--></dd></div>
+                <div><dt>Hilfe zu Hause<small>jede weitere angefangene halbe Stunde</small></dt><dd><!--cms:price.hilfe_halbe_stunde-->20 €<!--/cms:price.hilfe_halbe_stunde--></dd></div>
+                <div><dt>Sprechstunde<small>je 30 Minuten</small></dt><dd><!--cms:price.sprechstunde-->20 €<!--/cms:price.sprechstunde--></dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ghost mt-8" href="#kontakt?paket=hilfe" data-package="Hilfe zu Hause oder Sprechstunde">Lieber schreiben <span class="ico ico-arrow" data-i="arrow-right"></span></a>
+          </section>
+
+          <div class="reveal help-text">
+            <h2 class="h2" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem);">Gut zu wissen</h2>
+            <ul class="help-list mt-5">
+                <li><span class="ico" data-i="check"></span><span><strong>Sie wissen vorher, was es kostet.</strong> Kommt Anfahrt dazu, nenne ich Ihnen den Betrag schon am Telefon.</span></li>
+                <li><span class="ico" data-i="lock"></span><span><strong>Ihre Passwörter bleiben bei Ihnen.</strong> Sie tippen sie selbst ein, ich schreibe nichts davon auf.</span></li>
+                <li><span class="ico" data-i="euro"></span><span><strong>Bar oder per Überweisung.</strong> Sie bekommen immer eine Rechnung oder Quittung.</span></li>
+            </ul>
+            <a class="help-tel" href="tel:+4915751097021" data-cms="href:contact.phone_href">
+              <span class="ico" data-i="phone"></span>
+              <span><small>Rufen Sie einfach an</small><!--cms:contact.phone-->01575 1097021<!--/cms:contact.phone--></span>
+            </a>
+            <p class="body-text mt-8">Alle Preise sind Endpreise. Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== HOSTING & BETREUUNG ===================== -->
     <section id="view-hosting" class="view" aria-label="Hosting und Betreuung" hidden>
       <div class="section" style="padding-bottom: clamp(32px, 5vw, 64px);">
@@ -1954,6 +2066,8 @@
                     <label class="chip"><input type="radio" name="paket" value="Hosting Komfort (35 € / Monat)" data-slug="hosting-komfort" data-cms="value:pkg.hosting-komfort.label"><span>Hosting Komfort</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Hosting Individuell (auf Anfrage)" data-slug="hosting-individuell"><span>Hosting Individuell</span></label>
                     <label class="chip"><input type="radio" name="paket" value="IT-Schulung" data-slug="it-schulung"><span>IT-Schulung</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Handy oder Tablet einrichten" data-slug="handy-einrichten"><span>Handy einrichten</span></label>
+                    <label class="chip"><input type="radio" name="paket" value="Hilfe zu Hause oder Sprechstunde" data-slug="hilfe"><span>Hilfe zu Hause</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Individuelle Lösung (z. B. Online-Shop)"><span>Individuell / Shop</span></label>
                     <label class="chip"><input type="radio" name="paket" value="Weiß ich noch nicht" checked><span>Weiß ich noch nicht</span></label>
                   </div>
@@ -1961,7 +2075,7 @@
 
                 <div class="field mt-5">
                   <label for="f-text">Projektwunsch</label>
-                  <textarea class="input" id="f-text" name="text" placeholder="Was soll Ihre Website leisten? Bis wann soll sie online sein? Bei einer Schulung: Wie viele Personen, wo und wann ungefähr?" required></textarea>
+                  <textarea class="input" id="f-text" name="text" placeholder="Worum geht es, und bis wann? Bei einer Schulung: Wie viele Personen, wo und wann ungefähr?" required></textarea>
                   <p class="err" id="e-text" hidden></p>
                 </div>
 
@@ -2339,6 +2453,7 @@
             <li><a class="foot-link" href="#home">Start</a></li>
             <li><a class="foot-link" href="#leistungen">Leistungen &amp; Festpreise</a></li>
             <li><a class="foot-link" href="#hosting">Hosting &amp; Betreuung</a></li>
+            <li><a class="foot-link" href="#hilfe">Hilfe &amp; Einrichtung</a></li>
             <li><a class="foot-link" href="#ablauf">7-Schritte-Ablauf</a></li>
             <li><a class="foot-link" href="#ueber-mich">Über mich &amp; Emsland</a></li>
             <li><a class="foot-link" href="#kontakt">Kontakt &amp; Anfrage</a></li>
@@ -2418,6 +2533,8 @@
     'shopping-cart': '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
     'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
     'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    'tv': '<path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/>',
+    'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
     'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
@@ -2436,7 +2553,7 @@
   paintIcons();
 
   /* ---------- Routing (Hash-Ansichten) ---------- */
-  var VIEWS = ['home', 'leistungen', 'hosting', 'ablauf', 'ueber-mich', 'kontakt', 'impressum', 'datenschutz', 'hochladen'];
+  var VIEWS = ['home', 'leistungen', 'hosting', 'hilfe', 'ablauf', 'ueber-mich', 'kontakt', 'impressum', 'datenschutz', 'hochladen'];
   var uploadToken = '';
   var menuBtn = document.getElementById('menu-btn');
   var menu = document.getElementById('mobile-menu');
@@ -2494,6 +2611,12 @@
       m = {
         title: 'Website-Hosting & Betreuung im Emsland – ab ' + hostingFrom() + '/Monat | Kotte dat Webhus',
         desc: 'Hosting in Deutschland, Updates, tägliche Backups und ein persönlicher Ansprechpartner aus dem Emsland. Pakete ab ' + hostingFrom() + ' im Monat, fair kündbar.'
+      };
+    }
+    if (view === 'hilfe') {
+      m = {
+        title: 'Hilfe bei Handy, Computer und Fernseher in Haren (Ems) | Kotte dat Webhus',
+        desc: 'Handy und Tablet einrichten, Hilfe bei Computer, Drucker und Fernseher. Zu Hause oder in der Sprechstunde, in Ruhe erklärt und mit festen Preisen.'
       };
     }
     document.title = m.title;
